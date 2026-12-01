@@ -142,3 +142,18 @@ html[dir="rtl"] .offer::after{animation-name:offerSweepRtl}
 @media (max-width:520px){.pay-check{display:none}.pay-option{gap:10px;padding:10px;min-height:60px}.pay-icon{width:34px;height:34px;border-radius:10px}.pay-icon svg{width:19px;height:19px}.pay-name{font-size:.86rem}}
 @media (max-width:340px){.pay-grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.pay-option,.pay-option:hover{transition:none;transform:none}}
+
+/* official logos sit on a white tile so their own colours read in both themes */
+.pay-icon--logo{background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.pay-icon--logo .logo{width:24px;height:24px;stroke:none}
+.pay-icon--logo .logo-pair{display:grid;justify-items:center;gap:3px}
+.pay-icon--logo .logo-pair .logo{height:10px;width:26px;stroke:none}
+.pay-option:has(input:checked) .pay-icon--logo{background:#fff;box-shadow:0 0 0 2px var(--gold)}
+:root[data-theme="light"] .pay-icon--logo{background:#fff;box-shadow:inset 0 0 0 1px rgba(11,107,91,.15)}
+:root[data-theme="light"] .pay-option:has(input:checked) .pay-icon--logo{background:#fff;box-shadow:0 0 0 2px var(--accent-text)}
+@media (max-width:520px){.pay-icon--logo .logo{width:21px;height:21px}.pay-icon--logo .logo-pair .logo{height:9px;width:23px}}
+/* the few methods without a brand logo use the same white tile */
+.pay-icon{background:#fff;color:#0b6b5b;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.pay-option:has(input:checked) .pay-icon{background:#fff;color:#0b6b5b;box-shadow:0 0 0 2px var(--gold)}
+:root[data-theme="light"] .pay-icon{background:#fff;color:#0b6b5b;box-shadow:inset 0 0 0 1px rgba(11,107,91,.15)}
+:root[data-theme="light"] .pay-option:has(input:checked) .pay-icon{background:#fff;color:#0b6b5b;box-shadow:0 0 0 2px var(--accent-text)}

@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="assets/css/site.css?v=45">
-  <link rel="stylesheet" href="assets/css/course.css?v=38">
+  <link rel="stylesheet" href="assets/css/course.css?v=39">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"من المنشور إلى المبيعات — ورشة أونلاين","description":"تعلّم الوصول إلى العملاء وتحقيق المبيعات عبر منصات التواصل الاجتماعي وأدوات الذكاء الاصطناعي.","url":"https://thaerdesigner.com/courses.online","inLanguage":"ar","provider":{"@type":"Organization","name":"Thaer Media","url":"https://thaerdesigner.com/"},"instructor":{"@type":"Person","name":"ثائر القريناوي"},"offers":{"@type":"Offer","price":"15","priceCurrency":"USD","category":"Paid","availability":"https://schema.org/InStock","url":"https://thaerdesigner.com/courses.online"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"PT12H"}}</script>
 </head>
 <body data-page="course" data-online
@@ -131,25 +131,23 @@
               <input name="email" type="email" autocomplete="email" required placeholder="name@example.com" data-placeholder-ar="name@example.com" data-placeholder-en="name@example.com">
             </label>
           </div>
-          <div class="form-row">
-            <label class="field">
-              <span class="field-label" data-ar="البلد" data-en="Country">البلد</span>
-              <input name="country" type="text" list="countryList" autocomplete="country-name" required placeholder="مثلاً: فلسطين" data-placeholder-ar="مثلاً: فلسطين" data-placeholder-en="e.g. Palestine">
-            </label>
-            <label class="field">
-              <span class="field-label" data-ar="طريقة الدفع المتاحة لديك" data-en="Payment method available to you">طريقة الدفع المتاحة لديك</span>
-              <select name="payment" required>
-                <option value="" data-ar="اختر من القائمة" data-en="Choose from the list">اختر من القائمة</option>
-                <option value="PayPal">PayPal</option>
-                <option value="بطاقة بنكية (فيزا / ماستركارد)" data-ar="بطاقة بنكية (فيزا / ماستركارد)" data-en="Bank card (Visa / Mastercard)">بطاقة بنكية (فيزا / ماستركارد)</option>
-                <option value="حوالة بنكية" data-ar="حوالة بنكية" data-en="Bank transfer">حوالة بنكية</option>
-                <option value="بال باي" data-ar="بال باي" data-en="PalPay">بال باي</option>
-                <option value="جوال باي" data-ar="جوال باي" data-en="Jawwal Pay">جوال باي</option>
-                <option value="فودافون كاش" data-ar="فودافون كاش" data-en="Vodafone Cash">فودافون كاش</option>
-                <option value="USDT (Binance)">USDT (Binance)</option>
-                <option value="أخرى" data-ar="طريقة أخرى" data-en="Other">طريقة أخرى</option>
-              </select>
-            </label>
+          <label class="field">
+            <span class="field-label" data-ar="البلد" data-en="Country">البلد</span>
+            <input name="country" type="text" list="countryList" autocomplete="country-name" required placeholder="مثلاً: فلسطين" data-placeholder-ar="مثلاً: فلسطين" data-placeholder-en="e.g. Palestine">
+          </label>
+          <div class="field pay-field">
+            <span class="field-label" id="payLabel" data-ar="طريقة الدفع المتاحة لديك" data-en="Payment method available to you">طريقة الدفع المتاحة لديك</span>
+            <input type="hidden" name="payment" value="">
+            <div class="pay-grid" role="radiogroup" aria-labelledby="payLabel">
+              <label class="pay-option"><input type="radio" name="paymentPick" value="PayPal"><span class="pay-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 7V5a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3v2a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6"/></svg></span><span class="pay-text"><span class="pay-name" data-ar="PayPal" data-en="PayPal">PayPal</span><span class="pay-tag pay-tag--global" data-ar="عالمي" data-en="Global">عالمي</span></span><span class="pay-check" aria-hidden="true"></span></label>
+              <label class="pay-option"><input type="radio" name="paymentPick" value="بطاقة بنكية (فيزا / ماستركارد)"><span class="pay-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><span class="pay-text"><span class="pay-name" data-ar="بطاقة فيزا / ماستركارد" data-en="Visa / Mastercard">بطاقة فيزا / ماستركارد</span><span class="pay-tag pay-tag--global" data-ar="عالمي" data-en="Global">عالمي</span></span><span class="pay-check" aria-hidden="true"></span></label>
+              <label class="pay-option"><input type="radio" name="paymentPick" value="حوالة بنكية"><span class="pay-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 18v-7M9.5 18v-7M14.5 18v-7M19 18v-7M12 3l9 5H3z"/></svg></span><span class="pay-text"><span class="pay-name" data-ar="حوالة بنكية" data-en="Bank transfer">حوالة بنكية</span><span class="pay-tag pay-tag--global" data-ar="عالمي" data-en="Global">عالمي</span></span><span class="pay-check" aria-hidden="true"></span></label>
+              <label class="pay-option"><input type="radio" name="paymentPick" value="USDT (Binance)"><span class="pay-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5h7M12 8.5v8"/></svg></span><span class="pay-text"><span class="pay-name" data-ar="USDT (Binance)" data-en="USDT (Binance)">USDT (Binance)</span><span class="pay-tag pay-tag--global" data-ar="عالمي" data-en="Global">عالمي</span></span><span class="pay-check" aria-hidden="true"></span></label>
+              <label class="pay-option"><input type="radio" name="paymentPick" value="بال باي"><span class="pay-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><span class="pay-text"><span class="pay-name" data-ar="بال باي" data-en="PalPay">بال باي</span><span class="pay-tag" data-ar="فلسطين" data-en="Palestine">فلسطين</span></span><span class="pay-check" aria-hidden="true"></span></label>
+              <label class="pay-option"><input type="radio" name="paymentPick" value="جوال باي"><span class="pay-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><span class="pay-text"><span class="pay-name" data-ar="جوال باي" data-en="Jawwal Pay">جوال باي</span><span class="pay-tag" data-ar="فلسطين" data-en="Palestine">فلسطين</span></span><span class="pay-check" aria-hidden="true"></span></label>
+              <label class="pay-option"><input type="radio" name="paymentPick" value="فودافون كاش"><span class="pay-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><span class="pay-text"><span class="pay-name" data-ar="فودافون كاش" data-en="Vodafone Cash">فودافون كاش</span><span class="pay-tag" data-ar="مصر" data-en="Egypt">مصر</span></span><span class="pay-check" aria-hidden="true"></span></label>
+              <label class="pay-option"><input type="radio" name="paymentPick" value="أخرى"><span class="pay-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></span><span class="pay-text"><span class="pay-name" data-ar="طريقة أخرى" data-en="Other">طريقة أخرى</span></span><span class="pay-check" aria-hidden="true"></span></label>
+            </div>
           </div>
           <datalist id="countryList">
             <option value="فلسطين"></option><option value="الأردن"></option><option value="مصر"></option><option value="السعودية"></option><option value="الإمارات"></option><option value="قطر"></option><option value="الكويت"></option><option value="البحرين"></option><option value="عُمان"></option><option value="العراق"></option><option value="سوريا"></option><option value="لبنان"></option><option value="اليمن"></option><option value="ليبيا"></option><option value="تونس"></option><option value="الجزائر"></option><option value="المغرب"></option><option value="السودان"></option><option value="تركيا"></option>
@@ -167,7 +165,7 @@
 <script>window.REG_CONFIG = { feed: "online", workshop: { ar: "من المنشور إلى المبيعات (أونلاين)", en: "From Posts to Sales (online)" }, courseLink: "" };</script>
 <script src="assets/js/data.js?v=46"></script>
 <script src="assets/js/site.js?v=36"></script>
-<script src="assets/js/online.js?v=1"></script>
+<script src="assets/js/online.js?v=2"></script>
 <script src="assets/js/justify.js?v=4"></script>
 <script src="assets/js/registrations.js?v=40"></script>
 </body>

@@ -8,7 +8,15 @@
   const S = window.SITE;
   const COURSE = 'من المنشور إلى المبيعات (أونلاين)';
 
-  S.whatsappForm(document.getElementById('onlineForm'), {
+  /* payment cards fill the hidden "payment" field (validated like any other field) */
+  const form = document.getElementById('onlineForm');
+  const payField = form.elements.namedItem('payment');
+  form.querySelectorAll('input[name="paymentPick"]').forEach(r => r.addEventListener('change', () => {
+    payField.value = r.value;
+    payField.dispatchEvent(new Event('input'));
+  }));
+
+  S.whatsappForm(form, {
     rules: { fullName: 'fullName', whatsapp: 'phone', email: 'email', country: 'country', payment: 'choice' },
     status: document.getElementById('onlineStatus'),
     onSend: (v, lang) => {
@@ -20,7 +28,7 @@
       try {
         fetch(endpoint, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
       } catch (e) { /* the WhatsApp step still works */ }
-      try { localStorage.removeItem('regFeed2'); } catch (e) { /* ignore */ }
+      try { localStorage.removeItem('regFeed3'); } catch (e) { /* ignore */ }
     },
     message: (v, lang) => (lang === 'en'
       ? ['I would like to register for the “From Posts to Sales” online workshop ($15 offer).', '', `Full name: ${v.fullName}`, `WhatsApp: ${v.whatsapp}`, `Email: ${v.email}`, `Country: ${v.country}`, `Payment method: ${v.payment}`]

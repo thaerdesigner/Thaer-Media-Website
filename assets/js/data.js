@@ -326,7 +326,7 @@ const SITE_DATA = window.SITE_DATA = {
         { video: "assets/gallery/video/01.mp4", poster: "assets/gallery/video/posters/01.webp", duration: "1:16", alt: { ar: "على مائدة الكرامة 2 — سفينة الكرامة", en: "Dignity Table 2 — Karama Ship" } },
         { video: "assets/gallery/video/02.mp4", poster: "assets/gallery/video/posters/02.webp", duration: "0:40", alt: { ar: "موشن جرافيك — الأردن 2", en: "Motion graphics — Jordan 2" } },
         { video: "assets/gallery/video/03.mp4", poster: "assets/gallery/video/posters/03.webp", duration: "1:09", alt: { ar: "حفل تكريم طالبات البراعم — أكاديمية الماهر بالقرآن", en: "Honoring ceremony — Al-Maher Quran Academy" } },
-        { video: "assets/gallery/video/04.mp4", poster: "assets/gallery/video/posters/04.webp", duration: "0:35", alt: { ar: "إعلان مركز تولين للعناية بالشعر والبشرة", en: "Tuleen hair and skin care center ad" } },
+        { video: "assets/gallery/video/13.mp4", poster: "assets/gallery/video/posters/13.webp", duration: "1:32", alt: { ar: "حملة الشتاء الدافئ 1", en: "Warm Winter Campaign 1" } },
         { video: "assets/gallery/video/05.mp4", poster: "assets/gallery/video/posters/05.webp", duration: "1:05", alt: { ar: "حملة ري الظمآن 4 — سفينة الكرامة", en: "Quench the Thirsty campaign 4 — Karama Ship" } },
         { video: "assets/gallery/video/06.mp4", poster: "assets/gallery/video/posters/06.webp", duration: "0:23", alt: { ar: "تلاوة قرآن كريم — فاطمة الشناوي", en: "Quran recitation — Fatima Al-Shinnawi" } },
         { video: "assets/gallery/video/07.mp4", poster: "assets/gallery/video/posters/07.webp", duration: "1:22", alt: { ar: "فعالية عيد الفطر — أكاديمية الماهر بالقرآن", en: "Eid al-Fitr event — Al-Maher Quran Academy" } },

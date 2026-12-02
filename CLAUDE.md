@@ -1,0 +1,9 @@
+# Thaer Media website — working rules
+
+- Arabic layout is right-to-left: text and elements start from the right. In covers and designs the
+  main visual (e.g. the trainer's photo) sits on the right and the text on the left; English mirrors it.
+- Keep text short, especially on covers (og images): as few words as possible.
+- No repeated words or information on a page.
+- Replies to the owner: short, in Arabic, no filler. Understand the request before changing anything.
+- Never show registrants' phone numbers or emails on the site (name, time and workshop only).
+- Link preview covers: 1200x630 JPG under 300KB in assets/previews/, bump ?v= when replaced.

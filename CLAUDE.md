@@ -7,3 +7,4 @@
 - Replies to the owner: short, in Arabic, no filler. Understand the request before changing anything.
 - Never show registrants' phone numbers or emails on the site (name, time and workshop only).
 - Link preview covers: 1200x630 JPG under 300KB in assets/previews/, bump ?v= when replaced.
+  Keep a safe margin (about 120px) between text and the cover edges.

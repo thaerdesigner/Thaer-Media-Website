@@ -111,8 +111,6 @@ html[dir="rtl"] .offer::after{animation-name:offerSweepRtl}
   .offer-tag{top:16px;inset-inline-end:14px}
   .offer-ribbon{font-size:.92rem;padding:5px 13px}
 }
-/* online page: the lead stays one line on wide screens */
-@media (min-width:1280px){body[data-online] .course-lead{font-size:.97rem;white-space:nowrap;max-width:none}}
 
 /* ---------- Online workshop: payment method cards ---------- */
 .pay-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -159,3 +157,45 @@ html[dir="rtl"] .offer::after{animation-name:offerSweepRtl}
 :root[data-theme="light"] .pay-option:has(input:checked) .pay-icon{background:#fff;color:#0b6b5b;box-shadow:0 0 0 2px var(--accent-text)}
 .pay-icon--logo img.logo{width:32px;height:32px;object-fit:contain}
 @media (max-width:520px){.pay-icon--logo img.logo{width:29px;height:29px}}
+
+/* ---------- workshop page: second button to the online course ---------- */
+.live-dot{width:8px;height:8px;flex:none;border-radius:50%;background:#ff5b5b;animation:offerDot 1.6s ease-out infinite}
+.btn--online{gap:10px}
+
+/* ---------- online page: its own hero layout (photo card + floating price, feature row) ---------- */
+@media (min-width:961px){body[data-online] .course-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.online-visual{position:relative;justify-self:center;width:min(430px,100%);padding-bottom:34px}
+.online-photo{position:relative;aspect-ratio:4/5;border-radius:32px;overflow:hidden;background:#0a211f;
+  border:1px solid rgba(237,189,77,.45);box-shadow:0 34px 70px rgba(0,18,15,.5),0 0 0 10px rgba(237,189,77,.06);transform:rotate(-2deg)}
+html[dir="ltr"] .online-photo{transform:rotate(2deg)}
+:root[data-theme="light"] .online-photo{background:#dce9e2;border-color:rgba(11,107,91,.3);box-shadow:0 30px 60px rgba(14,48,39,.2),0 0 0 10px rgba(11,107,91,.06)}
+.online-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 15%;transition:opacity .45s var(--ease)}
+.online-photo .img-light{opacity:0}
+:root[data-theme="light"] .online-photo .img-light{opacity:1}
+:root[data-theme="light"] .online-photo .img-dark{opacity:0}
+.online-chip{position:absolute;top:18px;inset-inline-start:18px;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:var(--radius-pill);
+  background:rgba(5,30,27,.72);backdrop-filter:blur(8px);color:#fff;font-weight:800;font-size:.9rem;border:1px solid rgba(255,255,255,.18)}
+.online-visual .offer{position:absolute;bottom:0;inset-inline-end:-34px;width:auto;min-width:250px;display:flex;align-items:center;gap:22px;padding:16px 22px;
+  box-shadow:0 24px 50px rgba(0,18,15,.45)}
+:root[data-theme="light"] .online-visual .offer{box-shadow:0 22px 44px rgba(14,48,39,.18)}
+.online-visual .offer-tag{position:static}
+.online-visual .offer-amount{font-size:clamp(2.8rem,2.2rem + 1.6vw,3.6rem)}
+.online-copy h1{gap:14px}
+.online-copy .course-title-top{order:0;display:inline-block;justify-self:start;padding:6px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--hairline);font-size:.48em;color:var(--text)}
+.online-copy .course-title-accent{color:var(--text);text-decoration:underline;text-decoration-color:rgba(237,189,77,.75);text-decoration-thickness:.12em;text-underline-offset:.28em;text-decoration-skip-ink:auto;line-height:1.45}
+:root[data-theme="light"] .online-copy .course-title-accent{text-decoration-color:rgba(11,107,91,.45)}
+.online-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;margin:0;padding:0}
+.online-points li{display:grid;justify-items:start;gap:10px;padding:14px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--hairline);font-weight:700;font-size:.92rem;line-height:1.45}
+.online-point-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:rgba(237,189,77,.14);color:var(--gold)}
+:root[data-theme="light"] .online-point-icon{background:rgba(11,107,91,.1);color:var(--accent-text)}
+.online-point-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:960px){
+  .online-visual{width:min(340px,82vw)}
+  .online-visual .offer{inset-inline-end:-14px}
+}
+@media (max-width:560px){
+  .online-points{grid-template-columns:1fr}
+  .online-points li{grid-template-columns:auto 1fr;align-items:center;padding:10px 12px}
+  .online-visual .offer{min-width:0;gap:14px;padding:12px 16px}
+}
+@media (prefers-reduced-motion:reduce){.live-dot{animation:none}}

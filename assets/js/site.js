@@ -93,13 +93,60 @@
   const currentTheme = () => (doc.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
 
   /* ---------- Header navigation ---------- */
+  const COURSE_ICONS = {
+    online: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="m10 8 4 2-4 2z"/>',
+    room: '<circle cx="12" cy="7" r="3"/><path d="M5 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/><path d="M3 11h4M17 11h4"/>',
+    heart: '<path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.6 1.1 5.1 3 1.5-1.9 3.1-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/>'
+  };
+  const here = href => { const a = document.createElement('a'); a.href = url(href); return a.pathname === location.pathname; };
+  function courseCard(c) {
+    const cur = here(c.href) ? ' aria-current="page"' : '';
+    return `<a class="course-card course-card--${esc(c.icon)}" href="${esc(url(c.href))}"${cur}>
+      <span class="course-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${COURSE_ICONS[c.icon] || ''}</svg></span>
+      <span class="course-card-text"><strong data-ar="${esc(c.ar)}" data-en="${esc(c.en)}">${esc(c.ar)}</strong>
+      <small data-html data-ar="${esc(c.tagAr)}" data-en="${esc(c.tagEn)}">${c.tagAr}</small></span></a>`;
+  }
+
+  /* ---------- Header navigation ---------- */
   function renderNav() {
     const nav = document.getElementById('navLinks');
     if (!nav) return;
     nav.innerHTML = D.nav.map(item => {
+      if (item.menu) {
+        const open = item.menu.some(c => here(c.href)) ? ' is-current' : '';
+        return `<div class="nav-drop${open}">
+          <button class="nav-drop-btn" type="button" aria-expanded="false"><span data-ar="${esc(item.ar)}" data-en="${esc(item.en)}">${esc(item.ar)}</span><span class="nav-new-dot" aria-hidden="true"></span><svg class="nav-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav-drop-panel">${item.menu.map(courseCard).join('')}</div></div>`;
+      }
       const current = ((page === 'contact' && item.href === 'contact/') || (page === 'prices' && item.href === 'prices/')) ? ' aria-current="page"' : '';
       return `<a href="${esc(url(item.href))}" data-ar="${esc(item.ar)}" data-en="${esc(item.en)}"${current}>${esc(item.ar)}</a>`;
     }).join('');
+    nav.querySelectorAll('.nav-drop').forEach(drop => {
+      const btn = drop.querySelector('.nav-drop-btn');
+      const set = open => { drop.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open)); };
+      btn.addEventListener('click', () => set(!drop.classList.contains('is-open')));
+      const desk = window.matchMedia('(min-width:1081px) and (hover:hover)');
+      drop.addEventListener('mouseenter', () => desk.matches && set(true));
+      drop.addEventListener('mouseleave', () => desk.matches && set(false));
+      document.addEventListener('pointerdown', e => { if (!drop.contains(e.target)) set(false); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+    });
+  }
+
+  /* Switch between the course pages (online / in person / sponsor) */
+  function renderCourseSwitch() {
+    if (page !== 'course') return;
+    const menu = (D.nav.find(i => i.menu) || {}).menu;
+    const main = document.getElementById('main');
+    if (!menu || !main) return;
+    const bar = document.createElement('nav');
+    bar.className = 'course-switch container';
+    bar.setAttribute('aria-label', 'الدورات');
+    bar.innerHTML = `<div class="course-switch-track">${menu.map(c => {
+      const cur = here(c.href) ? ' aria-current="page"' : '';
+      return `<a class="course-switch-item course-switch-item--${esc(c.icon)}" href="${esc(url(c.href))}"${cur}><svg viewBox="0 0 24 24" aria-hidden="true">${COURSE_ICONS[c.icon] || ''}</svg><span data-ar="${esc(c.ar)}" data-en="${esc(c.en)}">${esc(c.ar)}</span></a>`;
+    }).join('')}</div>`;
+    main.prepend(bar);
   }
 
   function setupMenu() {
@@ -163,7 +210,8 @@
       return;
     }
     const year = new Date().getFullYear();
-    const links = D.nav.map(item => `<a href="${esc(url(item.href))}" data-ar="${esc(item.ar)}" data-en="${esc(item.en)}">${esc(item.ar)}</a>`).join('');
+    const links = D.nav.filter(item => !item.menu).map(item => `<a href="${esc(url(item.href))}" data-ar="${esc(item.ar)}" data-en="${esc(item.en)}">${esc(item.ar)}</a>`).join('');
+    const courseLinks = ((D.nav.find(i => i.menu) || {}).menu || []).map(c => `<a href="${esc(url(c.href))}" data-ar="${esc(c.ar)}" data-en="${esc(c.en)}">${esc(c.ar)}</a>`).join('');
     const services = D.home.services.map(s => `<a href="${esc(url(s.href))}" data-ar="${esc(s.title.ar)}" data-en="${esc(s.title.en)}">${esc(s.title.ar)}</a>`).join('');
     const socials = D.socials.map(s => {
       const icon = SOCIAL[s.key];
@@ -187,6 +235,10 @@
           <nav aria-label="خدماتنا" data-label-ar="خدماتنا" data-label-en="Our services">
             <h2 class="footer-title" data-ar="خدماتنا" data-en="Our services">خدماتنا</h2>
             <div class="footer-links">${services}</div>
+          </nav>
+          <nav class="footer-courses" aria-label="الدورات" data-label-ar="الدورات" data-label-en="Courses">
+            <h2 class="footer-title" data-ar="الدورات" data-en="Courses">الدورات</h2>
+            <div class="footer-links">${courseLinks}</div>
           </nav>
           <div class="footer-contact-col">
             <h2 class="footer-title" data-ar="تواصل معنا" data-en="Get in touch">تواصل معنا</h2>
@@ -426,6 +478,7 @@
 
   /* ---------- Boot ---------- */
   renderNav();
+  renderCourseSwitch();
   renderFooter();
   setupFloatingWhatsApp();
   setupSpotlight();

@@ -161,6 +161,15 @@ html[dir="rtl"] .offer::after{animation-name:offerSweepRtl}
 /* ---------- workshop page: second button to the online course ---------- */
 .live-dot{width:8px;height:8px;flex:none;border-radius:50%;background:#ff5b5b;animation:offerDot 1.6s ease-out infinite}
 .btn--online{gap:10px}
+/* sponsor button: gradient ring, beating heart */
+.btn--sponsor{position:relative;gap:9px;color:#fff;border:0;background:linear-gradient(#0c4740,#0c4740) padding-box,linear-gradient(120deg,#ff7a8a,#edbd4d,#ff7a8a) border-box;border:2px solid transparent;
+  background-size:100% 100%,200% 100%;animation:sponsorRing 4s linear infinite;box-shadow:0 10px 26px rgba(255,106,128,.22)}
+.btn--sponsor:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(255,106,128,.35)}
+:root[data-theme="light"] .btn--sponsor{color:#7a1f2c;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#ff7a8a,#e0a93a,#ff7a8a) border-box;background-size:100% 100%,200% 100%}
+.sponsor-heart{width:19px;height:19px;flex:none;fill:#ff5d73;animation:sponsorBeat 1.4s ease-in-out infinite}
+@keyframes sponsorBeat{0%,60%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(.95)}45%{transform:scale(1.12)}}
+@keyframes sponsorRing{to{background-position:0 0,200% 0}}
+@media (prefers-reduced-motion:reduce){.btn--sponsor,.sponsor-heart{animation:none}}
 
 /* ---------- online page: its own hero layout (photo card + floating price, feature row) ---------- */
 @media (min-width:961px){body[data-online] .course-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}

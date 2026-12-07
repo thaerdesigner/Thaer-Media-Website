@@ -98,7 +98,8 @@
     room: '<circle cx="12" cy="7" r="3"/><path d="M5 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/><path d="M3 11h4M17 11h4"/>',
     heart: '<path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.6 1.1 5.1 3 1.5-1.9 3.1-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/>'
   };
-  const here = href => { const a = document.createElement('a'); a.href = url(href); return a.pathname === location.pathname; };
+  const clean = path => path.replace(/(\.html|\/index\.html|\/)$/, '');
+  const here = href => { const a = document.createElement('a'); a.href = url(href); return clean(a.pathname) === clean(location.pathname); };
   function courseCard(c) {
     const cur = here(c.href) ? ' aria-current="page"' : '';
     return `<a class="course-card course-card--${esc(c.icon)}" href="${esc(url(c.href))}"${cur}>

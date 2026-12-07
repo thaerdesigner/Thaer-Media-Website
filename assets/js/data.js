@@ -155,7 +155,7 @@ const SITE_DATA = window.SITE_DATA = {
     { href: "#home",         ar: "الرئيسية",     en: "Home" },
     { href: "#services",     ar: "خدماتنا",      en: "Services" },
     { ar: "الدورات", en: "Courses", menu: [
-        { href: "courses.online.html",   icon: "online", ar: "الكورس أونلاين",  en: "Online course",
+        { href: "courses.online",          icon: "online", ar: "الكورس أونلاين",  en: "Online course",
           tagAr: "<span class='num-ltr'>$15</span> · خصم <span class='num-ltr'>30%</span>", tagEn: "$15 · 30% off" },
         { href: "socialmedia.courses1/", icon: "room",   ar: "الورشة الوجاهية", en: "In-person workshop",
           tagAr: "<span class='num-ltr'>15</span> ساعة تدريب عملي", tagEn: "15 hours of hands-on training" },

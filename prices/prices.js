@@ -118,7 +118,15 @@
   };
 
   const ids = P.categories.map(c => c.id);
-  let active = ids.indexOf(location.hash.slice(1)) !== -1 ? location.hash.slice(1) : ids[0];
+  /* each service has its own page (prices.social/ …); prices/ opens on the first one */
+  const start = document.body.dataset.cat || location.hash.slice(1);
+  let active = ids.indexOf(start) !== -1 ? start : ids[0];
+  const catPath = id => new URL(S.url('prices.' + id + '/')).pathname;
+  const TITLES = { social: ['أسعار تصاميم السوشيال ميديا', 'Social media design prices'], print: ['أسعار تصاميم المطبوعات', 'Print design prices'],
+    brand: ['أسعار الهوية البصرية', 'Visual identity prices'], content: ['أسعار صناعة المحتوى', 'Content creation prices'], ads: ['أسعار الحملات الإعلانية', 'Ad campaign prices'] };
+  const setTitle = id => { const v = TITLES[id]; if (!v) return;
+    document.body.setAttribute('data-title-ar', v[0] + ' | Thaer Media'); document.body.setAttribute('data-title-en', v[1] + ' | Thaer Media');
+    document.title = v[lang() === 'en' ? 1 : 0] + ' | Thaer Media'; };
 
   function render() {
     $('pricesTabs').innerHTML = P.categories.map(cat => `
@@ -153,7 +161,8 @@
     document.querySelectorAll('.prices-section').forEach(sec => { sec.hidden = sec.id !== id; });
     const panel = $(id);
     if (panel && !S.reducedMotion.matches) { panel.classList.remove('is-in'); void panel.offsetWidth; panel.classList.add('is-in'); }
-    safe(() => history.replaceState(null, '', '#' + id));
+    safe(() => history.replaceState(null, '', catPath(id) + location.search));
+    setTitle(id);
     /* keep the tab bar in view: bring the list top under the sticky bar if the visitor had scrolled past it */
     if (opts && opts.scroll) {
       const bar = document.querySelector('.prices-tabbar');

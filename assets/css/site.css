@@ -468,6 +468,8 @@ html[dir="rtl"] .field input[type="tel"],html[dir="rtl"] .field input[type="emai
   border:1px solid rgba(237,189,77,.16);
 }
 .portrait-badge{position:absolute;z-index:2;white-space:nowrap}
+/* light theme: the photo behind the badges is lighter, so the text needs a paler gold to stay above 4.5:1 */
+:root[data-theme="light"] .portrait-badge{color:#fff1d2}
 
 /* ---------- Ambient motion ---------- */
 .portrait{animation:drift 8s ease-in-out infinite}

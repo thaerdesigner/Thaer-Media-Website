@@ -293,7 +293,7 @@ html[lang="en"] .review blockquote{line-height:1.5}
 .prices-band-copy p{color:var(--text);font-size:var(--fs-lead);font-weight:600;justify-self:center;text-align:center}
 .prices-band-copy p{max-width:62ch;line-height:1.7;text-align:center;text-align-last:center;text-wrap:balance}
 .prices-band-copy .btn{margin-top:20px;justify-self:center}
-@media (max-width:600px){.prices-band-copy{gap:10px}.prices-band-copy .btn{margin-top:14px}}
+@media (max-width:600px){.prices-band-copy{gap:10px}.prices-band-copy p{font-size:.84rem;max-width:none;line-height:1.75}.prices-band-copy .btn{margin-top:14px}}
 .prices-band-list{display:grid;gap:10px;margin:0;padding:0}
 .prices-band-list a{
   display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;border-radius:var(--radius-sm);

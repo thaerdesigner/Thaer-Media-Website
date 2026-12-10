@@ -231,3 +231,38 @@ html[dir="rtl"] .plan-perks::after{animation-name:perksShineRtl}
 /* the tab already names the service: only its short description stays above the cards */
 .prices-section .section-head{margin-bottom:clamp(14px,2vw,20px)}
 .prices-section .section-head p{margin:0}
+
+/* ---------- prices/: one card per service ---------- */
+.prices-hub{padding-top:clamp(20px,3vw,32px)}
+.svc-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin:0;padding:0;list-style:none}
+.svc-grid>li{grid-column:span 2;display:grid}
+.svc-grid>li:nth-child(n+4){grid-column:span 3}
+.svc-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:clamp(20px,2.4vw,28px);border-radius:var(--radius-lg,22px);color:var(--text);
+  transition:transform .25s var(--ease),border-color .25s var(--ease),background-color .25s var(--ease)}
+.svc-card:hover{transform:translateY(-4px);border-color:rgba(237,189,77,.55)}
+:root[data-theme="light"] .svc-card:hover{border-color:rgba(11,107,91,.4)}
+.svc-name{font-size:clamp(1.1rem,1.6vw,1.35rem);line-height:1.4;margin:0}
+.svc-price{display:flex;align-items:baseline;gap:8px;margin:0;color:var(--muted)}
+.svc-price-main{font-size:clamp(1.25rem,2vw,1.6rem);font-weight:800;color:var(--gold)}
+:root[data-theme="light"] .svc-price-main{color:var(--accent-text)}
+.svc-price-main.svc-price-quote{font-size:clamp(1.05rem,1.5vw,1.25rem)}
+.svc-btn{margin-top:auto;pointer-events:none}
+
+@media (max-width:720px){
+  .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .svc-grid>li,.svc-grid>li:nth-child(n+4){grid-column:span 1}
+  .svc-grid>li:last-child{grid-column:1/-1}
+  .svc-card{padding:16px;gap:8px}
+  .svc-name{font-size:1rem}
+  .svc-price{flex-wrap:wrap;gap:4px 6px;font-size:.85rem}
+  .svc-price-main{font-size:1.15rem}
+  .svc-price-main.svc-price-quote{font-size:.95rem}
+  .svc-btn{font-size:.8rem;padding:8px 14px}
+}
+
+/* ---------- service pages: back to all services ---------- */
+.prices-back{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:8px 16px;border-radius:var(--radius-pill);border:1px solid var(--border);
+  background:var(--surface);font-weight:700;font-size:.92rem;color:var(--text);transition:border-color .25s var(--ease),background-color .25s var(--ease)}
+.prices-back:hover{border-color:rgba(237,189,77,.55);background:var(--surface-hover)}
+.prices-back svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;color:var(--gold)}
+:root[data-theme="light"] .prices-back svg{color:var(--accent-text)}

@@ -103,85 +103,54 @@
       </li>`;
   }
 
-  /* ---------- Tabs: one service at a time ---------- */
-  const CAT_ICONS = {
-    /* a social post: picture + like */
-    social: '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-4.5-4.5L8 19"/><path d="M15.6 20.2s-2.6-1.5-2.6-3.2a1.3 1.3 0 0 1 2.6-.6 1.3 1.3 0 0 1 2.6.6c0 1.7-2.6 3.2-2.6 3.2Z" fill="currentColor" stroke="none"/>',
-    /* a printed flyer: page with folded corner, picture and text lines */
-    print: '<path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8Z"/><path d="M14 3v5h5"/><rect x="8" y="10.5" width="8" height="4.5" rx="1"/><path d="M8 18h5"/>',
-    /* a colour palette */
-    brand: '<path d="M12 3a9 9 0 0 0 0 18c1.4 0 2-1 2-2 0-1.4-1.2-1.8-1.2-3 0-1 .8-1.8 1.9-1.8H17a4 4 0 0 0 4-4C21 6.4 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1.1" fill="currentColor"/><circle cx="10" cy="7" r="1.1" fill="currentColor"/><circle cx="15" cy="7.2" r="1.1" fill="currentColor"/>',
-    /* a film clapperboard */
-    content: '<path d="M4 10h16v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="m4 10-.6-3.4a1.5 1.5 0 0 1 1.2-1.7l12.8-2.3a1.5 1.5 0 0 1 1.7 1.2L19.7 7Z"/><path d="m8.5 4.2 2.4 4M13.6 3.3l2.4 4"/>',
-    /* a megaphone */
-    ads: '<path d="M3 10.5v3a1.5 1.5 0 0 0 1.5 1.5H7l8 4.5V4.5L7 9H4.5A1.5 1.5 0 0 0 3 10.5Z"/><path d="M7 15v3.5a1.5 1.5 0 0 0 3 0V16.3"/><path d="M18.5 9.5a3.5 3.5 0 0 1 0 5"/>'
+  /* ---------- Pages: prices/ lists the services, prices.<id>/ shows one ---------- */
+  const ids = P.categories.map(c => c.id);
+  const catPath = id => new URL(S.url('prices.' + id + '/')).pathname;
+  const active = document.body.dataset.cat;
+  /* old links like prices/#social open that service's own page */
+  if (!active && ids.indexOf(location.hash.slice(1)) !== -1) { location.replace(catPath(location.hash.slice(1)) + location.search); return; }
+  const T2 = { see: { ar: 'شاهد الباقات', en: 'See packages' } };
+  const SHORT = { social: { ar: 'تصاميم السوشيال ميديا', en: 'Social media design' }, print: { ar: 'تصاميم المطبوعات', en: 'Print design' },
+    brand: { ar: 'الهوية البصرية', en: 'Visual identity' }, content: { ar: 'صناعة المحتوى', en: 'Content creation' }, ads: { ar: 'الإعلانات الممولة', en: 'Sponsored ads' } };
+
+  /* lowest dollar price of a service, or null when every item is quoted */
+  const lowest = cat => {
+    const list = cat.items.map(i => ITEMS[i.id]).filter(i => !i.quote && i.usd != null).map(i => i.usd);
+    return list.length ? Math.min.apply(null, list) : null;
   };
 
-  const ids = P.categories.map(c => c.id);
-  /* each service has its own page (prices.social/ …); prices/ opens on the first one */
-  const start = document.body.dataset.cat || location.hash.slice(1);
-  let active = ids.indexOf(start) !== -1 ? start : ids[0];
-  const catPath = id => new URL(S.url('prices.' + id + '/')).pathname;
-  const TITLES = { social: ['أسعار تصاميم السوشيال ميديا', 'Social media design prices'], print: ['أسعار تصاميم المطبوعات', 'Print design prices'],
-    brand: ['أسعار الهوية البصرية', 'Visual identity prices'], content: ['أسعار صناعة المحتوى', 'Content creation prices'], ads: ['أسعار الحملات الإعلانية', 'Ad campaign prices'] };
-  const setTitle = id => { const v = TITLES[id]; if (!v) return;
-    document.body.setAttribute('data-title-ar', v[0] + ' | Thaer Media'); document.body.setAttribute('data-title-en', v[1] + ' | Thaer Media');
-    document.title = v[lang() === 'en' ? 1 : 0] + ' | Thaer Media'; };
+  function hubCard(cat) {
+    const min = lowest(cat);
+    const price = min == null
+      ? `<span class="svc-price-main svc-price-quote">${esc(t(T.quote))}</span>`
+      : `<span class="svc-price-from">${esc(t(T.from))}</span><bdi class="svc-price-main" dir="ltr">${esc(usd(min))}</bdi>`;
+    return `
+      <li><a class="svc-card card" href="${esc(catPath(cat.id))}">
+        <h2 class="svc-name">${esc(t(SHORT[cat.id] || cat.title))}</h2>
+        <p class="svc-price">${price}</p>
+        <span class="btn btn--primary btn--sm svc-btn">${esc(t(T2.see))}<svg class="icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a></li>`;
+  }
 
   function render() {
-    $('pricesTabs').innerHTML = P.categories.map(cat => `
-      <button class="prices-tab" type="button" role="tab" id="tab-${esc(cat.id)}" data-cat="${esc(cat.id)}" aria-controls="${esc(cat.id)}" aria-selected="${cat.id === active}" tabindex="${cat.id === active ? 0 : -1}">
-        <svg viewBox="0 0 24 24" aria-hidden="true">${CAT_ICONS[cat.id] || ''}</svg><span>${esc(t(cat.title))}</span>
-      </button>`).join('');
+    if (!active) {
+      $('pricesList').innerHTML = `<section class="prices-section prices-hub"><div class="container"><ul class="svc-grid">${P.categories.map(hubCard).join('')}</ul></div></section>`;
+      return;
+    }
+    const cat = P.categories.find(c => c.id === active);
+    if (!cat) return;
     /* revisions note: a highlighted strip; «مجاني / free» and the price stand out */
     const policy = esc(t(P.revisions)).replace(/(مجاني|free)/i, '<strong class="policy-free">$1</strong>').replace(/(5 دولارات|\$5)/, '<strong>$1</strong>');
     $('pricesPolicy').innerHTML = `<span class="policy-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="policy-text">${policy}</span>`;
-    $('pricesList').innerHTML = P.categories.map(cat => `
-      <section class="prices-section" id="${esc(cat.id)}" role="tabpanel" aria-labelledby="tab-${esc(cat.id)}"${cat.id === active ? '' : ' hidden'}>
+    $('pricesList').innerHTML = `
+      <section class="prices-section" id="${esc(cat.id)}">
         <div class="container">
-          <div class="section-head">
-            <h2 class="sr-only">${esc(t(cat.title))}</h2>
-            ${cat.intro ? `<p>${esc(t(cat.intro))}</p>` : ''}
-          </div>
+          ${cat.intro ? `<div class="section-head"><p>${esc(t(cat.intro))}</p></div>` : ''}
           <ul class="plans plans--${['', 'one', 'two', 'three', 'four', 'five', 'six'][cat.items.length] || 'many'}">${cat.items.map(i => card(ITEMS[i.id])).join('')}</ul>
           ${cat.note ? `<p class="prices-note">${esc(t(cat.note))}</p>` : ''}
         </div>
-      </section>`).join('');
+      </section>`;
   }
-
-  function showCat(id, opts) {
-    if (ids.indexOf(id) === -1) return;
-    active = id;
-    document.querySelectorAll('.prices-tab').forEach(tab => {
-      const on = tab.dataset.cat === id;
-      tab.setAttribute('aria-selected', String(on));
-      tab.tabIndex = on ? 0 : -1;
-      if (on) tab.scrollIntoView({ block: 'nearest', inline: 'center', behavior: S.reducedMotion.matches ? 'auto' : 'smooth' });
-    });
-    document.querySelectorAll('.prices-section').forEach(sec => { sec.hidden = sec.id !== id; });
-    const panel = $(id);
-    if (panel && !S.reducedMotion.matches) { panel.classList.remove('is-in'); void panel.offsetWidth; panel.classList.add('is-in'); }
-    safe(() => history.replaceState(null, '', catPath(id) + location.search));
-    setTitle(id);
-    /* keep the tab bar in view: bring the list top under the sticky bar if the visitor had scrolled past it */
-    if (opts && opts.scroll) {
-      const bar = document.querySelector('.prices-tabbar');
-      const top = $('pricesPolicy').getBoundingClientRect().top;
-      if (top < bar.getBoundingClientRect().bottom) window.scrollTo({ top: window.scrollY + top - bar.getBoundingClientRect().bottom - 8, behavior: 'auto' });
-    }
-  }
-  $('pricesTabs').addEventListener('click', e => { const tab = e.target.closest('.prices-tab'); if (tab) showCat(tab.dataset.cat, { scroll: true }); });
-  $('pricesTabs').addEventListener('keydown', e => {
-    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
-    e.preventDefault();
-    const rtl = document.documentElement.dir === 'rtl';
-    let i = ids.indexOf(active);
-    if (e.key === 'Home') i = 0; else if (e.key === 'End') i = ids.length - 1;
-    else i = (i + ((e.key === 'ArrowLeft') === rtl ? 1 : -1) + ids.length) % ids.length;
-    showCat(ids[i], { scroll: true });
-    $('tab-' + ids[i]).focus();
-  });
-  window.addEventListener('hashchange', () => showCat(location.hash.slice(1), { scroll: true }));
 
   /* ---------- Order (cart) ---------- */
   let cart = (safe(() => JSON.parse(localStorage.getItem(KEY))) || []).filter(l => ITEMS[l.id]);

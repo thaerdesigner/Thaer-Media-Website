@@ -309,17 +309,19 @@ html[lang="en"] .review blockquote{line-height:1.5}
 .prices-band-copy p{max-width:62ch;line-height:1.7;text-align:center;text-align-last:center;text-wrap:balance}
 .prices-band-copy .btn{margin-top:20px;justify-self:center}
 @media (max-width:600px){.prices-band-copy{gap:10px}.prices-band-copy p{font-size:.84rem;max-width:none;line-height:1.75}.prices-band-copy .btn{margin-top:14px}}
-.prices-band-list{display:grid;gap:10px;margin:0;padding:0}
+.prices-band-list{justify-self:center;width:min(100%,640px);margin:10px 0 0;padding:0;list-style:none;border-top:1px solid var(--border)}
+.prices-band-list:empty{display:none}
+/* a plain price list: service on one side, its starting price on the other */
 .prices-band-list a{
-  display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;border-radius:var(--radius-sm);
-  background:var(--surface-hover);border:1px solid var(--border);font-weight:700;
-  transition:border-color .2s var(--ease),transform .2s var(--ease),color .2s var(--ease)
+  display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:14px 6px;
+  border-bottom:1px solid var(--border);font-weight:700;color:var(--text);
+  transition:color .2s var(--ease),border-color .2s var(--ease)
 }
-.prices-band-list a:hover{border-color:var(--accent-text);transform:translateX(-4px)}
-html[dir="ltr"] .prices-band-list a:hover{transform:translateX(4px)}
-.prices-band-price{flex:none;font-size:.95rem;font-weight:800;color:var(--accent-text);text-align:end}
+.prices-band-list a:hover{color:var(--accent-text);border-bottom-color:var(--accent-text)}
+.prices-band-price{flex:none;font-size:1rem;font-weight:800;color:var(--accent-text);text-align:end}
+.prices-band-price.is-quote{font-weight:600;color:var(--text-muted)}
 @media (max-width:900px){.prices-band{grid-template-columns:1fr}}
-@media (max-width:600px){.prices-band-list a{flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px;font-size:.92rem}.prices-band-price{text-align:start}}
+@media (max-width:600px){.prices-band-list a{flex-direction:column;align-items:flex-start;gap:2px;padding:12px 2px;font-size:.92rem}.prices-band-price{text-align:start;font-size:.92rem}}
 
 /* ---------- Client reviews: one review at a time (laptops & tablets) ---------- */
 .spot{display:grid;gap:22px}

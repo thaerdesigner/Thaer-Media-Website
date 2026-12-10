@@ -133,10 +133,12 @@
   };
   /* services as small chips: icon + name; a click scrolls to that service's work cover */
   document.getElementById('servicesGrid').innerHTML = D.services.map(s => `
-    <a class="service-chip" href="${esc(url(s.href))}" title="${esc(s.desc.ar)}">
+    <a class="service-chip" href="${esc(url(s.href))}" title="${esc(S.t(s.desc))}">
       <span class="service-chip-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${SERVICE_ICONS[s.icon] || ''}</svg></span>
       <span ${attrs(s.title)}>${esc(s.title.ar)}</span>
     </a>`).join('');
+  /* the description tooltip follows the page language */
+  S.onLanguageChange(() => document.querySelectorAll('#servicesGrid .service-chip').forEach((chip, i) => { chip.title = S.t(D.services[i].desc); }));
 
   /* ---------- Work ---------- */
   document.getElementById('workGrid').innerHTML = D.workTeaser.map(w => `
@@ -460,7 +462,8 @@
     band.innerHTML = PR.categories.map(cat => {
       /* keep dollar amounts like 10$ / $10 in left-to-right order inside Arabic text */
       const price = S.esc(cat.teaser ? S.t(cat.teaser) : '').replace(/(\$?\d[\d.,]*\$?)/g, '<span class="num-ltr">$1</span>');
-      return `<li><a href="${S.esc(S.url('prices.' + cat.id + '/'))}"><span>${S.esc(S.t(cat.title))}</span><span class="prices-band-price">${price}</span></a></li>`;
+      const quote = !/\d/.test(price) ? ' is-quote' : '';   // "custom quote" rows read quieter than real prices
+      return `<li><a href="${S.esc(S.url('prices.' + cat.id + '/'))}"><span>${S.esc(S.t(cat.title))}</span><span class="prices-band-price${quote}">${price}</span></a></li>`;
     }).join('');
   }
   renderPricesBand();

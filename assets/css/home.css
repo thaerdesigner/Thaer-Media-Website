@@ -109,6 +109,7 @@ html[dir="ltr"] .promo-cta{left:62.5%}
   .promo-slider .slider-arrow{position:static;translate:none}
   .promo-slider .slider-dots{display:none}
   .promo-cta{position:static;translate:none;flex:1;max-width:260px}
+  .promo-slider.is-video-slide .promo-cta{opacity:1;visibility:visible;pointer-events:auto}
 }
 
 /* ---------- Services ---------- */

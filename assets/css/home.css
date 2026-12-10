@@ -288,7 +288,7 @@ html[lang="en"] .review blockquote{line-height:1.5}
 .prices-band-copy{display:grid;justify-items:start;gap:14px}
 .prices-band-copy h2{font-size:var(--fs-h2)}
 .prices-band-copy p{color:var(--text-muted);font-size:var(--fs-lead)}
-.prices-band-copy .btn{margin-top:6px}
+.prices-band-copy .btn{margin-top:6px;justify-self:center}
 .prices-band-list{display:grid;gap:10px;margin:0;padding:0}
 .prices-band-list a{
   display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;border-radius:var(--radius-sm);

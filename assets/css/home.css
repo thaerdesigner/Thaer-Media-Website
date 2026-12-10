@@ -83,6 +83,12 @@ html[dir="ltr"] .slider-arrow svg{transform:scaleX(-1)}
 .slider-dot:hover::before{background:var(--text-muted)}
 .slider-dot[aria-current="true"]:hover::before{background:var(--gold)}
 .slider.is-single .slider-controls{display:none}
+/* pause / play for content that advances by itself (icons are not mirrored) */
+.slider-toggle .icon-play{display:none}
+.slider-toggle.is-paused .icon-pause{display:none}
+.slider-toggle.is-paused .icon-play{display:block}
+html[dir="ltr"] .slider-toggle svg{transform:none}
+.slider-toggle .icon-play{fill:currentColor;stroke-width:1.6}
 
 /* ---------- Promo slider ---------- */
 .promo{padding-bottom:clamp(24px,4vw,40px)}
@@ -97,6 +103,7 @@ html[dir="ltr"] .slider-arrow svg{transform:scaleX(-1)}
 .promo-slider .slider-arrow[data-dir="prev"]{inset-inline-start:16px}
 .promo-slider .slider-arrow[data-dir="next"]{inset-inline-end:16px}
 .promo-slider .slider-dots{position:absolute;bottom:8px;left:50%;translate:-50% 0}
+.promo-slider .promo-toggle{top:auto;bottom:12px;inset-inline-end:16px;width:40px;height:40px;translate:none}
 .promo-slider .slider-dot::before{background:rgba(255,255,255,.5)}
 .promo-slider .slider-dot[aria-current="true"]::before{background:var(--gold)}
 /* The slide artwork leaves room for the button under the headline */

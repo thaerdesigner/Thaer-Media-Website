@@ -198,6 +198,29 @@
       <p ${attrs(p.desc)}>${esc(p.desc.ar)}</p>
     </li>`).join('');
 
+  /* ---------- Pause / play button for auto-advancing content ----------
+     Shown only when something actually moves by itself (hidden with reduced
+     motion). The label says what the button will do, in both languages. */
+  function autoplayToggle(btn, onChange) {
+    if (!btn) return { set() {} };
+    let off = false;
+    const label = () => {
+      const lang = document.documentElement.lang === 'en' ? 'en' : 'ar';
+      const k = off ? 'play' : 'pause';
+      btn.setAttribute('data-label-ar', btn.getAttribute(`data-${k}-ar`));
+      btn.setAttribute('data-label-en', btn.getAttribute(`data-${k}-en`));
+      btn.setAttribute('aria-label', btn.getAttribute(`data-${k}-${lang}`));
+      btn.title = btn.getAttribute(`data-${k}-${lang}`);
+      btn.classList.toggle('is-paused', off);
+    };
+    const sync = () => { btn.hidden = S.reducedMotion.matches; };
+    btn.addEventListener('click', () => { off = !off; label(); onChange(off); });
+    S.reducedMotion.addEventListener?.('change', sync);
+    S.onLanguageChange(label);
+    sync(); label();
+    return { get off() { return off; } };
+  }
+
   /* ---------- Testimonials ----------
      Two rows of message-style cards drifting in opposite directions. Each row
      holds its cards twice so the loop is seamless; the copy is hidden from
@@ -217,7 +240,8 @@
   const stage = document.getElementById('spotStage');
   const clientsBox = document.getElementById('spotClients');
   const SPOT_TIME = 5000;   // keep in sync with the spotProgress animation in home.css
-  let spotIndex = 0, spotTimer = null, spotVisible = false;
+  let spotIndex = 0, spotTimer = null, spotVisible = false, spotHover = false;
+  const spotToggle = autoplayToggle(spot.querySelector('[data-autoplay-toggle]'), () => restartSpot());
   stage.insertAdjacentHTML('beforeend', D.testimonials.map((item, i) => `
     <figure class="spot-item${i === 0 ? ' is-active' : ''}"${i === 0 ? '' : ' aria-hidden="true"'}>
       <blockquote ${attrs(item.quote)}>${esc(item.quote.ar)}</blockquote>
@@ -243,12 +267,17 @@
   function restartSpot() {
     clearTimeout(spotTimer);
     spot.classList.remove('is-running'); void spot.offsetWidth;
-    if (!spotVisible || S.reducedMotion.matches) return;
+    if (!spotVisible || spotHover || spotToggle.off || S.reducedMotion.matches) return;
     spot.classList.add('is-running');
     spotTimer = setTimeout(() => showSpot(spotIndex + 1), SPOT_TIME);
   }
   clientsBox.addEventListener('click', e => { const c = e.target.closest('.spot-client'); if (c) showSpot(+c.dataset.i); });
   spot.querySelectorAll('[data-spot]').forEach(btn => btn.addEventListener('click', () => showSpot(spotIndex + (btn.dataset.spot === 'next' ? 1 : -1))));
+  /* hold the current review while the mouse is over it or keyboard focus is inside */
+  spot.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { spotHover = true; restartSpot(); } });
+  spot.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { spotHover = false; restartSpot(); } });
+  spot.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) { spotHover = true; restartSpot(); } });
+  spot.addEventListener('focusout', e => { if (!spot.contains(e.relatedTarget)) { spotHover = false; restartSpot(); } });
   /* phones: swipe the box sideways to change the review */
   let touchX = null;
   stage.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
@@ -297,6 +326,8 @@
     let paused = false;
     let inView = true;
     if (slides.length < 2) { root.classList.add('is-single'); return; }
+    const toggleBtn = delay ? root.querySelector('[data-autoplay-toggle]') : null;
+    const toggle = autoplayToggle(toggleBtn, () => restart());
 
     dotsBox.innerHTML = slides.map((_, i) => `<button type="button" class="slider-dot" data-label-ar="الشريحة ${i + 1} من ${slides.length}" data-label-en="Slide ${i + 1} of ${slides.length}" aria-label="الشريحة ${i + 1} من ${slides.length}"></button>`).join('');
     const dots = [...dotsBox.children];
@@ -368,12 +399,12 @@
     /* each slide can stay longer (data-duration, e.g. a 10-second video) */
     function restart() {
       stop();
-      if (!delay || paused || !inView || S.reducedMotion.matches || document.hidden) return;
+      if (!delay || paused || toggle.off || !inView || S.reducedMotion.matches || document.hidden) return;
       const wait = Number(slides[index].dataset.duration) || delay;
       timer = setTimeout(() => { go(null, { step: 1 }); restart(); }, wait);
     }
 
-    root.querySelectorAll('.slider-arrow').forEach(btn => btn.addEventListener('click', () => go(null, { user: true, step: btn.dataset.dir === 'next' ? 1 : -1 })));
+    root.querySelectorAll('.slider-arrow[data-dir]').forEach(btn => btn.addEventListener('click', () => go(null, { user: true, step: btn.dataset.dir === 'next' ? 1 : -1 })));
     dots.forEach((dot, i) => dot.addEventListener('click', () => go(i, { user: true })));
     root.addEventListener('keydown', event => {
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
@@ -383,7 +414,7 @@
     });
     root.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { paused = true; stop(); } });
     root.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') { paused = false; restart(); } });
-    root.addEventListener('focusin', () => { paused = true; stop(); });
+    root.addEventListener('focusin', event => { if (event.target.matches(':focus-visible')) { paused = true; stop(); } });   // keyboard focus only: a tap must not freeze it
     root.addEventListener('focusout', event => { if (!root.contains(event.relatedTarget)) { paused = false; restart(); } });
     document.addEventListener('visibilitychange', restart);
     if ('IntersectionObserver' in window) {

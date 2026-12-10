@@ -175,7 +175,7 @@ html[dir="rtl"] .service-card:hover .card-link svg{transform:scaleX(-1) translat
 .work-card::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(3,24,22,.88) 0%,rgba(3,24,22,.35) 36%,transparent 62%)}
 .work-card-body{position:absolute;inset-inline:0;bottom:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px}
 .work-card h3{color:#fff;font-size:clamp(1.15rem,1rem + .6vw,1.5rem)}
-.work-card-arrow{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--gold);color:#1c1606;transition:transform .3s var(--ease)}
+.work-card-arrow{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:50%;background:rgba(3,24,22,.55);border:1px solid rgba(255,255,255,.3);color:#fff;transition:transform .3s var(--ease),background-color .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease)}
 .work-card-arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 html[dir="rtl"] .work-card-arrow svg{transform:scaleX(-1)}
 .work-card:hover img{transform:scale(1.06)}
@@ -188,6 +188,7 @@ html[dir="rtl"] .work-card-arrow svg{transform:scaleX(-1)}
 @keyframes coverFocus{0%,100%{box-shadow:var(--shadow),0 0 0 0 rgba(237,189,77,.55)}50%{box-shadow:var(--shadow),0 0 0 8px rgba(237,189,77,0)}}
 @keyframes arrowNudge{0%,100%{transform:none}50%{transform:scale(1.15)}}
 .work-card:hover .work-card-arrow{transform:scale(1.08)}
+.work-card:is(:hover,:focus-visible,.is-focus) .work-card-arrow{background:var(--gold);border-color:var(--gold);color:#1c1606}
 .work-card:focus-visible{box-shadow:var(--focus-ring);border-radius:var(--radius-lg)}
 @media (max-width:700px){.work-grid{grid-auto-rows:auto}.work-card--wide{aspect-ratio:3/2}.work-grid{grid-template-columns:1fr;gap:14px}.work-card-body{padding:16px 18px}.work-card-arrow{width:40px;height:40px}}
 
@@ -208,8 +209,9 @@ html[dir="rtl"] .work-card-arrow svg{transform:scaleX(-1)}
   background:var(--surface-hover);border:1px solid var(--border);font-weight:600;font-size:.95rem;
 }
 .about-points li::before{
-  content:"";width:20px;height:20px;flex:none;border-radius:50%;
-  background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231c1606' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat;
+  content:"";width:18px;height:18px;flex:none;background:var(--accent-quiet);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E") center/contain no-repeat;
 }
 @media (max-width:960px){.about-grid{column-gap:28px}.about-points{grid-template-columns:1fr}}
 @media (max-width:699px){
@@ -223,10 +225,11 @@ html[dir="rtl"] .work-card-arrow svg{transform:scaleX(-1)}
 .process-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:step}
 .process-step{display:flex;flex-direction:column;gap:8px;padding:22px 20px;overflow:hidden;transition:transform .3s var(--ease),border-color .3s var(--ease)}
 .process-step:hover{transform:translateY(-5px);border-color:rgba(237,189,77,.4)}
-.process-step:hover .process-num{color:rgba(237,189,77,.18)}
+.process-step:hover .process-num{color:rgba(124,203,183,.18)}
 .process-num{transition:color .3s var(--ease)}
-.process-num{font-size:2.4rem;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(237,189,77,.75)}
+.process-num{font-size:2.4rem;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(124,203,183,.75)}
 :root[data-theme="light"] .process-num{-webkit-text-stroke-color:rgba(11,107,91,.7)}
+:root[data-theme="light"] .process-step:hover .process-num{color:rgba(11,107,91,.12)}
 .process-step h3{font-size:var(--fs-h3)}
 .process-step p{color:var(--text-muted);font-size:.95rem}
 @media (max-width:1080px){.process-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -283,13 +286,18 @@ html[lang="en"] .review blockquote{line-height:1.5}
   --review-tag-bg:rgba(11,107,91,.09);
 }
 
+/* ---------- Closing call to action (homepage only) ----------
+   A calm, solid band: no radial washes, drifting glow or large shadow.
+   The shared .cta in site.css keeps its look on other pages (e.g. 404). */
+#contact .cta{background:#0b544b;border-color:var(--border-strong);box-shadow:none}
+#contact .cta::before{content:none}
+:root[data-theme="light"] #contact .cta{background:var(--surface-solid);border-color:var(--border-strong)}
+
 /* ---------- Prices band (links to /prices/) ---------- */
-.prices-band{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,56px);padding:clamp(24px,4vw,44px);border-color:rgba(237,189,77,.4)}
-:root[data-theme="light"] .prices-band{border-color:rgba(11,107,91,.3)}
+.prices-band{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,56px);padding:clamp(24px,4vw,44px);border-color:var(--border-strong)}
 .prices-band-copy{display:grid;justify-items:start;gap:14px}
 .prices-band-copy{gap:12px}
-.prices-band-copy h2{font-size:var(--fs-h2);color:var(--gold);justify-self:center;text-align:center}
-:root[data-theme="light"] .prices-band-copy h2{color:var(--accent-text)}
+.prices-band-copy h2{font-size:var(--fs-h2);color:var(--text);justify-self:center;text-align:center}
 .prices-band-copy p{color:var(--text);font-size:var(--fs-lead);font-weight:600;justify-self:center;text-align:center}
 .prices-band-copy p{max-width:62ch;line-height:1.7;text-align:center;text-align-last:center;text-wrap:balance}
 .prices-band-copy .btn{margin-top:20px;justify-self:center}
@@ -375,8 +383,8 @@ html[dir="ltr"] .spot-progress{transform-origin:left}
 
 /* ---------- Headline words rise in ---------- */
 .hero-word{display:inline-block}
-.js .hero h1.is-words-in .hero-word{animation:wordIn .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 90ms + 120ms)}
-@keyframes wordIn{from{opacity:0;transform:translateY(.55em) rotate(2deg);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.js .hero h1.is-words-in .hero-word{animation:wordIn .45s var(--ease) both;animation-delay:calc(var(--i) * 50ms + 80ms)}
+@keyframes wordIn{from{opacity:0;transform:translateY(.3em)}to{opacity:1;transform:none}}
 
 /* ---------- Portrait tilt ---------- */
 .hero-visual{perspective:1100px}

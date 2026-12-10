@@ -43,6 +43,7 @@
   --text-muted:rgba(244,247,243,.74);
   --text-subtle:rgba(244,247,243,.56);
   --accent-text:var(--gold);
+  --accent-quiet:#7ccbb7;
 
   /* Buttons */
   --btn-primary-bg:linear-gradient(110deg,#f1c64f 0%,#d5a033 100%);
@@ -101,6 +102,7 @@
   --text-muted:rgba(6,40,37,.76);
   --text-subtle:rgba(6,40,37,.68);
   --accent-text:#0b6b5b;
+  --accent-quiet:#0b6b5b;
   --btn-primary-bg:linear-gradient(115deg,#0b725e 0%,#075047 100%);
   --btn-primary-text:#ffffff;
   --btn-primary-shadow:0 10px 26px rgba(7,80,71,.24);
@@ -164,7 +166,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .section + .section{padding-top:0}
 
 /* ---------- Typography helpers ---------- */
-.kicker{color:var(--accent-text)}
+.kicker{color:var(--accent-quiet)}
 .eyebrow{
   display:inline-flex;align-items:center;gap:8px;
   padding:6px 14px;border-radius:var(--radius-pill);
@@ -466,15 +468,12 @@ html[dir="rtl"] .field input[type="tel"],html[dir="rtl"] .field input[type="emai
 .portrait{animation:drift 8s ease-in-out infinite}
 .portrait-badge{animation:badgeFloat 3.6s ease-in-out infinite}
 .portrait-badge + .portrait-badge{animation-delay:-1.8s}
-.eyebrow::before{animation:dotPulse 2.4s ease-in-out infinite}
+.portrait-badge::before{animation:dotPulse 2.4s ease-in-out infinite}
 .portrait::before{animation:ringPulse 5s ease-in-out infinite}
 @keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes badgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes dotPulse{0%,100%{box-shadow:0 0 0 0 rgba(237,189,77,.45)}60%{box-shadow:0 0 0 6px rgba(237,189,77,0)}}
 @keyframes ringPulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.02)}}
-.floating-whatsapp{animation:waFloat 3s ease-in-out infinite,waPulse 2.8s ease-out infinite}
-@keyframes waFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
-@keyframes waPulse{0%{box-shadow:0 10px 26px rgba(0,0,0,.28),0 0 0 0 rgba(37,211,102,.45)}70%,100%{box-shadow:0 10px 26px rgba(0,0,0,.28),0 0 0 12px rgba(37,211,102,0)}}
 .cta::before{content:"";position:absolute;inset:-40%;z-index:0;pointer-events:none;background:radial-gradient(circle at 30% 30%,rgba(237,189,77,.14),transparent 30%),radial-gradient(circle at 70% 70%,rgba(28,139,117,.35),transparent 32%);filter:blur(20px);animation:cardGlow 12s ease-in-out infinite alternate}
 .cta > *{position:relative;z-index:1}
 @keyframes cardGlow{0%{transform:translate(-10%,-6%) scale(.9);opacity:.6}50%{transform:translate(6%,5%) scale(1.04);opacity:.9}100%{transform:translate(12%,-3%) scale(.97);opacity:.7}}
@@ -578,8 +577,7 @@ html[dir="ltr"] .scroll-progress{transform-origin:left}
   font:inherit;font-size:.95rem;font-weight:700;color:var(--gold);cursor:pointer;white-space:nowrap;transition:background-color .2s var(--ease)}
 :root[data-theme="light"] .nav-drop-btn{color:var(--accent-text)}
 .nav-drop-btn:hover,.nav-drop.is-open .nav-drop-btn{background:var(--surface-hover)}
-.nav-new-dot{position:absolute;top:6px;inset-inline-end:26px;width:7px;height:7px;border-radius:50%;background:#ff5b5b;animation:navDot 1.8s ease-out infinite}
-@keyframes navDot{0%{box-shadow:0 0 0 0 rgba(255,91,91,.55)}100%{box-shadow:0 0 0 7px rgba(255,91,91,0)}}
+.nav-new-dot{position:absolute;top:6px;inset-inline-end:26px;width:7px;height:7px;border-radius:50%;background:#ff5b5b}
 .nav-chevron{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease)}
 .nav-drop.is-open .nav-chevron{transform:rotate(180deg)}
 .nav-drop-panel{position:absolute;top:calc(100% + 14px);inset-inline-start:50%;translate:50% 0;width:330px;display:grid;gap:6px;padding:10px;
@@ -608,7 +606,6 @@ html[dir="ltr"] .nav-drop-panel{translate:-50% 0}
     display:none;opacity:1;visibility:visible;transform:none}
   .nav-drop.is-open .nav-drop-panel{display:grid}
 }
-@media (prefers-reduced-motion:reduce){.nav-new-dot{animation:none}}
 
 /* ---------- Course pages: switch bar ---------- */
 .course-switch{display:flex;justify-content:center;padding-top:clamp(18px,3vw,28px)}

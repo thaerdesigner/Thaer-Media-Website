@@ -400,3 +400,17 @@ html[dir="ltr"] .spot-progress{transform-origin:left}
 .service-deco svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
 .service-card:hover .service-deco{opacity:.18;transform:rotate(0deg) scale(1.05)}
 :root[data-theme="light"] .service-deco{color:var(--accent-text);opacity:.08}
+
+/* ---------- Services as compact chips ---------- */
+.services-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.services-chips:empty{min-height:120px}
+.service-chip{display:inline-flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:var(--radius-pill);
+  background:var(--surface);border:1px solid var(--border);box-shadow:var(--inset-highlight),var(--shadow-sm);
+  font-weight:700;font-size:1rem;color:var(--text);transition:transform .25s var(--ease),border-color .25s var(--ease),background-color .25s var(--ease)}
+html[dir="rtl"] .service-chip{padding:8px 8px 8px 18px}
+.service-chip:hover{transform:translateY(-3px);border-color:rgba(237,189,77,.55);background:var(--surface-hover)}
+:root[data-theme="light"] .service-chip:hover{border-color:rgba(11,107,91,.4)}
+.service-chip-icon{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:50%;background:rgba(237,189,77,.14);color:var(--gold)}
+:root[data-theme="light"] .service-chip-icon{background:rgba(11,107,91,.1);color:var(--accent-text)}
+.service-chip-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:600px){.services-chips{gap:8px}.service-chip{font-size:.9rem}.service-chip-icon{width:32px;height:32px}.service-chip-icon svg{width:17px;height:17px}}

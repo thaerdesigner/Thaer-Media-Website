@@ -131,13 +131,11 @@
     content: '<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10.5 5.2-3a.5.5 0 0 1 .8.4v8.2a.5.5 0 0 1-.8.4l-5.2-3"/><path d="m7.5 9.5 4 2.5-4 2.5Z"/>',
     marketing: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/><path d="M15 8h5v5"/>'
   };
+  /* services as small chips: icon + name; a click scrolls to that service's work cover */
   document.getElementById('servicesGrid').innerHTML = D.services.map(s => `
-    <a class="service-card card" href="${esc(url(s.href))}">
-      <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${SERVICE_ICONS[s.icon] || ''}</svg></span>
-      <span class="service-deco" aria-hidden="true"><svg viewBox="0 0 24 24">${SERVICE_ICONS[s.icon] || ''}</svg></span>
-      <h3 ${attrs(s.title)}>${esc(s.title.ar)}</h3>
-      <p ${attrs(s.desc)}>${esc(s.desc.ar)}</p>
-      <span class="card-link"><span data-ar="${s.href.startsWith('contact') ? 'اطلب الخدمة' : 'شاهد الأعمال'}" data-en="${s.href.startsWith('contact') ? 'Request this service' : 'View the work'}">${s.href.startsWith('contact') ? 'اطلب الخدمة' : 'شاهد الأعمال'}</span>${S.icons.arrow}</span>
+    <a class="service-chip" href="${esc(url(s.href))}" title="${esc(s.desc.ar)}">
+      <span class="service-chip-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${SERVICE_ICONS[s.icon] || ''}</svg></span>
+      <span ${attrs(s.title)}>${esc(s.title.ar)}</span>
     </a>`).join('');
 
   /* ---------- Work ---------- */
@@ -157,7 +155,7 @@
      and highlight it; the visitor then opens the gallery from the cover.
      Services without a portfolio (content, marketing) go to the contact page. */
   document.getElementById('servicesGrid').addEventListener('click', event => {
-    const card = event.target.closest('.service-card');
+    const card = event.target.closest('.service-chip');
     if (!card || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const service = D.services[[...card.parentElement.children].indexOf(card)];
     const cover = service && document.querySelector(`.work-card[data-work="${CSS.escape(service.href)}"]`);

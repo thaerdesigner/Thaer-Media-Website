@@ -290,7 +290,7 @@ html[lang="en"] .review blockquote{line-height:1.5}
 .prices-band-copy{gap:8px}
 .prices-band-copy h2{font-size:var(--fs-h2);color:var(--gold);justify-self:center;text-align:center}
 :root[data-theme="light"] .prices-band-copy h2{color:var(--accent-text)}
-.prices-band-copy p{color:var(--text);font-size:var(--fs-lead);font-weight:600}
+.prices-band-copy p{color:var(--text);font-size:var(--fs-lead);font-weight:600;justify-self:center;text-align:center}
 .prices-band-copy .btn{margin-top:18px;justify-self:center}
 .prices-band-list{display:grid;gap:10px;margin:0;padding:0}
 .prices-band-list a{

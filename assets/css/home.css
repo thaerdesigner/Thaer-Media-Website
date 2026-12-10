@@ -283,7 +283,7 @@ html[lang="en"] .review blockquote{line-height:1.5}
 }
 
 /* ---------- Prices band (links to /prices/) ---------- */
-.prices-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,56px);padding:clamp(24px,4vw,44px);border-color:rgba(237,189,77,.4)}
+.prices-band{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,56px);padding:clamp(24px,4vw,44px);border-color:rgba(237,189,77,.4)}
 :root[data-theme="light"] .prices-band{border-color:rgba(11,107,91,.3)}
 .prices-band-copy{display:grid;justify-items:start;gap:14px}
 .prices-band-copy h2{font-size:var(--fs-h2)}

@@ -104,3 +104,16 @@ html[dir="ltr"] .lightbox-nav svg{transform:scaleX(-1)}
   .lightbox-nav[data-dir="prev"]{inset-inline-start:calc(50% - 60px)}
   .lightbox-nav[data-dir="next"]{inset-inline-end:calc(50% - 60px)}
 }
+
+/* ---------- Registration notification on gallery pages (phones) ----------
+   A compact single row in the same bottom band as the floating WhatsApp
+   button, so it covers far less of the artwork. Text and the register
+   button stay; only the decorative tick is dropped. */
+@media (max-width:480px){
+  .reg-toast{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px}
+  html[dir="rtl"] .reg-toast{padding:8px 12px 8px 8px}
+  .reg-toast .reg-icon{display:none}
+  .reg-toast .reg-name{font-size:.84rem;line-height:1.3}
+  .reg-toast .reg-top,.reg-toast .reg-course{font-size:.7rem;line-height:1.35}
+  .reg-toast .reg-cta{grid-column:auto;align-self:center;padding:8px 11px;font-size:.76rem}
+}

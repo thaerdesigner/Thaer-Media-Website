@@ -132,13 +132,145 @@
     marketing: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/><path d="M15 8h5v5"/>'
   };
   /* services as small chips: icon + name; a click scrolls to that service's work cover */
-  document.getElementById('servicesGrid').innerHTML = D.services.map(s => `
-    <a class="service-chip" href="${esc(url(s.href))}" title="${esc(S.t(s.desc))}">
+  document.getElementById('servicesGrid').innerHTML = D.services.map((s, i) => `
+    <a class="service-chip" href="${esc(url(s.href))}" aria-describedby="serviceDesc${i}">
       <span class="service-chip-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${SERVICE_ICONS[s.icon] || ''}</svg></span>
       <span ${attrs(s.title)}>${esc(s.title.ar)}</span>
+      <span class="service-chip-desc" id="serviceDesc${i}" hidden ${attrs(s.desc)}>${esc(S.t(s.desc))}</span>
     </a>`).join('');
-  /* the description tooltip follows the page language */
-  S.onLanguageChange(() => document.querySelectorAll('#servicesGrid .service-chip').forEach((chip, i) => { chip.title = S.t(D.services[i].desc); }));
+
+  /* Service descriptions: screen readers get them through aria-describedby;
+     sighted visitors see one shared tooltip on mouse hover, on keyboard focus
+     and on a long press with a finger (a normal tap still opens the service).
+     Escape closes it; the mouse can move onto it without it vanishing. */
+  (() => {
+    const grid = document.getElementById('servicesGrid');
+    const tip = document.createElement('div');
+    tip.className = 'service-tip';
+    tip.setAttribute('aria-hidden', 'true');                     // read through aria-describedby instead
+    document.body.append(tip);
+    let owner = null, hideTimer = null, pressTimer = null, pressed = false, mode = '';
+    /* a space between the section intro and the services, opened only when
+       the tip cannot sit right next to its service without covering something */
+    const slot = document.createElement('div');
+    slot.className = 'service-tip-slot';
+    grid.before(slot);
+    const head = grid.closest('.container')?.querySelector('.section-head');
+    const nextBox = document.querySelector('.prices-band');
+    /* keep the services still under the pointer/finger while the space opens
+       or closes (measured on the grid: a hovered service lifts a little);
+       the tip itself must never end up under the sticky header */
+    const safeTop = () => { const h = document.querySelector('.site-header'); return Math.max(12, h ? h.getBoundingClientRect().bottom + 8 : 12); };
+    function steady(change) {
+      const before = grid.getBoundingClientRect().top;
+      change();
+      let delta = grid.getBoundingClientRect().top - before;
+      if (tip.classList.contains('in-slot')) delta = Math.min(delta, tip.getBoundingClientRect().top - safeTop());
+      if (Math.round(delta)) window.scrollBy({ top: delta, behavior: 'instant' });
+    }
+    function closeSlot(keep) {
+      if (mode !== 'slot') return;
+      const done = () => { slot.style.height = ''; tip.classList.remove('in-slot'); document.body.append(tip); };
+      keep ? steady(done) : done();
+    }
+    /* Placement, decided once per service: right above or below it when that
+       covers no other service, the section intro or the prices box and stays
+       on screen; otherwise in the opened space above the services. The pointer
+       shows only when it really points at the service. */
+    function place(chip, decide) {
+      const r = chip.getBoundingClientRect(), t = tip.getBoundingClientRect();
+      const gap = 8, edge = 12;
+      const top0 = safeTop();
+      const left = Math.min(Math.max(edge, r.left + r.width / 2 - t.width / 2), innerWidth - t.width - edge);
+      const caret = Math.min(Math.max(14, r.left + r.width / 2 - left), t.width - 14);
+      const blocks = [...grid.children].filter(c => c !== chip).concat([head, nextBox].filter(Boolean)).map(c => c.getBoundingClientRect());
+      const clear = top => blocks.every(o => left + t.width <= o.left || left >= o.right || top + t.height <= o.top || top >= o.bottom);
+      const fits = top => top >= top0 && top + t.height <= innerHeight - edge;
+      const near = [[r.top - gap - t.height, 'above'], [r.bottom + gap, 'below']];
+      if (decide) {
+        const spot = near.find(([top]) => fits(top) && clear(top));
+        mode = spot ? spot[1] : 'slot';
+      }
+      tip.style.setProperty('--caret', caret + 'px');
+      if (mode === 'slot') {
+        const firstRow = Math.abs(r.top - grid.getBoundingClientRect().top) < 4;
+        tip.dataset.side = firstRow ? 'above' : 'apart';
+        tip.style.left = (left - slot.getBoundingClientRect().left) + 'px';
+        tip.style.top = '0px';
+        return;
+      }
+      tip.dataset.side = mode;
+      tip.style.left = left + 'px';
+      tip.style.top = (mode === 'above' ? near[0][0] : near[1][0]) + 'px';
+    }
+    function show(chip) {
+      clearTimeout(hideTimer);
+      const prev = owner;
+      if (prev && prev !== chip) prev.classList.remove('has-tip');
+      owner = chip;
+      chip.classList.add('has-tip');
+      steady(() => {
+        closeSlot();
+        tip.classList.remove('in-slot');
+        if (tip.parentNode !== document.body) document.body.append(tip);
+        tip.textContent = chip.querySelector('.service-chip-desc').textContent;
+        tip.style.left = '0px'; tip.style.top = '0px';             // measure at full width before placing
+        tip.classList.add('is-shown');
+        place(chip, true);
+        if (mode === 'slot') {
+          const h = tip.getBoundingClientRect().height;
+          slot.style.height = (h + 14) + 'px';
+          tip.classList.add('in-slot');
+          slot.append(tip);
+          place(chip, false);
+        }
+      });
+    }
+    function hide(now) {
+      clearTimeout(hideTimer);
+      const go = () => {
+        const chip = owner;
+        tip.classList.remove('is-shown');
+        closeSlot(true);
+        if (chip) chip.classList.remove('has-tip');
+        owner = null; mode = '';
+      };
+      if (now) go(); else hideTimer = setTimeout(go, 150);
+    }
+    grid.addEventListener('pointerover', e => { const c = e.target.closest('.service-chip'); if (c && e.pointerType === 'mouse' && c !== owner) show(c); });
+    grid.addEventListener('pointerout', e => { if (e.pointerType === 'mouse' && owner && !owner.contains(e.relatedTarget) && e.relatedTarget !== tip) hide(); });
+    tip.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+    tip.addEventListener('pointerleave', () => hide());
+    grid.addEventListener('focusin', e => { const c = e.target.closest('.service-chip'); if (c && c.matches(':focus-visible')) show(c); });
+    grid.addEventListener('focusout', () => hide(true));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && owner) hide(true); });
+    /* keep it next to its service while the page scrolls; drop it once an unfocused service leaves the screen */
+    let raf = 0;
+    window.addEventListener('scroll', () => {
+      if (!owner || raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        if (!owner) return;
+        const r = owner.getBoundingClientRect();
+        if ((r.bottom < 0 || r.top > innerHeight) && document.activeElement !== owner) hide(true); else if (mode !== 'slot') place(owner, false);   // a focused service keeps it during a smooth scroll
+      });
+    }, { passive: true });
+    S.onLanguageChange(() => hide(true));
+    /* touch: hold for half a second to read the description */
+    grid.addEventListener('touchstart', e => {
+      const c = e.target.closest('.service-chip');
+      hide(true);
+      if (!c) return;
+      pressed = false;
+      clearTimeout(pressTimer);
+      pressTimer = setTimeout(() => { pressed = true; show(c); }, 450);
+    }, { passive: true });
+    ['touchmove', 'touchend', 'touchcancel'].forEach(type => grid.addEventListener(type, () => clearTimeout(pressTimer), { passive: true }));
+    grid.addEventListener('contextmenu', e => { if (pressed && e.target.closest('.service-chip')) e.preventDefault(); });
+    /* after a long press, the finger lifting must not also open the service */
+    grid.addEventListener('click', e => { if (pressed) { pressed = false; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+    document.addEventListener('touchstart', e => { if (owner && !grid.contains(e.target)) hide(true); }, { passive: true });
+  })();
 
   /* ---------- Work ---------- */
   document.getElementById('workGrid').innerHTML = D.workTeaser.map(w => `

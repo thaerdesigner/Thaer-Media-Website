@@ -432,6 +432,24 @@ html[dir="ltr"] .spot-progress{transform-origin:left}
 .service-chip-icon{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:12px;background:rgba(237,189,77,.14);color:var(--gold)}
 :root[data-theme="light"] .service-chip-icon{background:rgba(11,107,91,.1);color:var(--accent-text)}
 .service-chip-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.service-chip{-webkit-touch-callout:none}
+/* service description tooltip (hover, keyboard focus, long press) */
+.service-tip{position:fixed;z-index:90;width:max-content;max-width:min(240px,calc(100vw - 24px));padding:7px 11px;border-radius:10px;
+  background:var(--menu-bg);border:1px solid var(--border-strong);box-shadow:var(--shadow-sm);color:var(--text-muted);
+  font-size:.8rem;font-weight:600;line-height:1.55;text-wrap:pretty;opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .15s var(--ease),visibility 0s linear .15s}
+/* small pointer towards the service it describes */
+.service-tip::after{content:"";position:absolute;left:var(--caret,50%);width:9px;height:9px;margin-left:-5px;background:inherit;border:inherit;border-width:0 1px 1px 0;transform:rotate(45deg)}
+.service-tip[data-side="above"]::after{bottom:-5.5px}
+.service-tip[data-side="below"]::after{top:-5.5px;transform:rotate(225deg)}
+.service-tip[data-side="apart"]::after{content:none}
+/* opened space between the section intro and the services (in the page flow) */
+.service-tip-slot{position:relative;height:0}
+.service-tip.in-slot{position:absolute}
+.service-chip.has-tip{border-color:rgba(237,189,77,.55)}
+:root[data-theme="light"] .service-chip.has-tip{border-color:rgba(11,107,91,.4)}
+.service-tip.is-shown{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .15s var(--ease)}
+@media (prefers-reduced-motion:reduce){.service-tip,.service-tip.is-shown{transition:none}}
 @media (max-width:600px){.services-chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .service-chip{gap:9px;min-height:56px;padding:8px 10px;font-size:.86rem;border-radius:14px}
   .service-chip-icon{width:34px;height:34px;border-radius:10px}.service-chip-icon svg{width:17px;height:17px}}

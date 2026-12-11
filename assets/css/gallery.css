@@ -50,10 +50,14 @@
   position:relative;overflow:visible;aspect-ratio:1200/620;padding:10px;border-radius:12px;
   background:#0f1b1d;box-shadow:0 14px 30px rgba(0,0,0,.28);
 }
-.gallery-grid--ads .gallery-frame img{border-radius:4px}
+.gallery-grid--ads .gallery-frame img{border-radius:4px;object-fit:contain}   /* the whole report, never trimmed by the bezel */
 .gallery-grid--ads .gallery-frame::before{content:"";position:absolute;left:50%;top:100%;width:16%;height:16px;translate:-50% 0;background:linear-gradient(#26383a,#1a2729);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
 .gallery-grid--ads .gallery-frame::after{content:"";position:absolute;left:50%;top:calc(100% + 16px);width:30%;height:5px;translate:-50% 0;border-radius:4px;background:#1a2729}
 .gallery-grid--ads .gallery-open:hover .gallery-frame img{transform:none}
+/* Social designs: three columns on wide screens (each design still shown whole) */
+@media (min-width:1100px){.gallery-grid--social{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Campaign reports: one per row on tablets, two side by side made the figures too small */
+@media (min-width:641px) and (max-width:900px){.gallery-grid--ads{grid-template-columns:1fr}}
 
 @media (max-width:640px){
   .gallery-tabs{margin-top:18px}
@@ -62,6 +66,11 @@
   .gallery-open{padding:6px;border-radius:16px}
   .gallery-frame{border-radius:11px}
   .gallery-zoom{display:none}
+  /* Campaign reports: drop the monitor mock-up on phones so the report gets the full card width */
+  .gallery-grid--ads .gallery-open{padding:6px;background:var(--surface)}
+  .gallery-grid--ads .gallery-frame{overflow:hidden;padding:0;border-radius:11px;box-shadow:none}
+  .gallery-grid--ads .gallery-frame::before,.gallery-grid--ads .gallery-frame::after{content:none}
+  .gallery-grid--ads .gallery-frame img{border-radius:0}
 }
 
 /* ---------- Lightbox ---------- */

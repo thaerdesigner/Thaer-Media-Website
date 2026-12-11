@@ -298,6 +298,7 @@ html[lang="en"] .review blockquote{line-height:1.5}
    The shared .cta in site.css keeps its look on other pages (e.g. 404). */
 #contact .cta{background:#0b544b;border-color:var(--border-strong);box-shadow:none}
 #contact .cta::before{content:none}
+#contact .cta .btn--primary{box-shadow:var(--btn-primary-shadow)}
 :root[data-theme="light"] #contact .cta{background:var(--surface-solid);border-color:var(--border-strong)}
 
 /* ---------- Prices band (links to /prices/) ---------- */

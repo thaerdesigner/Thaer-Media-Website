@@ -48,7 +48,8 @@
   /* Buttons */
   --btn-primary-bg:linear-gradient(110deg,#f1c64f 0%,#d5a033 100%);
   --btn-primary-text:#1c1606;
-  --btn-primary-shadow:0 10px 26px rgba(213,160,51,.28);
+  --btn-primary-shadow:0 10px 24px rgba(0,0,0,.32);
+  --btn-primary-ring:rgba(233,231,230,.10);
 
   /* Effects */
   --shadow-sm:0 4px 14px rgba(0,22,20,.22);
@@ -106,6 +107,7 @@
   --btn-primary-bg:linear-gradient(115deg,#0b725e 0%,#075047 100%);
   --btn-primary-text:#ffffff;
   --btn-primary-shadow:0 10px 26px rgba(7,80,71,.24);
+  --btn-primary-ring:rgba(237,189,77,.12);
   --shadow-sm:0 4px 14px rgba(14,48,39,.08);
   --shadow:0 10px 24px rgba(14,48,39,.08),0 24px 60px rgba(14,48,39,.1);
   --inset-highlight:inset 0 1px 0 rgba(255,255,255,.9);
@@ -208,7 +210,7 @@ html[dir="rtl"] .btn svg.icon-arrow{transform:scaleX(-1)}
 .btn:hover svg.icon-arrow{transform:translateX(3px)}
 html[dir="rtl"] .btn:hover svg.icon-arrow{transform:scaleX(-1) translateX(3px)}
 .btn--primary{background:var(--btn-primary-bg);color:var(--btn-primary-text);box-shadow:var(--btn-primary-shadow)}
-.btn--primary:hover{transform:translateY(-2px);box-shadow:var(--btn-primary-shadow),0 0 0 4px rgba(237,189,77,.12)}
+.btn--primary:hover{transform:translateY(-2px);box-shadow:var(--btn-primary-shadow),0 0 0 4px var(--btn-primary-ring)}
 .btn--ghost{background:var(--surface-hover);border-color:var(--border-strong);color:var(--text)}
 .btn--ghost:hover{transform:translateY(-2px);border-color:var(--accent-text);color:var(--accent-text)}
 .btn--block{width:100%}

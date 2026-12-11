@@ -258,7 +258,10 @@
     if (document.body.hasAttribute('data-no-float')) return;
     const link = document.createElement('a');
     link.className = 'floating-whatsapp';
-    link.href = whatsappUrl();
+    /* same greeting that opens the contact form message (assets/js/contact.js) */
+    const greet = () => { link.href = whatsappUrl(t({ ar: 'مرحباً Thaer Media،', en: 'Hello Thaer Media,' })); };
+    greet();
+    langListeners.push(greet);
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.setAttribute('data-label-ar', 'تواصل معنا عبر واتساب');

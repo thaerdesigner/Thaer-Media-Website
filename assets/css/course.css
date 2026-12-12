@@ -53,11 +53,14 @@
   .register-card{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:640px){
+  /* in-person page: booking buttons right after the intro, facts below them */
+  body:not([data-online]) .course-facts{order:1}
   .course-facts{grid-template-columns:1fr}
   .course-fact + .course-fact{border-inline-start:0;border-top:1px solid var(--hairline)}
   .course-fact{padding:14px 16px}
 }
 @media (max-width:480px){
+  .course-visual:not(.online-visual){--portrait-w:min(190px,50vw)}
   .course-cta{justify-self:stretch;flex-direction:column;align-items:stretch;text-align:center}
   .course-cta-note{justify-content:center}
 }

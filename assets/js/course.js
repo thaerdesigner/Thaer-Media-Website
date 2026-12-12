@@ -41,8 +41,8 @@
       try { localStorage.removeItem('regFeed3'); } catch (e) { /* ignore */ }
     },
     message: (v, lang) => (lang === 'en'
-      ? ['I would like to register for the social media and AI tools workshop.', '', `Full name: ${v.fullName}`, `WhatsApp: ${v.whatsapp}`, `Email: ${v.email}`]
-      : ['أريد التسجيل في ورشة التواصل الاجتماعي واستخدام منصات الذكاء الاصطناعي.', '', `الاسم الكامل: ${v.fullName}`, `رقم الواتساب: ${v.whatsapp}`, `البريد الإلكتروني: ${v.email}`]
+      ? ['I would like to register for the in-person “From Posts to Sales” workshop (social media and AI tools).', '', `Full name: ${v.fullName}`, `WhatsApp: ${v.whatsapp}`, `Email: ${v.email}`]
+      : ['أريد التسجيل في ورشة «من المنشور إلى المبيعات» الوجاهية (التواصل الاجتماعي ومنصات الذكاء الاصطناعي).', '', `الاسم الكامل: ${v.fullName}`, `رقم الواتساب: ${v.whatsapp}`, `البريد الإلكتروني: ${v.email}`]
     ).join('\n')
   });
 

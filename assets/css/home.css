@@ -117,6 +117,10 @@ html[dir="ltr"] .promo-cta{left:62.5%}
   .promo-slider .slider-dots{display:none}
   .promo-cta{position:static;translate:none;flex:1;max-width:260px}
   .promo-slider.is-video-slide .promo-cta{opacity:1;visibility:visible;pointer-events:auto}
+  /* full-width banner on phones so the artwork text reads larger (no cropping) */
+  .promo > .container{width:100%}
+  .promo-slider{border-radius:0;border-inline:0;box-shadow:none}
+  .promo-slider .slider-controls{padding-inline:max(var(--gutter),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
 }
 
 /* ---------- Services ---------- */
@@ -354,7 +358,8 @@ html[lang="en"] .spot-item blockquote{line-height:1.6}
 .spot-item .review-avatar{width:50px;height:50px}
 .spot-item .review-meta strong{font-size:1.02rem}
 
-.spot-nav{display:flex;align-items:center;justify-content:center;gap:16px}
+.spot-nav{position:relative;display:flex;align-items:center;justify-content:center;gap:16px}
+@media (min-width:701px){.spot-nav .spot-toggle{position:absolute;inset-inline-end:0;top:50%;translate:0 -50%}} /* pause sits apart from ‹ logos › */
 .spot-clients{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .spot-client{
   position:relative;padding:3px;border-radius:50%;border:2px solid transparent;background:none;cursor:pointer;

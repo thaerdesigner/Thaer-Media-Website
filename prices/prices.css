@@ -255,6 +255,8 @@ html[dir="rtl"] .plan-perks::after{animation-name:perksShineRtl}
 .svc-price-main{font-size:clamp(1.25rem,2vw,1.6rem);font-weight:800;color:var(--gold)}
 :root[data-theme="light"] .svc-price-main{color:var(--accent-text)}
 .svc-price-main.svc-price-quote{font-size:clamp(1.05rem,1.5vw,1.25rem)}
+.svc-price{flex-wrap:wrap}
+.svc-price-alt{flex-basis:100%;font-size:.88rem;font-weight:600;color:var(--text-subtle)}   /* same as .plan-price-alt */
 .svc-btn{margin-top:auto;pointer-events:none}
 
 @media (max-width:720px){

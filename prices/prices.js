@@ -40,7 +40,6 @@
     inOrder: { ar: 'إزالة من الطلب', en: 'Remove from order' },
     now: { ar: 'اطلب الآن', en: 'Order now' },
     askQuote: { ar: 'اطلب عرض سعر', en: 'Request a quote' },
-    firstFree: { ar: 'التعديل الأول مجاني، وكل تعديل بعده بـ 5 دولارات', en: 'First revision free, then $5 per revision' },
     qty: { ar: 'العدد', en: 'Quantity' },
     remove: { ar: 'حذف', en: 'Remove' },
     dec: { ar: 'إنقاص العدد', en: 'Decrease quantity' },
@@ -51,7 +50,7 @@
     total: { ar: 'المجموع التقديري', en: 'Estimated total' },
     totalNote: { ar: 'سعر البنود «يبدأ من» و«حسب الطلب» يُحدَّد بعد النقاش.', en: 'Items marked “From” or “Custom quote” are priced after we talk.' },
     empty: { ar: 'طلبك فارغ. أضف خدمة من الأسعار.', en: 'Your order is empty. Add a service from the prices.' },
-    services: n => (lang() === 'en' ? `${n} ${n === 1 ? 'item' : 'items'}` : `${n} ${n === 1 ? 'خدمة' : n === 2 ? 'خدمتان' : n <= 10 ? 'خدمات' : 'خدمة'}`)
+    services: n => (lang() === 'en' ? `${n} ${n === 1 ? 'item' : 'items'}` : (n === 1 ? 'خدمة واحدة' : n === 2 ? 'خدمتان' : `${n} ${n <= 10 ? 'خدمات' : 'خدمة'}`))
   };
 
   /* price text for one item (times qty) */
@@ -82,10 +81,8 @@
       const [a, b] = item.reach.map(num);
       feats.push(`${t(T.reach)}<br><strong class="plan-reach">${lang() === 'en' ? `${a}–${b} people` : `من ${a} إلى ${b} شخص`}</strong>`);
     }
-    if (item.notes) {
-      (item.features || []).forEach(f => feats.push(esc(t(f))));
-      if (item.cat.revisions) feats.push(esc(t(T.firstFree)));
-    }
+    /* the revision policy is shown once, in the strip above the cards */
+    if (item.notes) (item.features || []).forEach(f => feats.push(esc(t(f))));
     return `
       <li class="plan card${item.badge ? ' plan--featured' : ''}${item.hideName ? ' plan--noname' : ''}" data-id="${id}">
         ${item.badge ? `<span class="plan-badge">${esc(t(item.badge))}</span>` : ''}
@@ -114,19 +111,19 @@
   if (!active && ids.indexOf(location.hash.slice(1)) !== -1) { location.replace(catPath(location.hash.slice(1)) + location.search); return; }
   const T2 = { see: { ar: 'شاهد الباقات', en: 'See packages' } };
   const SHORT = { social: { ar: 'تصاميم السوشيال ميديا', en: 'Social media design' }, print: { ar: 'تصاميم المطبوعات', en: 'Print design' },
-    brand: { ar: 'الهوية البصرية', en: 'Visual identity' }, content: { ar: 'صناعة المحتوى', en: 'Content creation' }, ads: { ar: 'الإعلانات الممولة', en: 'Sponsored ads' } };
+    brand: { ar: 'الهوية البصرية', en: 'Visual identity' }, content: { ar: 'صناعة المحتوى', en: 'Content creation' }, ads: { ar: 'الحملات الإعلانية', en: 'Ad campaigns' } };
 
-  /* lowest dollar price of a service, or null when every item is quoted */
+  /* the package with the lowest dollar price (its shekel price comes with it), or null when every item is quoted */
   const lowest = cat => {
-    const list = cat.items.map(i => ITEMS[i.id]).filter(i => !i.quote && i.usd != null).map(i => i.usd);
-    return list.length ? Math.min.apply(null, list) : null;
+    const list = cat.items.map(i => ITEMS[i.id]).filter(i => !i.quote && i.usd != null);
+    return list.length ? list.reduce((a, b) => (b.usd < a.usd ? b : a)) : null;
   };
 
   function hubCard(cat) {
     const min = lowest(cat);
     const price = min == null
       ? `<span class="svc-price-main svc-price-quote">${esc(t(T.quote))}</span>`
-      : `<span class="svc-price-from">${esc(t(T.from))}</span><bdi class="svc-price-main" dir="ltr">${esc(usd(min))}</bdi>`;
+      : `<span class="svc-price-from">${esc(t(T.from))}</span><bdi class="svc-price-main" dir="ltr">${esc(usd(min.usd))}</bdi>${min.ils != null ? `<span class="svc-price-alt">${esc(t(T.equalsCard))} ${esc(ils(min.ils))}</span>` : ''}`;
     return `
       <li><a class="svc-card card" href="${esc(catPath(cat.id))}">
         <h2 class="svc-name">${esc(t(SHORT[cat.id] || cat.title))}</h2>

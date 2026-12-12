@@ -115,7 +115,7 @@ const SITE_DATA = window.SITE_DATA = {
       },
       {
         id: "ads",
-        title: { ar: "الحملات الإعلانية - الإعلانات الممولة", en: "Ad campaigns - sponsored ads" },
+        title: { ar: "الحملات الإعلانية", en: "Ad campaigns" },
         intro: { ar: "حملات ممولة على منصات التواصل بمدة ووصول متوقع لكل باقة.", en: "Sponsored social media campaigns, each with a set duration and expected reach." },
         teaser: { ar: "تبدأ من 37$ ما يعادل 110 شيكل", en: "From $37 (≈ ₪110)" },
         note: { ar: "أرقام الوصول تقديرية، وتعتمد على الجمهور المستهدف وجودة المحتوى والميزانية.", en: "Reach figures are estimates and depend on the target audience, content quality and budget." },

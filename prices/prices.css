@@ -122,17 +122,20 @@ html[dir="rtl"] .cart-bar-inner{padding:10px 18px 10px 10px}
 :root[data-theme="light"] .cart-bar-inner{border-color:rgba(11,107,91,.4)}
 .cart-bar-info{display:grid;min-width:0;flex:1;line-height:1.4}
 .cart-bar-info strong{font-size:.95rem}
-.cart-bar-info span{font-size:.8rem;color:var(--text-muted)}
+.cart-bar-info > span{font-size:.8rem;color:var(--text-muted)}
 .cart-bar.is-bump .cart-bar-inner{animation:cartBump .45s ease}
 @keyframes cartIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes cartBump{0%,100%{transform:none}40%{transform:scale(1.04)}}
 /* keep the WhatsApp button and the registration card above the order bar */
 /* only where the order bar reaches the corners (narrow screens) do the side buttons move up */
 @media (max-width:760px){
-  body.has-cart .floating-whatsapp{bottom:calc(max(20px,env(safe-area-inset-bottom,0px)) + 76px)}
-  body.has-cart .reg-toast{bottom:calc(max(20px,env(safe-area-inset-bottom,0px)) + 76px)}
+  body.has-cart .floating-whatsapp{bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + var(--cart-h,64px) + 12px)}
+  body.has-cart .reg-toast{bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + var(--cart-h,64px) + 12px)}
 }
-body.has-cart .site-footer{padding-bottom:84px}
+/* --cart-h is the bar's measured height (prices.js) */
+body.has-cart .site-footer{padding-bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + var(--cart-h,64px) + 12px)}
+/* the amount never breaks inside a currency part ("55$ ما يعادل 165 شيكل") */
+.cart-total-value span{white-space:nowrap}
 
 /* ---------- Order dialog ---------- */
 .order-dialog{
@@ -161,12 +164,14 @@ html.dialog-open{overflow:hidden}
 .order-line-tools{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .order-empty{padding:18px;border-radius:var(--radius-sm);border:1px dashed var(--border-strong);color:var(--text-muted);text-align:center}
 .qty{display:inline-flex;align-items:center;gap:6px}
-.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--border-strong);background:transparent;font-weight:800;font-size:1rem;line-height:1;cursor:pointer}
+.qty button{position:relative;width:30px;height:30px;border-radius:50%;border:1px solid var(--border-strong);background:transparent;font-weight:800;font-size:1rem;line-height:1;cursor:pointer}
+.qty button::before{content:"";position:absolute;inset:-8px}   /* 46px touch area */
 .qty button:hover{border-color:var(--accent-text);color:var(--accent-text)}
 .qty output{min-width:22px;text-align:center;font-weight:800}
 .qty-unit{font-size:.8rem;color:var(--text-subtle)}
-.order-remove{margin-inline-start:auto;background:none;border:0;padding:4px 2px;color:#ffb4a8;font-size:.82rem;font-weight:700;cursor:pointer}
+.order-remove{position:relative;margin-inline-start:auto;background:none;border:0;padding:4px 2px;color:#ffb4a8;font-size:.82rem;font-weight:700;cursor:pointer}
 :root[data-theme="light"] .order-remove{color:#b3261e}
+.order-remove::before{content:"";position:absolute;inset:50% -8px auto;height:44px;translate:0 -50%}   /* 44px touch area */
 .order-total{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 12px;padding:14px 16px;border-radius:var(--radius-sm);border:1px solid rgba(237,189,77,.45);background:rgba(237,189,77,.08)}
 :root[data-theme="light"] .order-total{border-color:rgba(11,107,91,.3);background:rgba(11,107,91,.06)}
 .order-total:empty{display:none}
@@ -191,6 +196,10 @@ html.dialog-open{overflow:hidden}
   @keyframes sheetIn{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
   .cart-bar-inner{gap:10px}
   .cart-bar-info strong{font-size:.88rem}
+  /* phones: the total gets its own line, its value stays readable */
+  .cart-bar-info .cart-total-label{display:block}
+  .cart-bar-info .cart-total-value{color:var(--accent-text);font-weight:800;font-size:.84rem}
+  .cart-bar-inner .btn{flex:none;padding-inline:14px;max-width:46%;white-space:normal;line-height:1.25;text-align:center}
 }
 
 /* ---------- Exclusive extras (e.g. the monthly campaign) ---------- */

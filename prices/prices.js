@@ -43,6 +43,9 @@
     firstFree: { ar: 'التعديل الأول مجاني، وكل تعديل بعده بـ 5 دولارات', en: 'First revision free, then $5 per revision' },
     qty: { ar: 'العدد', en: 'Quantity' },
     remove: { ar: 'حذف', en: 'Remove' },
+    dec: { ar: 'إنقاص العدد', en: 'Decrease quantity' },
+    inc: { ar: 'زيادة العدد', en: 'Increase quantity' },
+    removeLabel: { ar: 'حذف من الطلب', en: 'Remove from the order' },
     order: { ar: 'طلبك', en: 'Your order' },
     direct: { ar: 'اطلب الآن', en: 'Order now' },
     total: { ar: 'المجموع التقديري', en: 'Estimated total' },
@@ -140,6 +143,8 @@
     const cat = P.categories.find(c => c.id === active);
     if (!cat) return;
     /* revisions note: a highlighted strip; «مجاني / free» and the price stand out */
+    /* only services with revisions (cat.revisions) carry this note; ad campaigns have no revision fee */
+    $('pricesPolicy').parentElement.hidden = !cat.revisions;
     const policy = esc(t(P.revisions)).replace(/(مجاني|free)/i, '<strong class="policy-free">$1</strong>').replace(/(5 دولارات|\$5)/, '<strong>$1</strong>');
     $('pricesPolicy').innerHTML = `<span class="policy-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="policy-text">${policy}</span>`;
     $('pricesList').innerHTML = `
@@ -183,8 +188,18 @@
     document.body.classList.toggle('has-cart', cart.length > 0);
     if (!cart.length) return;
     $('cartCount').textContent = `${t(T.order)}: ${T.services(count(cart))}`;
-    $('cartTotal').innerHTML = `${esc(t(T.total))}: ${money(totals(cart).text)}`;
+    const sep = ` ${t(T.equals)} `;
+    const parts = totals(cart).text.split(sep);
+    $('cartTotal').innerHTML = `<span class="cart-total-label">${esc(t(T.total))}:</span> <span class="cart-total-value">${parts.map((x, i) => `<span>${money((i ? sep.trim() + ' ' : '') + x)}</span>`).join(' ')}</span>`;
+    fitBar();
   }
+
+  /* reserve exactly the order bar's height under the footer and above the side buttons */
+  function fitBar() {
+    const inner = document.querySelector('.cart-bar-inner');
+    if (inner && !$('cartBar').hidden) document.documentElement.style.setProperty('--cart-h', inner.offsetHeight + 'px');
+  }
+  window.addEventListener('resize', fitBar);
 
   function lineName(it) { return `${t(it.cat.title)} — ${t(it.name)}`; }
 
@@ -200,16 +215,16 @@
       const it = ITEMS[l.id];
       const qty = it.qty ? `
         <span class="qty" role="group" aria-label="${esc(t(T.qty))}">
-          <button type="button" data-step="-1" data-i="${i}" aria-label="−">−</button>
+          <button type="button" data-step="-1" data-i="${i}" aria-label="${esc(t(T.dec))}: ${esc(t(it.name))}">−</button>
           <output>${l.qty}</output>
-          <button type="button" data-step="1" data-i="${i}" aria-label="+">+</button>
+          <button type="button" data-step="1" data-i="${i}" aria-label="${esc(t(T.inc))}: ${esc(t(it.name))}">+</button>
           <span class="qty-unit">${esc(t(it.unit))}</span>
         </span>` : '';
       return `
         <li class="order-line">
           <span class="order-line-text"><strong>${esc(t(it.name))}</strong><small>${esc(t(it.cat.title))}</small></span>
           <span class="order-line-price">${money(priceText(it, l.qty))}</span>
-          ${qty || mode === 'cart' ? `<span class="order-line-tools">${qty}${mode === 'cart' ? `<button type="button" class="order-remove" data-remove="${i}">${esc(t(T.remove))}</button>` : ''}</span>` : ''}
+          ${qty || mode === 'cart' ? `<span class="order-line-tools">${qty}${mode === 'cart' ? `<button type="button" class="order-remove" data-remove="${i}" aria-label="${esc(t(T.removeLabel))}: ${esc(t(it.name))}">${esc(t(T.remove))}</button>` : ''}</span>` : ''}
         </li>`;
     }).join('');
     const tot = totals(lines);

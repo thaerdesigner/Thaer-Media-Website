@@ -157,11 +157,13 @@
     const setOpen = open => {
       button.setAttribute('aria-expanded', String(open));
       nav.classList.toggle('is-open', open);
+      /* the page behind the open menu does not scroll */
+      doc.classList.toggle('menu-open', open);
     };
     button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
     nav.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') { setOpen(false); button.focus(); }
+      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') { setOpen(false); button.focus({ preventScroll: true }); }
     });
     document.addEventListener('pointerdown', event => {
       if (button.getAttribute('aria-expanded') === 'true' && !event.target.closest('.nav')) setOpen(false);
@@ -258,7 +260,10 @@
     if (document.body.hasAttribute('data-no-float')) return;
     const link = document.createElement('a');
     link.className = 'floating-whatsapp';
-    link.href = whatsappUrl();
+    /* same greeting that opens the contact form message (assets/js/contact.js) */
+    const greet = () => { link.href = whatsappUrl(t({ ar: 'مرحباً Thaer Media،', en: 'Hello Thaer Media,' })); };
+    greet();
+    langListeners.push(greet);
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.setAttribute('data-label-ar', 'تواصل معنا عبر واتساب');
@@ -380,14 +385,15 @@
     const setStatus = (state, text, link) => {
       status.hidden = false;
       status.dataset.state = state;
-      status.textContent = t(text);
+      /* data-ar/data-en let applyLanguage re-translate the message and link */
+      const bilingual = (el, value) => { el.setAttribute('data-ar', value.ar); el.setAttribute('data-en', value.en); el.textContent = t(value); return el; };
+      status.replaceChildren(bilingual(document.createElement('span'), text));
       if (link) {
         status.append(' ');
-        const a = document.createElement('a');
+        const a = bilingual(document.createElement('a'), { ar: 'افتح واتساب', en: 'Open WhatsApp' });
         a.href = link;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
-        a.textContent = t({ ar: 'افتح واتساب', en: 'Open WhatsApp' });
         status.append(a);
       }
     };
@@ -472,7 +478,7 @@
   /* ---------- Public API for page scripts ---------- */
   window.SITE = {
     data: D, root: ROOT, page, isHome, reducedMotion,
-    lang, t, esc, url, sized, whatsappUrl, latinDigits, icons: ICONS,
+    lang, t, esc, url, sized, whatsappUrl, latinDigits, icons: ICONS, socialIcons: SOCIAL,
     onLanguageChange: fn => langListeners.push(fn),
     applyLanguage, whatsappForm, registrationSource
   };

@@ -39,9 +39,11 @@
     if (!tab) return;
     const row = tab.parentElement;
     const r = tab.getBoundingClientRect(), box = row.getBoundingClientRect();
-    if (r.left < box.left || r.right > box.right) row.scrollLeft += (r.left + r.width / 2) - (box.left + box.width / 2);
+    const EDGE = 24;                                               // clear of the row's 12px edge fade
+    if (r.left < box.left + EDGE || r.right > box.right - EDGE) row.scrollLeft += (r.left + r.width / 2) - (box.left + box.width / 2);
   }
   S.onLanguageChange(() => requestAnimationFrame(revealCurrentTab));
+  if (document.fonts) document.fonts.ready.then(revealCurrentTab);   // tab widths change once the fonts load
 
   /* ---------- Grid ---------- */
   grid.innerHTML = work.gallery.map((item, i) => {

@@ -16,13 +16,33 @@
   const emailText = document.getElementById('contactEmailText');
   if (emailText) emailText.textContent = C.email;
 
-  S.whatsappForm(document.getElementById('contactForm'), {
+  /* Social accounts from data.js (WhatsApp and email already have their own cards) */
+  const socials = document.getElementById('contactSocials');
+  if (socials) {
+    const items = (S.data.socials || []).filter(s => s.key !== 'whatsapp' && s.key !== 'email' && S.socialIcons && S.socialIcons[s.key]).map(s => {
+      const icon = S.socialIcons[s.key];
+      return `<li><a href="${S.esc(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="${icon[0]}" title="${icon[0]}"><svg viewBox="0 0 24 24"${icon[2] ? ' class="stroke"' : ''} aria-hidden="true">${icon[1]}</svg></a></li>`;
+    }).join('');
+    if (items) { socials.querySelector('ul').innerHTML = items; socials.hidden = false; }
+  }
+
+  const form = document.getElementById('contactForm');
+  const status = document.getElementById('contactStatus');
+  /* Editing after sending hides the old confirmation */
+  if (form && status) form.addEventListener('input', () => { status.hidden = true; });
+  let lastSaved = '';
+
+  S.whatsappForm(form, {
     rules: { name: 'name', phone: 'phone', details: 'details' },
-    status: document.getElementById('contactStatus'),
-    /* Save the message in the Google Sheet (tab «رسائل التواصل») before WhatsApp opens */
+    status,
+    /* Save the message in the Google Sheet (tab «رسائل التواصل») before WhatsApp opens;
+       the same details are saved once, however many times the button is pressed */
     onSend: (v, lang) => {
       const endpoint = S.data.registrations && S.data.registrations.endpoint;
       if (!endpoint) return;
+      const key = JSON.stringify([v.name, v.phone, v.details]);
+      if (key === lastSaved) return;
+      lastSaved = key;
       const trap = document.getElementById('contactWebsite');
       const body = JSON.stringify({ type: 'contact', name: v.name, phone: v.phone, details: v.details, lang, website: trap ? trap.value : '' });
       try {

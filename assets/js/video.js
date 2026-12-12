@@ -41,9 +41,11 @@
     if (!tab) return;
     const row = tab.parentElement;
     const r = tab.getBoundingClientRect(), box = row.getBoundingClientRect();
-    if (r.left < box.left || r.right > box.right) row.scrollLeft += (r.left + r.width / 2) - (box.left + box.width / 2);
+    const EDGE = 24;                                               // clear of the row's 12px edge fade
+    if (r.left < box.left + EDGE || r.right > box.right - EDGE) row.scrollLeft += (r.left + r.width / 2) - (box.left + box.width / 2);
   }
   S.onLanguageChange(() => requestAnimationFrame(revealCurrentTab));
+  if (document.fonts) document.fonts.ready.then(revealCurrentTab);   // tab widths change once the fonts load
 
   /* ---------- Grid ---------- */
   if (!n) {
@@ -62,8 +64,8 @@
         <span class="gallery-frame">
           <img src="${esc(url(item.poster))}" srcset="${esc(url(item.poster).replace(/\.webp$/, '-sm.webp'))} 360w, ${esc(url(item.poster))} 720w" sizes="(max-width:640px) 46vw, 270px" alt="${esc(item.alt.ar)}" data-alt-ar="${esc(item.alt.ar)}" data-alt-en="${esc(item.alt.en)}" ${i < 2 ? 'fetchpriority="high"' : i < 4 ? '' : 'loading="lazy"'} decoding="async">
           <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span>
-          ${item.duration ? `<span class="video-duration" dir="ltr">${esc(item.duration)}</span>` : ''}
         </span>
+        ${item.duration ? `<span class="video-meta"><span class="video-duration" dir="ltr">${esc(item.duration)}</span></span>` : ''}
       </button>
     </li>`).join('');
   S.ready();

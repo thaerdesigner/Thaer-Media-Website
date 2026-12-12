@@ -84,6 +84,7 @@ const SITE_DATA = window.SITE_DATA = {
         revisions: true,
         items: [
           { id: "print", name: { ar: "تصميم مطبوعات", en: "Print design" }, hideName: true, usd: 17, ils: 50, from: true, notes: true,
+            desc: { ar: "اطلب الآن تصميماً احترافياً لمطبوعاتك، من البروشورات والبطاقات إلى اللافتات والمنيو والرول أب، جاهزاً للطباعة.", en: "Order professional designs for your printed materials, from brochures and cards to signs, menus and roll-ups, ready for print." },
             features: [{ ar: "السعر حسب تعقيد التصميم والتعديلات", en: "Price depends on the design’s complexity and revisions" }] }
         ]
       },
@@ -95,6 +96,7 @@ const SITE_DATA = window.SITE_DATA = {
         revisions: true,
         items: [
           { id: "brand", name: { ar: "هوية بصرية", en: "Visual identity" }, hideName: true, quote: true, notes: true,
+            desc: { ar: "اطلب الآن شعاراً وهوية بصرية متكاملة تعبّر عن نشاطك التجاري، وتمنحه حضوراً مميزاً ومتناسقاً في كل مكان يظهر فيه.", en: "Order a logo and a complete visual identity that expresses your business and gives it a distinctive, consistent presence wherever it appears." },
             features: [{ ar: "نحدّد السعر بعد معرفة احتياجك", en: "We set the price once we know what you need" }] }
         ]
       },
@@ -115,7 +117,7 @@ const SITE_DATA = window.SITE_DATA = {
       },
       {
         id: "ads",
-        title: { ar: "الحملات الإعلانية - الإعلانات الممولة", en: "Ad campaigns - sponsored ads" },
+        title: { ar: "الحملات الإعلانية", en: "Ad campaigns" },
         intro: { ar: "حملات ممولة على منصات التواصل بمدة ووصول متوقع لكل باقة.", en: "Sponsored social media campaigns, each with a set duration and expected reach." },
         teaser: { ar: "تبدأ من 37$ ما يعادل 110 شيكل", en: "From $37 (≈ ₪110)" },
         note: { ar: "أرقام الوصول تقديرية، وتعتمد على الجمهور المستهدف وجودة المحتوى والميزانية.", en: "Reach figures are estimates and depend on the target audience, content quality and budget." },

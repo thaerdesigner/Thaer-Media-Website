@@ -6,6 +6,11 @@
    - Sponsor page: settings come from window.REG_CONFIG (set in its HTML).
    The last list is kept in the browser so later pages show it at once,
    and the rotation restarts as soon as the tab becomes visible again.
+   Main site only (pages that load site.js; the sponsor page keeps its own
+   behaviour): the first card waits until the visitor scrolls past most of
+   the first screen, at most 3 cards are shown per visit, a close button
+   stops them for the rest of the visit, and cards are not announced by
+   screen readers.
    ========================================================================== */
 (function () {
   'use strict';
@@ -24,6 +29,13 @@
   const lang = () => (document.documentElement.lang === 'en' ? 'en' : 'ar');
   const safe = fn => { try { return fn(); } catch (e) { return null; } };
   const local = safe(() => window.localStorage);
+  const MAIN = !!S;                                                // false on the sponsor page
+  const LIMIT = 3;                                                 // cards per visit (main site)
+  const VISIT = 'regToast';
+  const session = safe(() => window.sessionStorage);
+  const visit = Object.assign({ shown: 0, closed: false }, safe(() => JSON.parse(session.getItem(VISIT) || 'null')) || {});
+  const saveVisit = () => safe(() => session.setItem(VISIT, JSON.stringify(visit)));
+  const done = () => MAIN && (visit.closed || visit.shown >= LIMIT);
 
   /* ---------- Time ---------- */
   /* Sheet times are Palestine time; convert to a real moment for every visitor */
@@ -83,8 +95,8 @@
   const courseLink = cfg.courseLink !== undefined ? cfg.courseLink : (S && S.page !== 'course' ? S.url('socialmedia.courses1/') : '');
   const box = document.createElement('div');
   box.className = 'reg-toast';
-  box.setAttribute('role', 'status');
-  box.setAttribute('aria-live', 'polite');
+  if (MAIN) box.setAttribute('aria-live', 'off');                 // rotating cards are not read aloud
+  else { box.setAttribute('role', 'status'); box.setAttribute('aria-live', 'polite'); }
   box.innerHTML = `
     <span class="reg-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
     <span class="reg-body">
@@ -92,8 +104,17 @@
       <strong class="reg-name" dir="auto"></strong>
       <span class="reg-course"></span>
     </span>
-    ${courseLink ? `<a class="reg-cta" href="${courseLink.replace(/"/g, '&quot;')}"></a>` : ''}`;
+    ${courseLink ? `<a class="reg-cta" href="${courseLink.replace(/"/g, '&quot;')}"></a>` : ''}
+    ${MAIN ? '<button class="reg-close" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' : ''}`;
   document.body.append(box);
+  const closeBtn = box.querySelector('.reg-close');
+  function labelClose() {
+    if (!closeBtn) return;
+    const text = lang() === 'en' ? 'Close registration notifications' : 'إغلاق إشعارات التسجيل';
+    closeBtn.setAttribute('aria-label', text);
+    closeBtn.title = text;
+  }
+  labelClose();
 
   function fill(p) {
     const en = lang() === 'en';
@@ -114,11 +135,12 @@
   let timer = null;
   const later = (fn, ms) => { clearTimeout(timer); timer = setTimeout(fn, ms); };
   function showNext() {
-    if (!people.length || document.hidden || atBottom) return;
+    if (!people.length || document.hidden || atBottom || !started || done()) return;
     index = index % people.length;
     fill(people[index]);
     box.classList.add('is-shown');
     index++;
+    if (MAIN) { visit.shown++; saveVisit(); }
     later(hide, SHOW);
   }
   function hide() { box.classList.remove('is-shown'); later(showNext, GAP); }
@@ -130,6 +152,25 @@
   box.addEventListener('touchstart', hold, { passive: true });
   box.addEventListener('touchend', release, { passive: true });
   box.addEventListener('touchcancel', release, { passive: true });
+  if (closeBtn) closeBtn.addEventListener('click', () => {
+    visit.closed = true; saveVisit();
+    clearTimeout(timer);
+    closeBtn.blur();
+    box.classList.remove('is-shown');
+  });
+  /* main site: wait until the visitor has scrolled past most of the first screen */
+  let started = !MAIN;
+  if (MAIN && !done()) {
+    const check = () => {
+      const room = document.documentElement.scrollHeight - window.innerHeight;   // short pages: half of what can be scrolled
+      if (room <= 0 || window.scrollY < Math.min(window.innerHeight * 0.6, room / 2)) return;
+      started = true;
+      window.removeEventListener('scroll', check);
+      restart(FIRST);
+    };
+    window.addEventListener('scroll', check, { passive: true });
+    check();
+  }
   function restart(delay) {
     if (!people.length) return;
     box.classList.remove('is-shown');
@@ -166,7 +207,7 @@
   if (saved) use(listFrom(saved.data));                              // instant from the last visit
   fetchFresh().then(d => use(listFrom(d))).catch(() => {});
 
-  if (S && S.onLanguageChange) S.onLanguageChange(() => { if (people.length && box.classList.contains('is-shown')) fill(people[(index - 1 + people.length) % people.length]); });
-  new MutationObserver(() => { if (people.length && box.classList.contains('is-shown')) fill(people[(index - 1 + people.length) % people.length]); })
+  if (S && S.onLanguageChange) S.onLanguageChange(() => { labelClose(); if (people.length && box.classList.contains('is-shown')) fill(people[(index - 1 + people.length) % people.length]); });
+  new MutationObserver(() => { labelClose(); if (people.length && box.classList.contains('is-shown')) fill(people[(index - 1 + people.length) % people.length]); })
     .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();

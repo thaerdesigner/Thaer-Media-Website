@@ -6,7 +6,9 @@
   flex:none;padding:6px 14px;border-radius:var(--radius-pill);border:1px solid var(--border);
   background:var(--surface-hover);color:var(--text-muted);font-size:var(--fs-small);font-weight:700;margin:0!important;
 }
-.gallery-tabs{display:flex;gap:6px;margin-top:22px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;-webkit-mask:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent)}
+.gallery-tabs{display:flex;gap:6px;margin-top:22px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;scroll-padding-inline:24px;
+  margin-inline:-14px;padding-inline:14px;   /* the 12px edge fade sits in the page gutter, so end tabs are never faded */
+  -webkit-mask:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent)}
 .gallery-tabs::-webkit-scrollbar{display:none}
 .gallery-tabs:empty{min-height:38px}
 #galleryGrid:empty{min-height:100vh}
@@ -30,6 +32,7 @@
   transition:transform .3s var(--ease),border-color .3s var(--ease),box-shadow .3s var(--ease);
 }
 .gallery-open:hover{transform:translateY(-4px);border-color:rgba(237,189,77,.45);box-shadow:var(--inset-highlight),var(--shadow)}
+:root[data-theme="light"] .gallery-open:hover{border-color:rgba(11,107,91,.45)}
 .gallery-open:focus-visible{border-radius:var(--radius)}
 .gallery-frame{display:block;overflow:hidden;border-radius:calc(var(--radius) - 6px);background:rgba(0,0,0,.18);aspect-ratio:4/5}
 .gallery-grid--identity .gallery-frame,.gallery-grid--print .gallery-frame{aspect-ratio:4/3}
@@ -60,8 +63,10 @@
 @media (min-width:641px) and (max-width:900px){.gallery-grid--ads{grid-template-columns:1fr}}
 
 @media (max-width:640px){
-  .gallery-tabs{margin-top:18px}
-  .gallery-tabs a{padding:5px 11px;font-size:.78rem}
+  /* 36px pills with an invisible 44px touch area; the row's vertical padding keeps that area unclipped */
+  .gallery-tabs{margin-top:13px;padding-block:5px 8px}
+  .gallery-tabs a{position:relative;display:inline-flex;align-items:center;min-height:36px;padding:5px 12px;font-size:.78rem}
+  .gallery-tabs a::before{content:"";position:absolute;inset:-5px 0}
   .gallery-grid{grid-template-columns:1fr;gap:14px}
   .gallery-open{padding:6px;border-radius:16px}
   .gallery-frame{border-radius:11px}

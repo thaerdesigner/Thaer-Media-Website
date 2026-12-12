@@ -626,7 +626,7 @@ html[dir="ltr"] .nav-drop-panel{translate:-50% 0}
 .course-switch-item[aria-current="page"]{background:var(--btn-primary-bg);color:var(--btn-primary-text);box-shadow:0 8px 20px rgba(237,189,77,.25)}
 @media (max-width:520px){
   .course-switch-track{width:100%;justify-content:space-between}
-  .course-switch-item{flex:1;justify-content:center;flex-direction:column;gap:4px;padding:8px 6px;font-size:.78rem}
+  .course-switch-item{flex:1 1 0;min-width:0;justify-content:center;flex-direction:column;gap:4px;padding:8px 6px;font-size:.78rem;line-height:1.25;white-space:normal;text-align:center}
 }
 
 /* footer: five columns with the courses list */

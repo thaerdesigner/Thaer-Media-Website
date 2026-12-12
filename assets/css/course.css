@@ -66,21 +66,21 @@
 .offer{position:relative;overflow:hidden;display:grid;gap:14px;width:100%;padding:26px 26px 20px;border-color:rgba(237,189,77,.55);
   background-image:radial-gradient(420px 220px at 85% 0%,rgba(237,189,77,.16),transparent 70%),var(--surface)}
 :root[data-theme="light"] .offer{border-color:rgba(11,107,91,.35);background-image:radial-gradient(420px 220px at 85% 0%,rgba(11,107,91,.08),transparent 70%),var(--surface)}
-/* light sweep across the box every few seconds */
-.offer::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.12) 50%,transparent 65%);transform:translateX(-120%);animation:offerSweep 5s ease-in-out 1.2s infinite}
+/* light sweep across the box: twice after load, then the card rests */
+.offer::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.12) 50%,transparent 65%);transform:translateX(-120%);animation:offerSweep 5s ease-in-out 1.2s 2}
 html[dir="rtl"] .offer::after{animation-name:offerSweepRtl}
 @keyframes offerSweep{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 @keyframes offerSweepRtl{0%,55%{transform:translateX(120%)}100%{transform:translateX(-120%)}}
-/* discount: pill badge with a small "limited time" line under it; pops in, then pulses gently */
+/* discount: pill badge with a small "limited time" line under it; pops in, then pulses gently a few times */
 .offer-tag{position:absolute;top:18px;inset-inline-end:20px;display:grid;justify-items:center;gap:7px;z-index:1}
 .offer-ribbon{padding:6px 16px;border-radius:var(--radius-pill);background:linear-gradient(110deg,#ff6b4f,#e0402a);color:#fff;font-size:1rem;font-weight:800;
-  box-shadow:0 10px 24px rgba(224,64,42,.4);animation:ribbonIn .7s cubic-bezier(.34,1.56,.64,1) .3s both,ribbonPulse 2.2s ease-in-out 1.2s infinite}
+  box-shadow:0 10px 24px rgba(224,64,42,.4);animation:ribbonIn .7s cubic-bezier(.34,1.56,.64,1) .3s both,ribbonPulse 2.2s ease-in-out 1.2s 3}
 @keyframes ribbonIn{from{opacity:0;transform:scale(.4) rotate(-12deg)}to{opacity:1;transform:none}}
 @keyframes ribbonPulse{0%,100%{transform:scale(1);box-shadow:0 10px 24px rgba(224,64,42,.4)}50%{transform:scale(1.07);box-shadow:0 12px 30px rgba(224,64,42,.6),0 0 0 6px rgba(255,107,79,.15)}}
 .offer-amount{font-size:clamp(3.6rem,2.6rem + 3vw,5rem);line-height:.95;font-weight:800;color:var(--gold);text-shadow:0 6px 30px rgba(237,189,77,.25)}
 :root[data-theme="light"] .offer-amount{color:var(--accent-text);text-shadow:none}
 .offer-note{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;color:var(--text-muted)}
-.offer-dot{width:7px;height:7px;border-radius:50%;background:#ff5b5b;animation:offerDot 1.6s ease-out infinite}
+.offer-dot{width:7px;height:7px;border-radius:50%;background:#ff5b5b;animation:offerDot 1.6s ease-out 6}
 @keyframes offerDot{0%{box-shadow:0 0 0 0 rgba(255,91,91,.6)}100%{box-shadow:0 0 0 8px rgba(255,91,91,0)}}
 .offer-points{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0;padding:12px 0 0;border-top:1px solid var(--hairline)}
 .offer-points li{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:600;color:var(--text-muted)}
@@ -138,6 +138,7 @@ html[dir="rtl"] .offer::after{animation-name:offerSweepRtl}
 :root[data-theme="light"] .pay-option:has(input:checked){border-color:var(--accent-text);background-color:rgba(11,107,91,.06);box-shadow:0 0 0 3px rgba(11,107,91,.12)}
 :root[data-theme="light"] .pay-option:has(input:checked) .pay-icon{background:var(--accent-text);color:#fff}
 :root[data-theme="light"] .pay-option:has(input:checked) .pay-check{border-color:var(--accent-text);background-color:var(--accent-text);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E")}
+:root[data-theme="light"] .pay-option:has(input:focus-visible){box-shadow:var(--focus-ring)}
 @media (max-width:520px){.pay-check{display:none}.pay-option{gap:10px;padding:10px;min-height:60px}.pay-icon{width:34px;height:34px;border-radius:10px}.pay-icon svg{width:19px;height:19px}.pay-name{font-size:.86rem}}
 @media (max-width:340px){.pay-grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.pay-option,.pay-option:hover{transition:none;transform:none}}
@@ -205,6 +206,13 @@ html[dir="ltr"] .online-photo{transform:rotate(2deg)}
   .online-visual .offer{inset-inline-end:-14px}
 }
 @media (max-width:560px){
+  /* mobile hero: title → photo with price → register button, then the details */
+  body[data-online] .course-grid{row-gap:20px}
+  .online-copy{display:contents}
+  .online-copy .eyebrow{order:-3}
+  .online-copy h1{order:-2}
+  .online-visual{order:-1;width:min(230px,60vw)}
+  .online-copy .course-lead,.online-points{order:1}
   .online-points{grid-template-columns:1fr}
   .online-points li{grid-template-columns:auto 1fr;align-items:center;padding:10px 12px}
   .online-visual .offer{min-width:0;gap:14px;padding:12px 16px}

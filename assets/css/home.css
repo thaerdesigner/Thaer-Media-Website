@@ -75,8 +75,8 @@ html[dir="ltr"] .metric dd{justify-content:flex-start}
 .slider-arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 html[dir="ltr"] .slider-arrow svg{transform:scaleX(-1)}
 .slider-arrow:focus-visible{border-radius:50%}
-.slider-dots{display:flex;align-items:center;gap:4px}
-.slider-dot{position:relative;width:24px;height:24px;display:grid;place-items:center}
+.slider-dots{display:flex;align-items:center;gap:0}
+.slider-dot{position:relative;width:44px;height:44px;display:grid;place-items:center} /* 44px click area; the visible dot stays 8px */
 .slider-dot::before{content:"";width:8px;height:8px;border-radius:var(--radius-pill);background:var(--text-subtle);transition:width .3s var(--ease),background-color .3s var(--ease)}
 .slider-dot[aria-current="true"]::before{width:22px;background:var(--gold)}
 :root[data-theme="light"] .slider-dot[aria-current="true"]::before{background:var(--accent-text)}
@@ -102,7 +102,7 @@ html[dir="ltr"] .slider-toggle svg{transform:none}
 .promo-slider .slider-arrow:hover{border-color:var(--gold);color:var(--gold)}
 .promo-slider .slider-arrow[data-dir="prev"]{inset-inline-start:16px}
 .promo-slider .slider-arrow[data-dir="next"]{inset-inline-end:16px}
-.promo-slider .slider-dots{position:absolute;bottom:8px;left:50%;translate:-50% 0}
+.promo-slider .slider-dots{position:absolute;bottom:-2px;left:50%;translate:-50% 0}
 .promo-slider .promo-toggle{top:auto;bottom:12px;inset-inline-end:16px;width:40px;height:40px;translate:none}
 .promo-slider .slider-dot::before{background:rgba(255,255,255,.5)}
 .promo-slider .slider-dot[aria-current="true"]::before{background:var(--gold)}
@@ -380,10 +380,14 @@ html[dir="ltr"] .spot-progress{transform-origin:left}
   .spot-item .review-avatar{width:42px;height:42px}
   .spot-nav{gap:10px}
   .spot-nav .slider-arrow{width:38px;height:38px;flex:none}
-  .spot-clients{display:grid;grid-template-columns:repeat(4,auto);gap:8px 10px}
+  .spot-clients{display:grid;grid-template-columns:repeat(4,auto);gap:10px}
   .spot-client{padding:2px}
   .spot-client .review-avatar{width:30px;height:30px;font-size:.75rem}
   .spot-progress{bottom:-7px;inset-inline:4px}
+  /* 44px touch areas around the smaller logos and arrows (visible size unchanged) */
+  .spot-nav .slider-arrow{position:relative}
+  .spot-nav .slider-arrow::before{content:"";position:absolute;inset:-4px;border-radius:50%}
+  .spot-client::before{content:"";position:absolute;inset:-5px;border-radius:50%}
 }
 
 /* content-creation cover: dark and light videos stacked; the theme shows one */

@@ -97,7 +97,7 @@
              data-video-ar-light="${esc(url(s.video.arLight || s.video.ar))}" data-video-en-light="${esc(url(s.video.enLight || s.video.en))}"
              data-poster-ar-light="${esc(url(s.arLight || s.ar))}" data-poster-en-light="${esc(url(s.enLight || s.en))}"
              aria-label="${esc(s.altAr)}" data-label-ar="${esc(s.altAr)}" data-label-en="${esc(s.altEn)}"></video>`
-        : `<img data-sm src="${esc(S.sized(url(s.ar), { hasAttribute: () => true }))}" data-src-ar="${esc(s.ar)}" data-src-en="${esc(s.en)}"
+        : `<img src="${esc(url(s.ar))}" data-src-ar="${esc(s.ar)}" data-src-en="${esc(s.en)}"
            alt="${esc(s.altAr)}" data-alt-ar="${esc(s.altAr)}" data-alt-en="${esc(s.altEn)}"
            width="1440" height="480" decoding="async" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>`}
     </a></div>`).join('');

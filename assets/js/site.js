@@ -157,11 +157,13 @@
     const setOpen = open => {
       button.setAttribute('aria-expanded', String(open));
       nav.classList.toggle('is-open', open);
+      /* the page behind the open menu does not scroll */
+      doc.classList.toggle('menu-open', open);
     };
     button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
     nav.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') { setOpen(false); button.focus(); }
+      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') { setOpen(false); button.focus({ preventScroll: true }); }
     });
     document.addEventListener('pointerdown', event => {
       if (button.getAttribute('aria-expanded') === 'true' && !event.target.closest('.nav')) setOpen(false);

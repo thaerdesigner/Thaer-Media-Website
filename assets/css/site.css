@@ -327,6 +327,9 @@ html[lang="en"] .lang-toggle{font-family:var(--font-ar);font-size:1rem}
   border:1px solid var(--border);background:var(--surface-hover);color:var(--text);
   transition:color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease),background-color .2s var(--ease);
 }
+.socials a{position:relative}
+.socials a::before{content:"";position:absolute;inset:-4px;border-radius:50%} /* 44px touch area, visible size unchanged */
+html.menu-open{overflow:hidden}
 .socials a:hover{color:var(--accent-text);border-color:var(--accent-text);transform:translateY(-2px)}
 .socials svg{width:17px;height:17px;fill:currentColor}
 .socials svg.stroke{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}

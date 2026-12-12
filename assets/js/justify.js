@@ -54,9 +54,9 @@
     if (align === 'center') el.classList.add('tj-c');
     const count = lines(el);
     if (count < 2) return;                                    // one line: nothing to stretch
-    /* short English text on phones keeps natural spacing (Arabic is unaffected).
+    /* short English text and client reviews on phones keep natural spacing (Arabic is unaffected).
        Main site only (window.SITE): the sponsor page keeps its own behaviour. */
-    if (window.SITE && !rtl && window.innerWidth <= 760 && count <= 4) {
+    if (window.SITE && !rtl && window.innerWidth <= 760 && (count <= 4 || el.matches('.spot-item blockquote'))) {
       el.classList.remove('tj', 'tj-c');
       if (align === 'justify') el.classList.add('tj-off');
       return;

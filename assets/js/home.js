@@ -389,8 +389,19 @@
     </button>`).join('');
   const items = [...stage.querySelectorAll('.spot-item')];
   const clients = [...clientsBox.querySelectorAll('.spot-client')];
-  function showSpot(i) {
+  /* manual changes are announced to screen readers; automatic rotation stays silent */
+  const spotLive = document.createElement('p');
+  spotLive.className = 'sr-only';
+  spotLive.setAttribute('aria-live', 'polite');
+  spot.append(spotLive);
+  /* client tooltips follow the page language */
+  const spotTitles = lang => clients.forEach(c => { c.title = c.getAttribute('data-label-' + lang) || c.title; });
+  spotTitles(S.lang());
+  S.onLanguageChange(spotTitles);
+  function showSpot(i, manual) {
     spotIndex = (i + items.length) % items.length;
+    const item = items[spotIndex];
+    spotLive.textContent = manual ? item.querySelector('blockquote').textContent + ' — ' + item.querySelector('.review-meta strong').textContent : '';
     items.forEach((el, k) => {
       el.classList.toggle('is-active', k === spotIndex);
       if (k === spotIndex) el.removeAttribute('aria-hidden'); else el.setAttribute('aria-hidden', 'true');
@@ -405,8 +416,8 @@
     spot.classList.add('is-running');
     spotTimer = setTimeout(() => showSpot(spotIndex + 1), SPOT_TIME);
   }
-  clientsBox.addEventListener('click', e => { const c = e.target.closest('.spot-client'); if (c) showSpot(+c.dataset.i); });
-  spot.querySelectorAll('[data-spot]').forEach(btn => btn.addEventListener('click', () => showSpot(spotIndex + (btn.dataset.spot === 'next' ? 1 : -1))));
+  clientsBox.addEventListener('click', e => { const c = e.target.closest('.spot-client'); if (c) showSpot(+c.dataset.i, true); });
+  spot.querySelectorAll('[data-spot]').forEach(btn => btn.addEventListener('click', () => showSpot(spotIndex + (btn.dataset.spot === 'next' ? 1 : -1), true)));
   /* hold the current review while the mouse is over it or keyboard focus is inside */
   spot.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { spotHover = true; restartSpot(); } });
   spot.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { spotHover = false; restartSpot(); } });
@@ -421,7 +432,7 @@
     touchX = null;
     if (Math.abs(dx) < 40) return;
     const rtl = document.documentElement.dir === 'rtl';
-    showSpot(spotIndex + ((dx < 0) !== rtl ? 1 : -1));
+    showSpot(spotIndex + ((dx < 0) !== rtl ? 1 : -1), true);
   }, { passive: true });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(entries => { spotVisible = entries[0].isIntersecting; restartSpot(); }, { threshold: .35 }).observe(spot);

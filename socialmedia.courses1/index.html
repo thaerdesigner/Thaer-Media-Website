@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="../assets/css/site.css?v=50">
-  <link rel="stylesheet" href="../assets/css/course.css?v=44">
+  <link rel="stylesheet" href="../assets/css/course.css?v=45">
 </head>
 <body data-page="course"
       data-title-ar="معك لابتوب وجوال؟ خليهم بداية مهنتك — ورشة Thaer Media"
@@ -127,18 +127,18 @@
         </div>
         <form class="form" id="courseForm" novalidate>
           <input type="text" name="website" id="courseWebsite" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label class="field">
-            <span class="field-label" data-ar="الاسم الكامل" data-en="Full name">الاسم الكامل</span>
-            <input name="fullName" type="text" autocomplete="name" required placeholder="اكتب اسمك الكامل" data-placeholder-ar="اكتب اسمك الكامل" data-placeholder-en="Your full name">
-          </label>
-          <label class="field">
-            <span class="field-label" data-ar="رقم الواتساب" data-en="WhatsApp number">رقم الواتساب</span>
-            <input name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+970 59 000 0000" data-placeholder-ar="+970 59 000 0000" data-placeholder-en="+970 59 000 0000">
-          </label>
-          <label class="field">
-            <span class="field-label" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</span>
-            <input name="email" type="email" autocomplete="email" required placeholder="name@example.com" data-placeholder-ar="name@example.com" data-placeholder-en="name@example.com">
-          </label>
+          <div class="field">
+            <label class="field-label" for="courseName" data-ar="الاسم الكامل" data-en="Full name">الاسم الكامل</label>
+            <input id="courseName" name="fullName" type="text" autocomplete="name" required placeholder="اكتب اسمك الكامل" data-placeholder-ar="اكتب اسمك الكامل" data-placeholder-en="Your full name">
+          </div>
+          <div class="field">
+            <label class="field-label" for="courseWhatsapp" data-ar="رقم الواتساب" data-en="WhatsApp number">رقم الواتساب</label>
+            <input id="courseWhatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+970 59 000 0000" data-placeholder-ar="+970 59 000 0000" data-placeholder-en="+970 59 000 0000">
+          </div>
+          <div class="field">
+            <label class="field-label" for="courseEmail" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
+            <input id="courseEmail" name="email" type="email" autocomplete="email" required placeholder="name@example.com" data-placeholder-ar="name@example.com" data-placeholder-en="name@example.com">
+          </div>
           <button class="btn btn--primary btn--block" type="submit"><span data-ar="متابعة التسجيل عبر واتساب" data-en="Continue registration on WhatsApp">متابعة التسجيل عبر واتساب</span><svg class="icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           <p class="form-status" id="courseStatus" role="status" aria-live="polite" hidden></p>
         </form>
@@ -151,7 +151,7 @@
 
 <script src="../assets/js/data.js?v=52"></script>
 <script src="../assets/js/site.js?v=40"></script>
-<script src="../assets/js/course.js?v=33"></script>
+<script src="../assets/js/course.js?v=34"></script>
 <script src="../assets/js/justify.js?v=4"></script>
 <script src="../assets/js/registrations.js?v=41"></script>
 </body>

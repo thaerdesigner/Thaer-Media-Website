@@ -45,6 +45,7 @@
 @media (max-width:960px){
   .course-grid{grid-template-columns:1fr}
   .course-visual{--portrait-w:min(300px,70vw)}
+  .course-visual:not(.online-visual){--portrait-w:min(220px,56vw)} /* in-person page: title and booking button sooner */
   .course-copy{justify-items:stretch}
   .course-copy .eyebrow{justify-self:start}
   .course-copy .btn{justify-self:start}

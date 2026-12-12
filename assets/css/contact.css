@@ -21,6 +21,14 @@
 .contact-method-text strong{font-size:.95rem}
 .contact-method-text .ltr{direction:ltr;unicode-bidi:isolate;color:var(--text-muted);font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html[dir="rtl"] .contact-method-text .ltr{text-align:right}
+.contact-socials{display:grid;gap:10px;width:100%}
+.contact-socials[hidden]{display:none}
+.contact-socials-title{font-size:var(--fs-small);font-weight:700;color:var(--text-muted)}
+.contact-socials .socials{margin-top:0}
+.contact-socials .socials a{width:44px;height:44px}
+.form-note--privacy{margin-top:-8px}
+/* Field edges at 3:1 against the light field background */
+:root[data-theme="light"] .contact-form .field{--border:rgba(7,80,71,.56);--border-strong:rgba(7,80,71,.75)}
 .contact-visual{position:sticky;top:calc(var(--header-h) + 32px);--portrait-w:min(420px,100%)}
 .contact-badge{bottom:9%;left:50%;translate:-50% 0}
 
@@ -33,7 +41,7 @@ html[dir="rtl"] .contact-method-text .ltr{text-align:right}
 
 @media (max-width:960px){
   .contact-grid{grid-template-columns:1fr}
-  .contact-visual{position:static;order:-1;--portrait-w:min(300px,70vw)}
+  .contact-visual{position:static;order:-1;--portrait-w:min(220px,56vw)}
   .contact-main{justify-items:stretch}
   .contact-main .eyebrow{justify-self:start}
 }

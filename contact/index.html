@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="../assets/css/site.css?v=50">
-  <link rel="stylesheet" href="../assets/css/contact.css?v=30">
+  <link rel="stylesheet" href="../assets/css/contact.css?v=31">
   <script type="application/ld+json" data-seo="page">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://thaerdesigner.com/contact/#page", "url": "https://thaerdesigner.com/contact/", "name": "تواصل مع المصمم ثائر القريناوي — Thaer Media", "isPartOf": {"@id": "https://thaerdesigner.com/#website"}, "about": {"@id": "https://thaerdesigner.com/#thaer"}, "inLanguage": "ar"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://thaerdesigner.com/"}, {"@type": "ListItem", "position": 2, "name": "تواصل معنا", "item": "https://thaerdesigner.com/contact/"}]}]}</script>
 </head>
 <body data-page="contact"
@@ -76,23 +76,24 @@
 
         <form class="form card card--glass contact-form" id="contactForm" novalidate>
           <div class="form-row">
-            <label class="field">
-              <span class="field-label" data-ar="الاسم" data-en="Name">الاسم</span>
-              <input type="text" name="name" autocomplete="name" required minlength="2" placeholder="اكتب اسمك" data-placeholder-ar="اكتب اسمك" data-placeholder-en="Your name">
-            </label>
-            <label class="field">
-              <span class="field-label" data-ar="رقم الجوال" data-en="Phone number">رقم الجوال</span>
-              <input type="tel" name="phone" autocomplete="tel" inputmode="tel" required placeholder="+970 59 000 0000" data-placeholder-ar="+970 59 000 0000" data-placeholder-en="+970 59 000 0000">
-            </label>
+            <div class="field">
+              <label class="field-label" for="contactName" data-ar="الاسم" data-en="Name">الاسم</label>
+              <input type="text" id="contactName" name="name" autocomplete="name" required minlength="2" placeholder="اكتب اسمك" data-placeholder-ar="اكتب اسمك" data-placeholder-en="Your name">
+            </div>
+            <div class="field">
+              <label class="field-label" for="contactPhoneInput" data-ar="رقم الجوال" data-en="Phone number">رقم الجوال</label>
+              <input type="tel" id="contactPhoneInput" name="phone" autocomplete="tel" inputmode="tel" required placeholder="+970 59 000 0000" data-placeholder-ar="+970 59 000 0000" data-placeholder-en="+970 59 000 0000">
+            </div>
           </div>
-          <label class="field">
-            <span class="field-label" data-ar="تفاصيل الخدمة" data-en="Project details">تفاصيل الخدمة</span>
-            <textarea name="details" rows="4" required minlength="5" placeholder="ما الخدمة التي تحتاجها؟ وما هدفك منها؟" data-placeholder-ar="ما الخدمة التي تحتاجها؟ وما هدفك منها؟" data-placeholder-en="What do you need, and what is your goal?"></textarea>
-          </label>
+          <div class="field">
+            <label class="field-label" for="contactDetails" data-ar="تفاصيل الخدمة" data-en="Project details">تفاصيل الخدمة</label>
+            <textarea id="contactDetails" name="details" rows="4" required minlength="5" placeholder="ما الخدمة التي تحتاجها؟ وما هدفك منها؟" data-placeholder-ar="ما الخدمة التي تحتاجها؟ وما هدفك منها؟" data-placeholder-en="What do you need, and what is your goal?"></textarea>
+          </div>
           <label class="hp-field" aria-hidden="true">Website <input type="text" id="contactWebsite" tabindex="-1" autocomplete="off"></label>
           <button class="btn btn--primary btn--block" type="submit"><span data-ar="أكمل التواصل عبر واتساب" data-en="Continue on WhatsApp">أكمل التواصل عبر واتساب</span><svg class="icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           <p class="form-status" id="contactStatus" role="status" aria-live="polite" hidden></p>
           <p class="form-note" data-ar="ستُفتح رسالتك جاهزة في واتساب، وما عليك إلا الضغط على «إرسال»." data-en="Your message opens ready in WhatsApp; just press Send.">ستُفتح رسالتك جاهزة في واتساب، وما عليك إلا الضغط على «إرسال».</p>
+          <p class="form-note form-note--privacy" data-ar="بإرسال طلبك، توافق على حفظ بيانات التواصل التي أدخلتها لمتابعة طلبك." data-en="By submitting, you agree to have your contact details stored so we can follow up on your request.">بإرسال طلبك، توافق على حفظ بيانات التواصل التي أدخلتها لمتابعة طلبك.</p>
         </form>
 
         <div class="contact-methods">
@@ -110,6 +111,10 @@
               <span class="ltr" id="contactEmailText">thaeralqrenawi@gmail.com</span>
             </span>
           </a>
+        </div>
+        <div class="contact-socials" id="contactSocials" hidden>
+          <p class="contact-socials-title" id="contactSocialsTitle" data-ar="حساباتنا على منصات التواصل" data-en="Our social accounts">حساباتنا على منصات التواصل</p>
+          <ul class="socials" aria-labelledby="contactSocialsTitle"></ul>
         </div>
       </div>
 
@@ -143,8 +148,8 @@
 <footer class="site-footer" id="siteFooter"></footer>
 
 <script src="../assets/js/data.js?v=52"></script>
-<script src="../assets/js/site.js?v=39"></script>
-<script src="../assets/js/contact.js?v=31"></script>
+<script src="../assets/js/site.js?v=40"></script>
+<script src="../assets/js/contact.js?v=32"></script>
 <script src="../assets/js/justify.js?v=4"></script>
 </body>
 </html>

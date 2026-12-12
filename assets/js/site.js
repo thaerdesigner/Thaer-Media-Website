@@ -383,14 +383,15 @@
     const setStatus = (state, text, link) => {
       status.hidden = false;
       status.dataset.state = state;
-      status.textContent = t(text);
+      /* data-ar/data-en let applyLanguage re-translate the message and link */
+      const bilingual = (el, value) => { el.setAttribute('data-ar', value.ar); el.setAttribute('data-en', value.en); el.textContent = t(value); return el; };
+      status.replaceChildren(bilingual(document.createElement('span'), text));
       if (link) {
         status.append(' ');
-        const a = document.createElement('a');
+        const a = bilingual(document.createElement('a'), { ar: 'افتح واتساب', en: 'Open WhatsApp' });
         a.href = link;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
-        a.textContent = t({ ar: 'افتح واتساب', en: 'Open WhatsApp' });
         status.append(a);
       }
     };
@@ -475,7 +476,7 @@
   /* ---------- Public API for page scripts ---------- */
   window.SITE = {
     data: D, root: ROOT, page, isHome, reducedMotion,
-    lang, t, esc, url, sized, whatsappUrl, latinDigits, icons: ICONS,
+    lang, t, esc, url, sized, whatsappUrl, latinDigits, icons: ICONS, socialIcons: SOCIAL,
     onLanguageChange: fn => langListeners.push(fn),
     applyLanguage, whatsappForm, registrationSource
   };

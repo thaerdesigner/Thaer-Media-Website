@@ -8,7 +8,7 @@
    and the rotation restarts as soon as the tab becomes visible again.
    Main site only (pages that load site.js; the sponsor page keeps its own
    behaviour): the first card shows right after the page opens,
-   at most 3 cards are shown per visit, a close button
+   cards keep rotating (also at the page bottom), a close button
    stops them for the rest of the visit, and cards are not announced by
    screen readers.
    ========================================================================== */
@@ -30,12 +30,11 @@
   const safe = fn => { try { return fn(); } catch (e) { return null; } };
   const local = safe(() => window.localStorage);
   const MAIN = !!S;                                                // false on the sponsor page
-  const LIMIT = 3;                                                 // cards per visit (main site)
   const VISIT = 'regToast';
   const session = safe(() => window.sessionStorage);
   const visit = Object.assign({ shown: 0, closed: false }, safe(() => JSON.parse(session.getItem(VISIT) || 'null')) || {});
   const saveVisit = () => safe(() => session.setItem(VISIT, JSON.stringify(visit)));
-  const done = () => MAIN && (visit.closed || visit.shown >= LIMIT);
+  const done = () => MAIN && visit.closed;
 
   /* ---------- Time ---------- */
   /* Sheet times are Palestine time; convert to a real moment for every visitor */
@@ -135,12 +134,11 @@
   let timer = null;
   const later = (fn, ms) => { clearTimeout(timer); timer = setTimeout(fn, ms); };
   function showNext() {
-    if (!people.length || document.hidden || atBottom || !started || done()) return;
+    if (!people.length || document.hidden || !started || done()) return;
     index = index % people.length;
     fill(people[index]);
     box.classList.add('is-shown');
     index++;
-    if (MAIN) { visit.shown++; saveVisit(); }
     later(hide, SHOW);
   }
   function hide() { box.classList.remove('is-shown'); later(showNext, GAP); }
@@ -170,16 +168,6 @@
     else restart(400);
   });
   window.addEventListener('pageshow', e => { if (e.persisted) restart(400); });
-  /* step aside while the copyright line at the very bottom is on screen */
-  let atBottom = false;
-  const rights = document.querySelector('.footer-rights, .footer-copy');
-  if (rights && 'IntersectionObserver' in window) {
-    new IntersectionObserver(entries => {
-      atBottom = entries[0].isIntersecting;
-      if (atBottom) { clearTimeout(timer); box.classList.remove('is-shown'); }
-      else restart(400);
-    }).observe(rights);
-  }
 
   function use(list) {
     /* the live list is empty (e.g. no online registrations yet): hide any card from an old saved copy */

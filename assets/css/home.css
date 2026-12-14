@@ -83,12 +83,6 @@ html[dir="ltr"] .slider-arrow svg{transform:scaleX(-1)}
 .slider-dot:hover::before{background:var(--text-muted)}
 .slider-dot[aria-current="true"]:hover::before{background:var(--gold)}
 .slider.is-single .slider-controls{display:none}
-/* pause / play for content that advances by itself (icons are not mirrored) */
-.slider-toggle .icon-play{display:none}
-.slider-toggle.is-paused .icon-pause{display:none}
-.slider-toggle.is-paused .icon-play{display:block}
-html[dir="ltr"] .slider-toggle svg{transform:none}
-.slider-toggle .icon-play{fill:currentColor;stroke-width:1.6}
 
 /* ---------- Promo slider ---------- */
 .promo{padding-bottom:clamp(24px,4vw,40px)}
@@ -103,7 +97,6 @@ html[dir="ltr"] .slider-toggle svg{transform:none}
 .promo-slider .slider-arrow[data-dir="prev"]{inset-inline-start:16px}
 .promo-slider .slider-arrow[data-dir="next"]{inset-inline-end:16px}
 .promo-slider .slider-dots{position:absolute;bottom:-2px;left:50%;translate:-50% 0}
-.promo-slider .promo-toggle{top:auto;bottom:12px;inset-inline-end:16px;width:40px;height:40px;translate:none}
 .promo-slider .slider-dot::before{background:rgba(255,255,255,.5)}
 .promo-slider .slider-dot[aria-current="true"]::before{background:var(--gold)}
 /* The slide artwork leaves room for the button under the headline */
@@ -358,8 +351,7 @@ html[lang="en"] .spot-item blockquote{line-height:1.6}
 .spot-item .review-avatar{width:50px;height:50px}
 .spot-item .review-meta strong{font-size:1.02rem}
 
-.spot-nav{position:relative;display:flex;align-items:center;justify-content:center;gap:16px}
-@media (min-width:701px){.spot-nav .spot-toggle{position:absolute;inset-inline-end:0;top:50%;translate:0 -50%}} /* pause sits apart from ‹ logos › */
+.spot-nav{display:flex;align-items:center;justify-content:center;gap:16px}
 .spot-clients{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .spot-client{
   position:relative;padding:3px;border-radius:50%;border:2px solid transparent;background:none;cursor:pointer;
@@ -372,6 +364,7 @@ html[lang="en"] .spot-item blockquote{line-height:1.6}
 .spot-progress{position:absolute;inset-inline:6px;bottom:-9px;height:3px;border-radius:3px;background:var(--review-accent);transform:scaleX(0);transform-origin:right;opacity:0}
 html[dir="ltr"] .spot-progress{transform-origin:left}
 .spot.is-running .spot-client[aria-pressed="true"] .spot-progress{opacity:1;animation:spotProgress 5s linear forwards}
+.spot.is-held .spot-client[aria-pressed="true"] .spot-progress{animation-play-state:paused} /* hover holds the bar where it is */
 @keyframes spotProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.spot-item,.spot-item.is-active{transition:none}}
 /* phones: quote mark above the text, smaller logos that wrap */
@@ -387,8 +380,7 @@ html[dir="ltr"] .spot-progress{transform-origin:left}
   .spot-nav{flex-wrap:wrap;gap:14px 16px}
   .spot-clients{flex:0 0 100%;order:-1;justify-content:center}
   .spot-nav [data-spot="prev"]{order:1}
-  .spot-nav .spot-toggle{order:2}
-  .spot-nav [data-spot="next"]{order:3}
+  .spot-nav [data-spot="next"]{order:2}
   .spot-nav .slider-arrow{width:38px;height:38px;flex:none}
   .spot-clients{display:grid;grid-template-columns:repeat(4,auto);gap:10px}
   .spot-client{padding:2px}

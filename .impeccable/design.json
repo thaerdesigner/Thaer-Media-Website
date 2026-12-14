@@ -1,0 +1,672 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T22:09:07+00:00",
+  "title": "Design System: Thaer Media",
+  "extensions": {
+    "colorMeta": {
+      "brand-green": {
+        "role": "brand reference",
+        "displayName": "Brand Green",
+        "canonical": "#0F4A46",
+        "tonalRamp": [
+          "#173533",
+          "#166e68",
+          "#209d94",
+          "#29ccc1",
+          "#51dcd2",
+          "#80e5de",
+          "#b3f0eb",
+          "#edf7f7"
+        ]
+      },
+      "brand-gold": {
+        "role": "brand reference",
+        "displayName": "Brand Gold",
+        "canonical": "#E2B960",
+        "tonalRamp": [
+          "#362c16",
+          "#705314",
+          "#a0761d",
+          "#cf9a26",
+          "#dfb14e",
+          "#e7c67e",
+          "#f1ddb1",
+          "#f8f4ed"
+        ]
+      },
+      "brand-off-white": {
+        "role": "brand reference",
+        "displayName": "Brand Off-White",
+        "canonical": "#E9E7E6",
+        "tonalRamp": [
+          "#282625",
+          "#47413e",
+          "#645c58",
+          "#827873",
+          "#9d9490",
+          "#b7b1ae",
+          "#d4d0ce",
+          "#f3f2f2"
+        ]
+      },
+      "brand-navy": {
+        "role": "brand reference",
+        "displayName": "Brand Navy",
+        "canonical": "#09204E",
+        "tonalRamp": [
+          "#142038",
+          "#0e3177",
+          "#1445a9",
+          "#195adb",
+          "#447be9",
+          "#769eef",
+          "#adc5f6",
+          "#ecf0f8"
+        ]
+      },
+      "studio-teal": {
+        "role": "primary",
+        "displayName": "Studio Teal",
+        "canonical": "#147467",
+        "tonalRamp": [
+          "#163632",
+          "#137164",
+          "#1ca18f",
+          "#24d1b9",
+          "#4de0cc",
+          "#7de8da",
+          "#b1f2e9",
+          "#edf8f6"
+        ]
+      },
+      "studio-teal-deep": {
+        "role": "primary",
+        "displayName": "Studio Teal Deep",
+        "canonical": "#073237",
+        "tonalRamp": [
+          "#143438",
+          "#0f6b76",
+          "#1598a7",
+          "#1cc5d9",
+          "#46d7e7",
+          "#77e1ee",
+          "#aeedf5",
+          "#ecf7f8"
+        ]
+      },
+      "night-green-bg": {
+        "role": "neutral-bg (dark)",
+        "displayName": "Night Green",
+        "canonical": "#083f39",
+        "tonalRamp": [
+          "#143834",
+          "#0f766a",
+          "#15a797",
+          "#1cd9c5",
+          "#45e7d6",
+          "#77eee1",
+          "#aef5ed",
+          "#ecf8f7"
+        ]
+      },
+      "night-green-surface": {
+        "role": "surface (dark)",
+        "displayName": "Night Green Surface",
+        "canonical": "#0a463f",
+        "tonalRamp": [
+          "#153733",
+          "#117468",
+          "#18a595",
+          "#1fd6c1",
+          "#48e5d3",
+          "#79ecde",
+          "#aff4eb",
+          "#edf8f7"
+        ]
+      },
+      "night-green-menu": {
+        "role": "surface (dark)",
+        "displayName": "Night Green Menu",
+        "canonical": "#05342f",
+        "tonalRamp": [
+          "#133935",
+          "#0c796d",
+          "#11ac9c",
+          "#15dfca",
+          "#40edda",
+          "#73f2e4",
+          "#abf7ef",
+          "#ecf9f7"
+        ]
+      },
+      "lamp-gold": {
+        "role": "secondary accent (dark)",
+        "displayName": "Lamp Gold",
+        "canonical": "#edbd4d",
+        "tonalRamp": [
+          "#392e14",
+          "#78580c",
+          "#ab7d11",
+          "#dea216",
+          "#ecb941",
+          "#f1cb74",
+          "#f7e0ac",
+          "#f8f5ec"
+        ]
+      },
+      "lamp-gold-soft": {
+        "role": "secondary accent (dark)",
+        "displayName": "Lamp Gold Soft",
+        "canonical": "#f3d27e",
+        "tonalRamp": [
+          "#392f13",
+          "#795a0b",
+          "#ad8010",
+          "#e0a715",
+          "#edbc40",
+          "#f2ce73",
+          "#f7e2ab",
+          "#f9f5ec"
+        ]
+      },
+      "chalk-text": {
+        "role": "text (dark)",
+        "displayName": "Chalk Text",
+        "canonical": "#f4f7f3",
+        "tonalRamp": [
+          "#242b22",
+          "#3c5035",
+          "#55714b",
+          "#6e9362",
+          "#8cab82",
+          "#abc2a3",
+          "#cddac8",
+          "#f1f4f1"
+        ]
+      },
+      "chalk-text-muted": {
+        "role": "text (dark)",
+        "displayName": "Chalk Text Muted",
+        "canonical": "rgba(244,247,243,.74)"
+      },
+      "chalk-text-subtle": {
+        "role": "text (dark)",
+        "displayName": "Chalk Text Subtle",
+        "canonical": "rgba(244,247,243,.56)"
+      },
+      "teal-border": {
+        "role": "border (dark)",
+        "displayName": "Teal Border",
+        "canonical": "rgba(124,203,183,.22)"
+      },
+      "teal-border-strong": {
+        "role": "border (dark)",
+        "displayName": "Teal Border Strong",
+        "canonical": "rgba(124,203,183,.4)"
+      },
+      "ink-on-gold": {
+        "role": "text on accent",
+        "displayName": "Ink on Gold",
+        "canonical": "#1c1606",
+        "tonalRamp": [
+          "#352d17",
+          "#6d5617",
+          "#9b7a21",
+          "#ca9e2b",
+          "#dab553",
+          "#e4c981",
+          "#efdfb3",
+          "#f7f4ed"
+        ]
+      },
+      "paper-bg": {
+        "role": "neutral-bg (light)",
+        "displayName": "Paper",
+        "canonical": "#f4f9f5",
+        "tonalRamp": [
+          "#202d22",
+          "#2f5637",
+          "#437a4e",
+          "#569e65",
+          "#78b584",
+          "#9cc9a5",
+          "#c4dfc9",
+          "#f0f4f1"
+        ]
+      },
+      "paper-surface": {
+        "role": "surface (light)",
+        "displayName": "Paper Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#969696",
+          "#b2b2b2",
+          "#d1d1d1",
+          "#f2f2f2"
+        ]
+      },
+      "forest-text": {
+        "role": "text (light)",
+        "displayName": "Forest Text",
+        "canonical": "#073b36",
+        "tonalRamp": [
+          "#143835",
+          "#0e776c",
+          "#14a99a",
+          "#1adbc8",
+          "#44e9d9",
+          "#76efe3",
+          "#adf5ee",
+          "#ecf8f7"
+        ]
+      },
+      "forest-text-muted": {
+        "role": "text (light)",
+        "displayName": "Forest Text Muted",
+        "canonical": "rgba(6,40,37,.76)"
+      },
+      "forest-accent": {
+        "role": "accent (light)",
+        "displayName": "Forest Accent",
+        "canonical": "#0b6b5b",
+        "tonalRamp": [
+          "#143933",
+          "#0c7866",
+          "#12ab92",
+          "#17debd",
+          "#41eccf",
+          "#74f1dc",
+          "#acf6ea",
+          "#ecf8f6"
+        ]
+      },
+      "forest-button": {
+        "role": "primary action (light)",
+        "displayName": "Forest Button",
+        "canonical": "#0b725e",
+        "tonalRamp": [
+          "#133932",
+          "#0c7964",
+          "#11ac8e",
+          "#16dfb8",
+          "#40edcb",
+          "#73f2d9",
+          "#abf7e8",
+          "#ecf9f6"
+        ]
+      },
+      "forest-border": {
+        "role": "border (light)",
+        "displayName": "Forest Border",
+        "canonical": "rgba(7,80,71,.14)"
+      },
+      "whatsapp-green": {
+        "role": "functional",
+        "displayName": "WhatsApp Green",
+        "canonical": "#25d366",
+        "tonalRamp": [
+          "#163622",
+          "#147137",
+          "#1ca14e",
+          "#25d065",
+          "#4de084",
+          "#7de8a5",
+          "#b1f1c9",
+          "#edf8f1"
+        ]
+      },
+      "error-light": {
+        "role": "functional",
+        "displayName": "Error (light)",
+        "canonical": "#b3261e",
+        "tonalRamp": [
+          "#371816",
+          "#721813",
+          "#a2221b",
+          "#d22d23",
+          "#e1544c",
+          "#e9827c",
+          "#f2b4b0",
+          "#f8eded"
+        ]
+      },
+      "error-dark": {
+        "role": "functional",
+        "displayName": "Error (dark)",
+        "canonical": "#ffb4a8",
+        "tonalRamp": [
+          "#3d160f",
+          "#851200",
+          "#bd1a00",
+          "#f52200",
+          "#ff4b2e",
+          "#ff7b66",
+          "#ffb0a3",
+          "#faedeb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Homepage hero headline only (Arabic)."
+      },
+      "display-en": {
+        "displayName": "Display (English)",
+        "purpose": "Homepage hero headline in English."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Inner-page hero titles (--fs-h1)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section and CTA headings (--fs-h2)."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Card and component titles (--fs-h3)."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Section intros, max 62ch, muted text."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running Arabic text."
+      },
+      "body-en": {
+        "displayName": "Body (English)",
+        "purpose": "Running English text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Eyebrows, breadcrumbs, field labels, captions (--fs-small)."
+      },
+      "metric": {
+        "displayName": "Metric",
+        "purpose": "Hero experience numbers, tabular, left-to-right."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-sm",
+        "value": "0 4px 14px rgba(0,22,20,.22)",
+        "purpose": "Cards, nav bar, gallery tiles, work covers (dark). Light: 0 4px 14px rgba(14,48,39,.08)."
+      },
+      {
+        "name": "shadow",
+        "value": "0 10px 24px rgba(0,22,20,.28),0 24px 64px rgba(0,25,22,.24)",
+        "purpose": "Floating layers: scrolled header, menus, toasts, CTA band (dark). Light: 0 10px 24px rgba(14,48,39,.08),0 24px 60px rgba(14,48,39,.1)."
+      },
+      {
+        "name": "inset-highlight",
+        "value": "inset 0 1px 0 rgba(255,255,255,.14)",
+        "purpose": "Top edge of card-like surfaces (dark). Light: inset 0 1px 0 rgba(255,255,255,.9)."
+      },
+      {
+        "name": "btn-primary-shadow",
+        "value": "0 10px 26px rgba(213,160,51,.28)",
+        "purpose": "Primary button only (dark). Light: 0 10px 26px rgba(7,80,71,.24)."
+      },
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 3px rgba(237,189,77,.55)",
+        "purpose": "Keyboard focus (dark). Light: 0 0 0 3px rgba(11,107,91,.45)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.2,.8,.2,1)",
+        "purpose": "Standard easing for all transitions (--ease)."
+      },
+      {
+        "name": "duration-interaction",
+        "value": ".2s",
+        "purpose": "Hover, focus and color changes on controls."
+      },
+      {
+        "name": "duration-surface",
+        "value": ".3s",
+        "purpose": "Card lift and border changes."
+      },
+      {
+        "name": "duration-reveal",
+        "value": ".8s",
+        "purpose": "Reveal-on-scroll (34px rise), staggered by .08s per child."
+      },
+      {
+        "name": "spring",
+        "value": "cubic-bezier(.34,1.56,.64,1)",
+        "purpose": "Registration toast entrance only."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "@media (prefers-reduced-motion:reduce)",
+        "purpose": "Global reset: animations and transitions to .01ms, reveals shown immediately."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "menu",
+        "value": "1080px"
+      },
+      {
+        "name": "lg",
+        "value": "960px"
+      },
+      {
+        "name": "footer-2col",
+        "value": "900px"
+      },
+      {
+        "name": "md",
+        "value": "700px"
+      },
+      {
+        "name": "sm-640",
+        "value": "640px"
+      },
+      {
+        "name": "sm-600",
+        "value": "600px"
+      },
+      {
+        "name": "form-stack",
+        "value": "560px"
+      },
+      {
+        "name": "sm-520",
+        "value": "520px"
+      },
+      {
+        "name": "phone",
+        "value": "480px"
+      },
+      {
+        "name": "xs",
+        "value": "400px"
+      },
+      {
+        "name": "xxs",
+        "value": "340px"
+      }
+    ],
+    "radii": [
+      {
+        "name": "radius-sm",
+        "value": "12px"
+      },
+      {
+        "name": "radius",
+        "value": "20px"
+      },
+      {
+        "name": "radius-lg",
+        "value": "28px"
+      },
+      {
+        "name": "radius-pill",
+        "value": "999px"
+      }
+    ],
+    "backdropFilters": [
+      {
+        "name": "header",
+        "value": "blur(18px) saturate(150%)",
+        "purpose": "Sticky nav bar layer; the only blur to keep in new work."
+      },
+      {
+        "name": "eyebrow",
+        "value": "blur(12px)",
+        "purpose": "Incumbent eyebrow labels; not to be extended."
+      },
+      {
+        "name": "card-glass",
+        "value": "blur(16px) saturate(140%)",
+        "purpose": "Incumbent .card--glass; not to be extended."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Gold pill for the main action (dark theme); light theme uses the forest gradient.",
+      "html": "<button class=\"ds-btn ds-btn-primary\" dir=\"rtl\">اطلب خدمتك عبر واتساب<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-family:'Expo Arabic', Tahoma, 'Segoe UI', sans-serif;font-weight:800;font-size:1rem;line-height:1.2;border:1px solid transparent;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s cubic-bezier(.2,.8,.2,1),border-color .2s,color .2s} .ds-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transform:scaleX(-1)} .ds-btn-primary{background:linear-gradient(110deg,#f1c64f 0%,#d5a033 100%);color:#1c1606;box-shadow:0 10px 26px rgba(213,160,51,.28)} .ds-btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(213,160,51,.28),0 0 0 4px rgba(237,189,77,.12)} .ds-btn-primary:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(237,189,77,.55)} .ds-btn-primary:active{transform:translateY(0)}"
+    },
+    {
+      "name": "Primary Button (Light)",
+      "kind": "button",
+      "refersTo": "button-primary-light",
+      "description": "Light-theme primary action: forest gradient with white text.",
+      "html": "<button class=\"ds-btn-light\" dir=\"rtl\">احجز مقعدك</button>",
+      "css": ".ds-btn-light{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font-family:'Expo Arabic', Tahoma, 'Segoe UI', sans-serif;font-weight:800;font-size:1rem;border:1px solid transparent;cursor:pointer;background:linear-gradient(115deg,#0b725e 0%,#075047 100%);color:#fff;box-shadow:0 10px 26px rgba(7,80,71,.24);transition:transform .2s cubic-bezier(.2,.8,.2,1)} .ds-btn-light:hover{transform:translateY(-2px)} .ds-btn-light:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(11,107,91,.45)} .ds-btn-light:active{transform:none}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary pill with a strong hairline; hover turns to the accent color.",
+      "html": "<button class=\"ds-btn-ghost\" dir=\"rtl\">شاهد الأعمال</button>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font-family:'Expo Arabic', Tahoma, 'Segoe UI', sans-serif;font-weight:800;font-size:1rem;cursor:pointer;background:rgba(255,255,255,.08);border:1px solid rgba(124,203,183,.4);color:#f4f7f3;transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s,color .2s} .ds-btn-ghost:hover{transform:translateY(-2px);border-color:#edbd4d;color:#edbd4d} .ds-btn-ghost:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(237,189,77,.55)} .ds-btn-ghost:active{transform:none}"
+    },
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "42px circle for the theme, language and menu toggles.",
+      "html": "<button class=\"ds-icon-btn\" aria-label=\"تبديل الوضع\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/></svg></button>",
+      "css": ".ds-icon-btn{width:42px;height:42px;display:inline-grid;place-items:center;border-radius:50%;border:1px solid rgba(124,203,183,.22);background:rgba(255,255,255,.08);color:#f4f7f3;cursor:pointer;transition:border-color .2s,color .2s} .ds-icon-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round} .ds-icon-btn:hover{border-color:#edbd4d;color:#edbd4d} .ds-icon-btn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(237,189,77,.55)} .ds-icon-btn:active{transform:scale(.96)}"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Floating pill header with text links; the active page is accent-colored and underlined.",
+      "html": "<nav class=\"ds-nav\" dir=\"rtl\"><span class=\"ds-nav-brand\">Thaer Media</span><span class=\"ds-nav-links\"><a href=\"#\" class=\"ds-nav-link is-active\">الرئيسية</a><a href=\"#\" class=\"ds-nav-link\">أعمالنا</a><a href=\"#\" class=\"ds-nav-link\">الأسعار</a><a href=\"#\" class=\"ds-nav-link\">تواصل معنا</a></span></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:10px 20px 10px 12px;border-radius:999px;border:1px solid rgba(124,203,183,.22);background:rgba(5,70,62,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 4px 14px rgba(0,22,20,.22);font-family:'Expo Arabic', Tahoma, 'Segoe UI', sans-serif} .ds-nav-brand{color:#f4f7f3;font-weight:800} .ds-nav-links{display:flex;gap:2px} .ds-nav-link{position:relative;padding:8px 12px;border-radius:999px;font-size:.95rem;font-weight:600;color:rgba(244,247,243,.74);text-decoration:none;transition:color .2s,background-color .2s} .ds-nav-link:hover{color:#f4f7f3;background:rgba(255,255,255,.08)} .ds-nav-link:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(237,189,77,.55)} .ds-nav-link:active{color:#edbd4d} .ds-nav-link.is-active{color:#edbd4d} .ds-nav-link.is-active::after{content:\"\";position:absolute;inset-inline:12px;bottom:3px;height:2px;border-radius:2px;background:currentColor;opacity:.7}"
+    },
+    {
+      "name": "Eyebrow",
+      "kind": "chip",
+      "refersTo": "eyebrow",
+      "description": "Small pill label with a gold dot above section headings.",
+      "html": "<span class=\"ds-eyebrow\" dir=\"rtl\">خدماتنا</span>",
+      "css": ".ds-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid rgba(226,185,96,.28);background:rgba(15,74,70,.32);color:#ffc247;font-family:'Expo Arabic', Tahoma, 'Segoe UI', sans-serif;font-size:.875rem;font-weight:700;line-height:1.4} .ds-eyebrow::before{content:\"\";width:7px;height:7px;border-radius:50%;background:#edbd4d;box-shadow:0 0 0 3px rgba(237,189,77,.18)} .ds-eyebrow:hover{border-color:rgba(226,185,96,.45)} .ds-eyebrow:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(237,189,77,.55)} .ds-eyebrow:active{opacity:.9}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Translucent green panel with hairline border, inner highlight and small shadow.",
+      "html": "<article class=\"ds-card\" dir=\"rtl\" tabindex=\"0\"><h3>تصاميم الهوية البصرية</h3><p>نصمّم لمشروعك الشعار الأمثل، ونمنحه هوية بصرية متكاملة ومميزة.</p></article>",
+      "css": ".ds-card{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:20px;background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.03)),#0a463f;border:1px solid rgba(124,203,183,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 4px 14px rgba(0,22,20,.22);color:#f4f7f3;font-family:'Expo Arabic', Tahoma, 'Segoe UI', sans-serif;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s} .ds-card h3{margin:0;font-size:1.2rem;font-weight:800;line-height:1.35} .ds-card p{margin:0;color:rgba(244,247,243,.74);line-height:1.65} .ds-card:hover{transform:translateY(-4px);border-color:rgba(237,189,77,.45)} .ds-card:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(237,189,77,.55)} .ds-card:active{transform:translateY(-2px)}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "field-input",
+      "description": "52px field with 12px radius; focus turns the border to the accent with the focus ring.",
+      "html": "<label class=\"ds-field\" dir=\"rtl\"><span class=\"ds-field-label\">الاسم</span><input class=\"ds-input\" type=\"text\" placeholder=\"اكتب اسمك\"></label>",
+      "css": ".ds-field{display:grid;gap:8px;font-family:'Expo Arabic', Tahoma, 'Segoe UI', sans-serif} .ds-field-label{font-size:.95rem;font-weight:700;color:#f4f7f3} .ds-input{width:100%;min-height:52px;padding:13px 16px;border-radius:12px;border:1px solid rgba(124,203,183,.22);background:rgba(0,0,0,.18);color:#f4f7f3;font:inherit;font-size:1rem;line-height:1.5;transition:border-color .2s,box-shadow .2s} .ds-input::placeholder{color:rgba(244,247,243,.56)} .ds-input:hover{border-color:rgba(124,203,183,.4)} .ds-input:focus-visible,.ds-input:focus{outline:none;border-color:#edbd4d;box-shadow:0 0 0 3px rgba(237,189,77,.55)} .ds-input:active{border-color:rgba(124,203,183,.4)}"
+    },
+    {
+      "name": "Floating WhatsApp",
+      "kind": "custom",
+      "refersTo": "floating-whatsapp",
+      "description": "Signature 56px WhatsApp circle fixed to the end-side bottom corner.",
+      "html": "<a class=\"ds-wa\" href=\"#\" aria-label=\"تواصل معنا عبر واتساب\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z\"/></svg></a>",
+      "css": ".ds-wa{width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.28),0 0 0 6px rgba(37,211,102,.14);transition:transform .2s cubic-bezier(.2,.8,.2,1)} .ds-wa svg{width:30px;height:30px;fill:currentColor} .ds-wa:hover{transform:translateY(-3px) scale(1.04)} .ds-wa:focus-visible{outline:none;box-shadow:0 0 0 3px #fff,0 0 0 6px #25d366} .ds-wa:active{transform:scale(.96)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Designer's Studio",
+    "overview": "The site is a designer's own studio rather than a faceless agency lobby. Deep green is the room, gold is a small signature in the corner, and the work itself, meaning real social posts, identities, print pieces, campaign reports and short films, sits at the center of every wall. Visitors should feel they have walked into a confident, personal workspace where one experienced designer shows real projects and invites them to start a conversation on WhatsApp.\n\nThe incumbent implementation already sets that room: a dark green night theme with a fully equal light \"paper\" theme, Expo Arabic leading in right-to-left Arabic with Manrope as the English voice, pill-shaped controls, a soft grid texture and a gold call to action. It also carries more decoration than the North Star needs. Glass blur on the header and labels, layered radial gradients, ambient glows behind cards and CTAs, and always-on floating and pulsing animation all compete with the artwork. This document records that system exactly as it ships and states the direction CLAUDE.md sets for future work: calmer surfaces, fewer shadows and blurs, gold as an accent only, and motion that answers interaction instead of running in the background.\n\nConfirmed rejections (from CLAUDE.md): a generic AI landing-page template; repetitive card grids; decorative blobs; always-on glow; excessive gradients and glassmorphism; large uniform corner radii; gratuitous shadows; random pills; meaningless animation; generated stand-ins for the logo or supplied artwork.",
+    "keyCharacteristics": [
+      "Arabic-first, right-to-left by default, with English, light and dark themes each finished to the same standard.",
+      "Deep-green ground with gold reserved for the primary action, key numbers and small signatures.",
+      "Portfolio imagery shown at its true aspect ratio and never cropped through important content.",
+      "Rounded, pill-based controls and 20 to 28px rounded panels in the current code.",
+      "Every path leads to WhatsApp: the floating button, CTA bands, pricing cart and contact form."
+    ],
+    "rules": [
+      {
+        "name": "The Brand Reference Rule",
+        "body": "The four brand colors above are the binding reference. The current tokens are close variants (for example Lamp Gold #edbd4d instead of Brand Gold #E2B960), and Brand Navy and Brand Off-White are not used anywhere in the code yet. Aligning the tokens to the brand values is an open design decision: it is never done silently or as a side effect of another task, and any alignment happens in the tokens in `site.css`, not as per-component overrides.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lamp Rule",
+        "body": "Gold lights a few things at a time: the primary action, key numbers, the active nav item and focus. It is never a page or section background.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Rooms Rule",
+        "body": "Dark and light are separate, complete palettes defined by `:root` and `:root[data-theme=\"light\"]` custom properties. A component that hard-codes a dark-theme value must also define its light-theme value.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mirrored Voice Rule",
+        "body": "Arabic and English are one hierarchy in two voices: every role exists in both, line heights and tracking are tuned per language, and numbers and amounts stay in their typed left-to-right order (`.num-ltr`, `direction:ltr` on metrics, phone and email fields).",
+        "section": "typography"
+      },
+      {
+        "name": "The Quiet Surface Rule",
+        "body": "For new and revised work, depth comes from tonal steps between greens and from hairline borders first. Shadows stay at the small level unless an element truly floats (menu, toast, dialog). Backdrop blur is limited to the sticky header. Glow layers behind cards and CTAs are not extended to new components.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Varied Corner Rule",
+        "body": "Corner radius follows purpose: controls are round, media frames are softly rounded, and long editorial bands may be squarer. New work avoids putting the same large radius on everything.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** treat the four brand colors (#0F4A46, #E2B960, #E9E7E6, #09204E) as the binding reference, and change color only through the custom properties in `assets/css/site.css`.",
+      "**Do** keep gold to a few accents per view: the primary action, key numbers, the active state and focus.",
+      "**Do** define every new color or surface for both `:root` and `:root[data-theme=\"light\"]`, and check it in both themes and both languages.",
+      "**Do** use logical properties so RTL Arabic and LTR English mirror automatically, and keep numbers, amounts, phones and emails left-to-right.",
+      "**Do** let portfolio artwork lead at its native aspect ratio, and use the original logo files (`logo.webp`, `logo-light.webp`) only.",
+      "**Do** build depth with tonal green steps and 1px hairlines first, and keep shadows at the small level (`--shadow-sm`) except for floating layers.",
+      "**Do** tie motion to interaction (hover, focus, open, reveal once) using `--ease` (cubic-bezier(.2,.8,.2,1)) at about .2 to .3s, and keep the `prefers-reduced-motion` reset working.",
+      "**Do** keep the visible focus ring (`--focus-ring`) on every interactive element."
+    ],
+    "donts": [
+      "**Don't** replace the incumbent tokens with the brand hex values, or the reverse, as a side effect of another task; it is an open decision.",
+      "**Don't** add new glow layers, radial-gradient blobs or backdrop blurs to components; the existing ones are not a pattern to extend.",
+      "**Don't** add continuous ambient animation (floating, pulsing, drifting) to new elements.",
+      "**Don't** use gold as a large background fill, or introduce colors outside the green and gold family, except the functional WhatsApp, error and success colors.",
+      "**Don't** apply the same large radius to every element, or turn every label into a pill.",
+      "**Don't** crop supplied artwork through important content or recreate the logo or artwork.",
+      "**Don't** bring `/sponsor/` into this system; it keeps its own independent styles."
+    ]
+  }
+}

@@ -109,6 +109,21 @@ const SITE_DATA = window.SITE_DATA = {
         ]
       },
       {
+        id: "content",
+        title: { ar: "صناعة المحتوى", en: "Content creation" },
+        intro: { ar: "موشن جرافيك ومونتاج فيديو، والسعر حسب المدة وتعقيد المادة.", en: "Motion graphics and video editing, priced by length and complexity." },
+        teaser: { ar: "يبدأ من 50$ ما يعادل 150 شيكل", en: "From $50 (≈ ₪150)" },
+        revisions: true,
+        items: [
+          { id: "motion",    tag: { ar: "موشن جرافيك", en: "Motion graphics" }, name: { ar: "باقة 30 ثانية بدون تعليق صوتي", en: "30-second pack, no voice-over" }, usd: 50, ils: 150, qty: true, unit: { ar: "فيديو", en: "video" },
+            desc: { ar: "اطلب الآن فيديو موشن جرافيك احترافي ومميز يظهر علامتك التجارية، بدون تعليق صوتي وبسعر مميز.", en: "Order a professional, distinctive motion graphic that showcases your brand, without voice-over, at a special price." } },
+          { id: "motion-vo", tag: { ar: "موشن جرافيك", en: "Motion graphics" }, name: { ar: "باقة 30 ثانية مع تعليق صوتي", en: "30-second pack with voice-over" }, usd: 80, ils: 240, qty: true, unit: { ar: "فيديو", en: "video" },
+            desc: { ar: "اطلب الآن فيديو موشن جرافيك احترافي ومميز يظهر علامتك التجارية، مع تعليق صوتي احترافي وبسعر مميز.", en: "Order a professional, distinctive motion graphic that showcases your brand, with a professional voice-over, at a special price." } },
+          { id: "montage",   tag: { ar: "مونتاج فيديو", en: "Video editing" }, name: { ar: "باقة 60 ثانية مونتاج فيديو", en: "60-second video editing pack" }, usd: 50, ils: 150, qty: true, unit: { ar: "فيديو", en: "video" },
+            desc: { ar: "اطلب الآن مونتاج مميز لفيديوهاتك بطريقة احترافية وجميلة بسعر مميز.", en: "Order standout, professional and beautiful editing for your videos at a special price." } }
+        ]
+      },
+      {
         id: "brand",
         title: { ar: "تصاميم البراند (الهوية البصرية)", en: "Brand designs (visual identity)" },
         intro: { ar: "شعار وهوية بصرية متكاملة، والسعر حسب نطاق العمل.", en: "A logo and a complete visual identity, priced by the scope of work." },
@@ -118,21 +133,6 @@ const SITE_DATA = window.SITE_DATA = {
           { id: "brand", name: { ar: "هوية بصرية", en: "Visual identity" }, hideName: true, quote: true, notes: true,
             desc: { ar: "اطلب الآن شعاراً وهوية بصرية متكاملة تعبّر عن نشاطك التجاري، وتمنحه حضوراً مميزاً ومتناسقاً في كل مكان يظهر فيه.", en: "Order a logo and a complete visual identity that expresses your business and gives it a distinctive, consistent presence wherever it appears." },
             features: [{ ar: "نحدّد السعر بعد معرفة احتياجك", en: "We set the price once we know what you need" }] }
-        ]
-      },
-      {
-        id: "content",
-        title: { ar: "صناعة المحتوى", en: "Content creation" },
-        intro: { ar: "موشن جرافيك ومونتاج فيديو، والسعر حسب المدة وتعقيد المادة.", en: "Motion graphics and video editing, priced by length and complexity." },
-        teaser: { ar: "حسب الطلب", en: "Custom quote" },
-        revisions: true,
-        items: [
-          { id: "motion",    tag: { ar: "موشن جرافيك", en: "Motion graphics" }, name: { ar: "باقة 30 ثانية بدون تعليق صوتي", en: "30-second pack, no voice-over" }, usd: 50, ils: 150, qty: true, unit: { ar: "فيديو", en: "video" },
-            desc: { ar: "اطلب الآن فيديو موشن جرافيك احترافي ومميز يظهر علامتك التجارية، بدون تعليق صوتي وبسعر مميز.", en: "Order a professional, distinctive motion graphic that showcases your brand, without voice-over, at a special price." } },
-          { id: "motion-vo", tag: { ar: "موشن جرافيك", en: "Motion graphics" }, name: { ar: "باقة 30 ثانية مع تعليق صوتي", en: "30-second pack with voice-over" }, usd: 80, ils: 240, qty: true, unit: { ar: "فيديو", en: "video" },
-            desc: { ar: "اطلب الآن فيديو موشن جرافيك احترافي ومميز يظهر علامتك التجارية، مع تعليق صوتي احترافي وبسعر مميز.", en: "Order a professional, distinctive motion graphic that showcases your brand, with a professional voice-over, at a special price." } },
-          { id: "montage",   tag: { ar: "مونتاج فيديو", en: "Video editing" }, name: { ar: "باقة 60 ثانية مونتاج فيديو", en: "60-second video editing pack" }, usd: 50, ils: 150, qty: true, unit: { ar: "فيديو", en: "video" },
-            desc: { ar: "اطلب الآن مونتاج مميز لفيديوهاتك بطريقة احترافية وجميلة بسعر مميز.", en: "Order standout, professional and beautiful editing for your videos at a special price." } }
         ]
       }
     ]

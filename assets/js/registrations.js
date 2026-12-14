@@ -22,7 +22,7 @@
     : base;
   if (!cfg || !cfg.endpoint) return;
 
-  const FIRST = 600;     // ms before the first card
+  const FIRST = 150;     // ms before the first card
   const SHOW = 6000;     // how long each card stays
   const GAP = 400;       // just the fade between cards
   const KEY = 'regFeed3';

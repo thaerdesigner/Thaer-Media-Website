@@ -56,6 +56,26 @@ const SITE_DATA = window.SITE_DATA = {
     revisions: { ar: "التعديل الأول مجاني ويشمل كل ملاحظاتك دفعة واحدة، وكل تعديل بعده بـ 5 دولارات.", en: "The first revision is free and covers all your notes in one round; each revision after that is $5." },
     categories: [
       {
+        id: "ads",
+        title: { ar: "الحملات الإعلانية", en: "Ad campaigns" },
+        intro: { ar: "حملات ممولة على منصات التواصل بمدة ووصول متوقع لكل باقة.", en: "Sponsored social media campaigns, each with a set duration and expected reach." },
+        teaser: { ar: "تبدأ من 37$ ما يعادل 110 شيكل", en: "From $37 (≈ ₪110)" },
+        note: { ar: "أرقام الوصول تقديرية، وتعتمد على الجمهور المستهدف وجودة المحتوى والميزانية.", en: "Reach figures are estimates and depend on the target audience, content quality and budget." },
+        items: [
+          { id: "ads-5",  name: { ar: "حملة 5 أيام",  en: "5-day campaign" },  usd: 37,  ils: 110, reach: [30000, 50000] },
+          { id: "ads-7",  name: { ar: "حملة 7 أيام",  en: "7-day campaign" },  usd: 67,  ils: 200, reach: [50000, 70000] },
+          { id: "ads-10", name: { ar: "حملة 10 أيام", en: "10-day campaign" }, usd: 90,  ils: 270, reach: [80000, 100000] },
+          { id: "ads-15", name: { ar: "حملة 15 يوماً", en: "15-day campaign" }, usd: 117, ils: 350, reach: [100000, 130000] },
+          { id: "ads-30", name: { ar: "عرض الملوك الخاص — 30 يوماً", en: "The Kings’ offer — 30 days" }, usd: 167, ils: 500, reach: [300000, 500000],
+            badge: { ar: "الأوفر والأنسب لأصحاب الأنشطة التجارية", en: "Best value for business owners" },
+            perksTitle: { ar: "مزايا حصرية لهذا العرض", en: "Exclusive to this offer" },
+            perks: [
+              { ar: "تصاميم الحملة مجانية", en: "Campaign designs included free" },
+              { ar: "ترويج من 3 إلى 4 منشورات", en: "Promote 3 to 4 posts" }
+            ] }
+        ]
+      },
+      {
         id: "social",
         title: { ar: "تصاميم السوشيال ميديا", en: "Social media designs" },
         intro: { ar: "تصاميم منشورات لحساباتك، بتصميم منفرد أو بباقات أوفر.", en: "Post designs for your accounts, one at a time or in better-value packs." },
@@ -113,26 +133,6 @@ const SITE_DATA = window.SITE_DATA = {
             desc: { ar: "اطلب الآن فيديو موشن جرافيك احترافي ومميز يظهر علامتك التجارية، مع تعليق صوتي احترافي وبسعر مميز.", en: "Order a professional, distinctive motion graphic that showcases your brand, with a professional voice-over, at a special price." } },
           { id: "montage",   tag: { ar: "مونتاج فيديو", en: "Video editing" }, name: { ar: "باقة 60 ثانية مونتاج فيديو", en: "60-second video editing pack" }, usd: 50, ils: 150, qty: true, unit: { ar: "فيديو", en: "video" },
             desc: { ar: "اطلب الآن مونتاج مميز لفيديوهاتك بطريقة احترافية وجميلة بسعر مميز.", en: "Order standout, professional and beautiful editing for your videos at a special price." } }
-        ]
-      },
-      {
-        id: "ads",
-        title: { ar: "الحملات الإعلانية", en: "Ad campaigns" },
-        intro: { ar: "حملات ممولة على منصات التواصل بمدة ووصول متوقع لكل باقة.", en: "Sponsored social media campaigns, each with a set duration and expected reach." },
-        teaser: { ar: "تبدأ من 37$ ما يعادل 110 شيكل", en: "From $37 (≈ ₪110)" },
-        note: { ar: "أرقام الوصول تقديرية، وتعتمد على الجمهور المستهدف وجودة المحتوى والميزانية.", en: "Reach figures are estimates and depend on the target audience, content quality and budget." },
-        items: [
-          { id: "ads-5",  name: { ar: "حملة 5 أيام",  en: "5-day campaign" },  usd: 37,  ils: 110, reach: [30000, 50000] },
-          { id: "ads-7",  name: { ar: "حملة 7 أيام",  en: "7-day campaign" },  usd: 67,  ils: 200, reach: [50000, 70000] },
-          { id: "ads-10", name: { ar: "حملة 10 أيام", en: "10-day campaign" }, usd: 90,  ils: 270, reach: [80000, 100000] },
-          { id: "ads-15", name: { ar: "حملة 15 يوماً", en: "15-day campaign" }, usd: 117, ils: 350, reach: [100000, 130000] },
-          { id: "ads-30", name: { ar: "عرض الملوك الخاص — 30 يوماً", en: "The Kings’ offer — 30 days" }, usd: 167, ils: 500, reach: [300000, 500000],
-            badge: { ar: "الأوفر والأنسب لأصحاب الأنشطة التجارية", en: "Best value for business owners" },
-            perksTitle: { ar: "مزايا حصرية لهذا العرض", en: "Exclusive to this offer" },
-            perks: [
-              { ar: "تصاميم الحملة مجانية", en: "Campaign designs included free" },
-              { ar: "ترويج من 3 إلى 4 منشورات", en: "Promote 3 to 4 posts" }
-            ] }
         ]
       }
     ]

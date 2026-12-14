@@ -237,6 +237,7 @@ html[dir="rtl"] .plan-perks::after{animation-name:perksShineRtl}
 
 /* page intro: natural alignment with balanced lines (no stretched word gaps) */
 .prices-hero p{max-width:68ch;text-wrap:balance}
+.prices-hero p.hero-wide{max-width:none} /* short single-service intros: one line on laptops */
 /* the tab already names the service: only its short description stays above the cards */
 .prices-section .section-head{margin-bottom:clamp(14px,2vw,20px)}
 .prices-section .section-head p{margin:0}

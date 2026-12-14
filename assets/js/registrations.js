@@ -7,8 +7,8 @@
    The last list is kept in the browser so later pages show it at once,
    and the rotation restarts as soon as the tab becomes visible again.
    Main site only (pages that load site.js; the sponsor page keeps its own
-   behaviour): the first card waits until the visitor scrolls past most of
-   the first screen, at most 3 cards are shown per visit, a close button
+   behaviour): the first card shows right after the page opens,
+   at most 3 cards are shown per visit, a close button
    stops them for the rest of the visit, and cards are not announced by
    screen readers.
    ========================================================================== */
@@ -158,19 +158,8 @@
     closeBtn.blur();
     box.classList.remove('is-shown');
   });
-  /* main site: wait until the visitor has scrolled past most of the first screen */
-  let started = !MAIN;
-  if (MAIN && !done()) {
-    const check = () => {
-      const room = document.documentElement.scrollHeight - window.innerHeight;   // short pages: half of what can be scrolled
-      if (room <= 0 || window.scrollY < Math.min(window.innerHeight * 0.6, room / 2)) return;
-      started = true;
-      window.removeEventListener('scroll', check);
-      restart(FIRST);
-    };
-    window.addEventListener('scroll', check, { passive: true });
-    check();
-  }
+  /* the first card shows as soon as the list is ready, without waiting for a scroll */
+  const started = true;
   function restart(delay) {
     if (!people.length) return;
     box.classList.remove('is-shown');

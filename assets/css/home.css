@@ -105,19 +105,15 @@ html[dir="ltr"] .promo-cta{left:62.5%}
 .promo-cta{transition:opacity .35s var(--ease),visibility .35s}
 .promo-slider.is-video-slide .promo-cta{opacity:0;visibility:hidden;pointer-events:none}
 @media (max-width:720px){
-  /* phones: a framed card; navigation (‹ dots ›) on one row, the register button on its own row */
-  .promo-slider .slider-controls{position:static;flex-wrap:wrap;justify-content:space-between;gap:10px 6px;padding:10px 12px 14px}
+  /* phones: a framed card with one compact row under the artwork: ‹ register › */
+  .promo-slider .slider-controls{position:static;justify-content:space-between;gap:10px;padding:12px}
   .promo-slider{background:var(--surface)}   /* footer follows the theme like other cards */
   .promo-slider .slider-viewport{border-radius:var(--radius-lg) var(--radius-lg) 0 0}
-  .promo-slider .slider-arrow{position:relative;top:auto;translate:none;width:38px;height:38px;background:var(--surface-hover);border-color:var(--border-strong);color:var(--text);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .promo-slider .slider-arrow[data-dir]{position:relative;inset:auto;translate:none;width:38px;height:38px;background:var(--surface-hover);border-color:var(--border-strong);color:var(--text);backdrop-filter:none;-webkit-backdrop-filter:none}
   .promo-slider .slider-arrow:hover{border-color:var(--accent-text);color:var(--accent-text)}
-  .promo-slider .slider-dot::before{background:var(--text-subtle)}
-  :root[data-theme="light"] .promo-slider .slider-dot[aria-current="true"]::before{background:var(--accent-text)}
   .promo-slider .slider-arrow::before{content:"";position:absolute;inset:-3px;border-radius:50%}   /* 44px touch area */
-  .promo-slider .slider-dots{position:static;translate:none;order:1}
-  .promo-slider .slider-dot{width:24px}
-  .promo-slider [data-dir="next"]{order:2}
-  .promo-cta{position:static;translate:none;order:3;flex:1 0 100%;justify-content:center;box-shadow:none}
+  .promo-slider .slider-dots{display:none}
+  .promo-cta{position:static;translate:none;flex:1;justify-content:center;box-shadow:none}
   .promo-slider.is-video-slide .promo-cta{opacity:1;visibility:visible;pointer-events:auto}
 }
 

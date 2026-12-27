@@ -66,24 +66,6 @@
   splitHeroWords();
   S.onLanguageChange(() => requestAnimationFrame(splitHeroWords));
 
-  /* ---------- Portrait: gentle 3D tilt that follows the mouse ---------- */
-  const heroVisual = document.querySelector('.hero-visual');
-  if (heroVisual && window.matchMedia('(hover:hover) and (pointer:fine)').matches && !S.reducedMotion.matches) {
-    const portrait = heroVisual.querySelector('.portrait');
-    let raf = null;
-    heroVisual.addEventListener('pointermove', e => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = null;
-        const r = heroVisual.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        portrait.style.setProperty('--tilt-x', (-y * 8).toFixed(2) + 'deg');
-        portrait.style.setProperty('--tilt-y', (x * 10).toFixed(2) + 'deg');
-      });
-    });
-    heroVisual.addEventListener('pointerleave', () => { portrait.style.setProperty('--tilt-x', '0deg'); portrait.style.setProperty('--tilt-y', '0deg'); });
-  }
-
   /* ---------- Promo slides ---------- */
   document.getElementById('promoCta').href = url(D.slidesLink);
   const slideLang = () => (S.lang() === 'en' ? 'en' : 'ar');
@@ -203,7 +185,11 @@
       tip.style.left = left + 'px';
       tip.style.top = (mode === 'above' ? near[0][0] : near[1][0]) + 'px';
     }
+    /* after a click the page glides to the cover: services passing under the
+       mouse must not open a description and stop that scroll */
+    let quietUntil = 0;
     function show(chip) {
+      if (performance.now() < quietUntil) return;
       clearTimeout(hideTimer);
       const prev = owner;
       if (prev && prev !== chip) prev.classList.remove('has-tip');
@@ -269,16 +255,17 @@
     grid.addEventListener('contextmenu', e => { if (pressed && e.target.closest('.service-chip')) e.preventDefault(); });
     /* after a long press, the finger lifting must not also open the service */
     grid.addEventListener('click', e => { if (pressed) { pressed = false; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+    grid.addEventListener('click', () => { quietUntil = performance.now() + 1500; hide(true); });
     document.addEventListener('touchstart', e => { if (owner && !grid.contains(e.target)) hide(true); }, { passive: true });
   })();
 
   /* ---------- Work ---------- */
   document.getElementById('workGrid').innerHTML = D.workTeaser.map(w => `
     <a class="work-card${w.wide ? ' work-card--wide' : ''}" href="${esc(url(w.href))}" data-work="${esc(w.href)}">
-      ${w.coverVideo
+      <span class="work-card-media">${w.coverVideo
         ? `<video class="work-card-video img-dark" muted loop playsinline preload="none" poster="${esc(url(w.poster))}" data-src="${esc(url(w.coverVideo))}" aria-hidden="true"></video>${w.coverVideoLight
             ? `<video class="work-card-video img-light" muted loop playsinline preload="none" poster="${esc(url(w.posterLight))}" data-src="${esc(url(w.coverVideoLight))}" aria-hidden="true"></video>` : ''}`
-        : `<img data-sm src="${esc(S.sized(url(w.coverAr), { hasAttribute: () => true }))}" data-src-ar="${esc(w.coverAr)}" data-src-en="${esc(w.coverEn)}" alt="" width="1200" height="800" loading="lazy" decoding="async">`}
+        : `<img data-sm src="${esc(S.sized(url(w.coverAr), { hasAttribute: () => true }))}" data-src-ar="${esc(w.coverAr)}" data-src-en="${esc(w.coverEn)}" alt="" width="1200" height="800" loading="lazy" decoding="async">`}</span>
       <span class="work-card-body">
         <h3 ${attrs(w.title)}>${esc(w.title.ar)}</h3>
         <span class="work-card-arrow" aria-hidden="true">${S.icons.arrow}</span>
@@ -326,7 +313,7 @@
 
   /* ---------- Process ---------- */
   document.getElementById('processGrid').innerHTML = D.process.map((p, i) => `
-    <li class="process-step card">
+    <li class="process-step">
       <span class="process-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
       <h3 ${attrs(p.title)}>${esc(p.title.ar)}</h3>
       <p ${attrs(p.desc)}>${esc(p.desc.ar)}</p>
@@ -350,7 +337,7 @@
   const spot = document.getElementById('reviewsSpot');
   const stage = document.getElementById('spotStage');
   const clientsBox = document.getElementById('spotClients');
-  const SPOT_TIME = 5000;   // keep in sync with the spotProgress animation in home.css
+  const SPOT_TIME = 8000;   // keep in sync with the spotProgress animation in home.css
   let spotIndex = 0, spotTimer = null, spotVisible = false, spotHover = false;
   let spotLeft = SPOT_TIME, spotStart = 0;   // time left on the current review, kept while the mouse holds it
   stage.insertAdjacentHTML('beforeend', D.testimonials.map((item, i) => `

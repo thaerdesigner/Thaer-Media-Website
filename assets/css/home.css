@@ -142,10 +142,10 @@ html[lang="en"] :is(.section-head,.prices-band,.closing) h2{line-height:1.2}
 [data-fit].is-wrapped :is(h2,p,[data-fit-title],[data-fit-text]){text-align:justify;text-justify:inter-word;text-wrap:wrap}
 @media (max-width:900px){.section-head{gap:8px;margin-bottom:32px}}
 
-/* ---------- Hero: 7 columns of text, 5 of photo, sharing the same top and bottom edge ---------- */
+/* ---------- Hero: text and photo share the same top and bottom edge; the photo keeps its own 4:5 shape ---------- */
 .hero{padding-block:32px 48px}
-.hero-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
-.hero-copy{grid-area:1 / 1 / 2 / span 7;display:flex;flex-direction:column;align-items:flex-start;padding-inline-end:var(--gap)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,36.7%);column-gap:calc(var(--gap)*2)}
+.hero-copy{grid-area:1 / 1;display:flex;flex-direction:column;align-items:flex-start}
 .hero-kind{color:var(--text-muted);font-size:1rem;font-weight:500;line-height:1.5}
 .hero h1{margin-top:16px;font-size:min(var(--fs-display),3.5rem);line-height:1.35;font-weight:700}
 html[lang="en"] .hero h1{line-height:1.2}
@@ -161,16 +161,15 @@ html[lang="en"] .hero h1{line-height:1.2}
 html[dir="ltr"] .metric dd{justify-content:flex-start}
 .metric-value{font-variant-numeric:tabular-nums}
 
-.hero-visual{grid-area:1 / 8 / 2 / -1;display:grid;grid-template-columns:minmax(0,1fr)}
-.hero-photo{position:relative;overflow:hidden;border-radius:var(--radius-lg)}
-.hero-photo::before{content:"";display:block;padding-top:92%}   /* near square, or taller when the text needs it */
+.hero-visual{grid-area:1 / 2}
+.hero-photo{position:relative;aspect-ratio:1122/1402;overflow:hidden;border-radius:var(--radius-lg)}
 .hero-photo-inner,.hero-photo img{position:absolute;inset:0;width:100%;height:100%}
-.hero-photo img{object-fit:cover;object-position:center 10%;transition:opacity .4s var(--ease)}
+.hero-photo img{transition:opacity .4s var(--ease)}
 .hero-photo .img-light{opacity:0}
 :root[data-theme="light"] .hero-photo .img-light{opacity:1}
 :root[data-theme="light"] .hero-photo .img-dark{opacity:0}
 .hero-notes{
-  grid-area:1 / 8 / 2 / -1;z-index:1;place-self:end center;margin-bottom:24px;display:flex;gap:24px;padding:14px 24px;border-radius:999px;
+  grid-area:1 / 2;z-index:1;place-self:end center;margin-bottom:24px;display:flex;gap:24px;padding:14px 24px;border-radius:999px;
   background:var(--glass-clear);box-shadow:var(--glass-edge);color:var(--text);font-size:.95rem;font-weight:600;white-space:nowrap
 }
 .hero-note{display:inline-flex;align-items:center;gap:8px}
@@ -181,12 +180,12 @@ html[dir="ltr"] .metric dd{justify-content:flex-start}
 @keyframes wordIn{from{opacity:0;transform:translateY(.3em)}to{opacity:1;transform:none}}
 .js .reveal,.js .reveal-stagger:not(.is-revealed) > *{transform:translateY(16px)}
 
-@media (max-width:1100px){.hero-notes{gap:12px;padding:12px 16px;font-size:.8125rem}}
+@media (max-width:1100px){.hero-notes{gap:10px;padding:10px 14px;font-size:.72rem}}
 @media (max-width:900px){
   .hero-grid{grid-template-columns:minmax(0,1fr);row-gap:32px}
   .hero-visual,.hero-notes{grid-area:1 / 1}
-  .hero-copy{grid-area:2 / 1;padding-inline-end:0}
-  .hero-photo::before{padding-top:min(100%,560px)}
+  .hero-copy{grid-area:2 / 1}
+  .hero-photo{width:min(100%,480px);margin-inline:auto}
   .hero-notes{gap:24px;padding:12px 20px;font-size:.95rem}
 }
 @media (max-width:560px){
@@ -246,16 +245,22 @@ html[dir="ltr"] .slider-arrow svg{transform:scaleX(-1)}
 .promo-slider .slider-controls{padding-top:16px}
 .promo-slider .slider-dots{order:-1;margin-inline-end:auto}
 .promo-cta{display:none}
+/* two clips side by side: each keeps its full frame, both the same height */
+.promo-slide--scenes{align-items:center}
+.promo-slide--scenes .slide-media{height:auto;min-width:0;flex:1.6667 1 0}
+.promo-slide--scenes .slide-media--screen{flex-grow:1.837;aspect-ratio:992/540}
 @media (min-width:721px) and (max-width:1000px){
   .promo-slide:has(.slide-media--scenes){align-items:center}
-  .slide-media--scenes{flex:0 0 50%;height:auto}
-  .slide-media--screen{height:auto;aspect-ratio:992/540}
+  .promo-slide:not(.promo-slide--scenes) .slide-media--scenes{flex:0 0 50%;height:auto}
 }
 @media (max-width:720px){
   .promo-slide{flex-direction:column;gap:16px;--pad:12px}
   .slide-media{width:100%;height:auto}
-  .slide-media--photo{aspect-ratio:4/3}
-  .slide-media--screen{flex:none;aspect-ratio:992/540}
+  /* the whole photo, uncropped; its own blurred copy fills the sides */
+  .slide-media--photo{aspect-ratio:1/1}
+  .slide-media--photo::before{content:"";position:absolute;inset:-24px;background:var(--photo) center/cover;filter:blur(18px)}
+  .slide-media--photo img{position:relative;object-fit:contain;-webkit-mask:linear-gradient(90deg,#0000 12.5%,#000 20%,#000 80%,#0000 87.5%);mask:linear-gradient(90deg,#0000 12.5%,#000 20%,#000 80%,#0000 87.5%)}
+  .promo-slide--scenes .slide-media{flex:none}
   .promo-slide--scenes{gap:12px;justify-content:center}
   .slide-space{padding:0 4px 8px}
   .slide-copy{width:100%}

@@ -92,7 +92,7 @@
   document.getElementById('promoCta').href = url(D.slidesLink);
   const slideMedia = (s, i) => (s.video
     ? s.video.map(v => `<span class="slide-media${v.scenes ? ' slide-media--scenes' : ' slide-media--screen'}"><video class="promo-video" muted loop playsinline preload="none" poster="${esc(url(v.poster))}" data-src="${esc(url(v.src))}" aria-hidden="true"></video></span>`).join('')
-    : `<span class="slide-media slide-media--photo"><img src="${esc(url(s.photo))}" alt="" width="582" height="776" decoding="async" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}></span>`);
+    : `<span class="slide-media slide-media--photo" style="--photo:url('${esc(new URL(url(s.photo), location.href).href)}')"><img src="${esc(url(s.photo))}" alt="" width="582" height="776" decoding="async" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}></span>`);
   document.getElementById('promoTrack').innerHTML = D.slides.map((s, i) => `
     <div class="slide"${s.duration ? ` data-duration="${Number(s.duration)}"` : ''}><a class="promo-slide no-tj${s.title ? '' : ' promo-slide--scenes'}" href="${esc(url(D.slidesLink))}"${s.title ? '' : ` aria-label="${esc(s.altAr)}" data-label-ar="${esc(s.altAr)}" data-label-en="${esc(s.altEn)}"`}>
       ${slideMedia(s, i)}

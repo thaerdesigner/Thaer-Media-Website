@@ -182,19 +182,36 @@ const SITE_DATA = window.SITE_DATA = {
 
     /* السلايدات الإعلانية — صورة لكل لغة بمقاس 1440×480 */
     slides: [
-      /* شريحة فيديو: video = ملف الفيديو لكل لغة، ar/en = صورة الغلاف قبل التشغيل، duration = مدة عرضها بالملّي ثانية */
-      { video: { ar: "assets/ad-slides/ad-slide-06.mp4?v=3", en: "assets/ad-slides/ad-slide-06-en.mp4?v=3",
-                 arLight: "assets/ad-slides/ad-slide-06-light.mp4?v=3", enLight: "assets/ad-slides/ad-slide-06-en-light.mp4?v=3" }, duration: 10000,
-        ar: "assets/ad-slides/ad-slide-06.webp?v=3", en: "assets/ad-slides/ad-slide-06-en.webp?v=3",
-        arLight: "assets/ad-slides/ad-slide-06-light.webp?v=3", enLight: "assets/ad-slides/ad-slide-06-en-light.webp?v=3", altAr: "مشاهد من داخل ورشة من المنشور إلى المبيعات", altEn: "Scenes from inside the From Posts to Sales workshop" },
-      { video: { ar: "assets/ad-slides/ad-slide-07.mp4?v=1", en: "assets/ad-slides/ad-slide-07.mp4?v=1",
-                 arLight: "assets/ad-slides/ad-slide-07-light.mp4?v=1", enLight: "assets/ad-slides/ad-slide-07-light.mp4?v=1" }, duration: 10000,
-        ar: "assets/ad-slides/ad-slide-07.webp?v=1", en: "assets/ad-slides/ad-slide-07.webp?v=1",
-        arLight: "assets/ad-slides/ad-slide-07-light.webp?v=1", enLight: "assets/ad-slides/ad-slide-07-light.webp?v=1", altAr: "لقطات من شرح الدورة النظري والعملي", altEn: "Clips from the course's theory and hands-on sessions" },
-      { ar: "assets/ad-slides/ad-slide-01.webp", en: "assets/ad-slides/ad-slide-01-en.webp", altAr: "دورة التواصل الاجتماعي واستخدام منصات الذكاء الاصطناعي", altEn: "Social media and AI platforms course" },
-      { ar: "assets/ad-slides/ad-slide-02.webp", en: "assets/ad-slides/ad-slide-02-en.webp", altAr: "تعلّم أساسيات العمل الحر عبر منصات التواصل", altEn: "Learn the basics of freelancing on social media" },
-      { ar: "assets/ad-slides/ad-slide-03.webp", en: "assets/ad-slides/ad-slide-03-en.webp", altAr: "اكتسب الفرصة في تعلّم أساسيات التواصل الاجتماعي ومنصات الذكاء الاصطناعي", altEn: "Learn social media and AI platform essentials" },
-      { ar: "assets/ad-slides/ad-slide-04.webp", en: "assets/ad-slides/ad-slide-04-en.webp", altAr: "فرصتك لبناء مصدر دخل إضافي عبر منصات التواصل", altEn: "Build an additional income source through social media" }
+      /* النص مكتوب في الصفحة نفسها وليس داخل الصورة: kind سطر صغير، title العنوان، lead بقية الجملة، cta الزر
+         video = مقطع أو أكثر بدون صوت، poster = صورته قبل التحميل، duration = مدة بقاء الشريحة */
+      { video: [{ src: "assets/ad-slides/workshop.mp4", poster: "assets/ad-slides/workshop.webp", scenes: true }], duration: 10000, live: true,
+        kind:  { ar: "من داخل القاعة الآن", en: "Live from the training room" },
+        title: { ar: "ورشة من المنشور إلى المبيعات", en: "Workshop: From Posts to Sales" },
+        lead:  { ar: "تدريب عملي وجاهي، خطوة بخطوة", en: "Hands-on, in-person training, step by step" },
+        cta:   { ar: "سجّل مقعدك الآن", en: "Reserve your seat" },
+        altAr: "مشاهد من داخل ورشة من المنشور إلى المبيعات", altEn: "Scenes from inside the From Posts to Sales workshop" },
+      { video: [{ src: "assets/ad-slides/lesson.mp4", poster: "assets/ad-slides/lesson.webp", scenes: true }, { src: "assets/ad-slides/lesson-screen.mp4", poster: "assets/ad-slides/lesson-screen.webp" }], duration: 10000,
+        altAr: "لقطات من شرح الدورة النظري والعملي", altEn: "Clips from the course's theory and hands-on sessions" },
+      { photo: "assets/images/course-instructor.webp",
+        kind:  { ar: "دورة", en: "Course" },
+        title: { ar: "التواصل الاجتماعي", en: "Social media" },
+        lead:  { ar: "واستخدام منصات الذكاء الاصطناعي", en: "and AI platform usage" },
+        altAr: "دورة التواصل الاجتماعي واستخدام منصات الذكاء الاصطناعي", altEn: "Social media and AI platforms course" },
+      { photo: "assets/ad-slides/portrait-02.webp",
+        kind:  { ar: "تعلّم أساسيات", en: "Learn the basics of" },
+        title: { ar: "العمل الحر واستخدام منصات التواصل", en: "Freelancing on social media" },
+        lead:  { ar: "لعمل دخل إضافي", en: "to generate extra income" },
+        altAr: "تعلّم أساسيات العمل الحر عبر منصات التواصل", altEn: "Learn the basics of freelancing on social media" },
+      { photo: "assets/ad-slides/portrait-03.webp",
+        kind:  { ar: "اكتسب الفرصة في تعلّم", en: "Seize the opportunity to learn" },
+        title: { ar: "أساسيات التواصل الاجتماعي", en: "Social media fundamentals" },
+        lead:  { ar: "ومنصات الذكاء الاصطناعي", en: "and artificial intelligence platforms" },
+        altAr: "اكتسب الفرصة في تعلّم أساسيات التواصل الاجتماعي ومنصات الذكاء الاصطناعي", altEn: "Learn social media and AI platform essentials" },
+      { photo: "assets/ad-slides/portrait-04.webp",
+        kind:  { ar: "فرصتك الذهبية لتتعلّم", en: "Your golden opportunity to learn" },
+        title: { ar: "كيف تبني مصدر دخل إضافي", en: "How to build an extra source of income" },
+        lead:  { ar: "من خلال منصات التواصل", en: "through social media platforms" },
+        altAr: "فرصتك لبناء مصدر دخل إضافي عبر منصات التواصل", altEn: "Build an additional income source through social media" }
     ],
     slidesLink: "socialmedia.courses1/",
 
@@ -220,15 +237,15 @@ const SITE_DATA = window.SITE_DATA = {
         desc:  { ar: "نساعدك على حل تحديات حساباتك على منصات التواصل من خلال استشارات مفصّلة وفعّالة.", en: "We help you solve your social media challenges through detailed, effective consultations." } }
     ],
 
-    /* بطاقات "أعمالنا" — غلاف لكل لغة من مجلد assets/work-covers */
+    /* بطاقات "أعمالنا" — أغلفة من الأعمال الحقيقية بخلفية شفافة (لون الخلفية من home.css حسب الوضع) */
     workTeaser: [
-      { href: "work.social/",   coverAr: "assets/work-covers/ar/01-social-media.webp",   coverEn: "assets/work-covers/en/01-social-media.webp",   title: { ar: "تصاميم السوشيال ميديا", en: "Social media design" } },
-      { href: "work.brand/", coverAr: "assets/work-covers/ar/02-brand-identity.webp", coverEn: "assets/work-covers/en/02-brand-identity.webp", title: { ar: "تصاميم الهوية البصرية", en: "Visual identity design" } },
-      { href: "work.print/",    coverAr: "assets/work-covers/ar/04-print-design.webp",   coverEn: "assets/work-covers/en/04-print-design.webp",   title: { ar: "تصاميم المطبوعات",      en: "Print design" } },
-      { href: "work.ads/",      coverAr: "assets/work-covers/ar/03-advertising.webp",    coverEn: "assets/work-covers/en/03-advertising.webp",    title: { ar: "نتائج الحملات الإعلانية", en: "Ad campaign results" } },
+      { href: "work.social/",   coverAr: "assets/work-covers/social.webp",   coverEn: "assets/work-covers/social.webp",   title: { ar: "تصاميم السوشيال ميديا", en: "Social media design" } },
+      { href: "work.brand/", coverAr: "assets/work-covers/brand.webp", coverEn: "assets/work-covers/brand.webp", title: { ar: "تصاميم الهوية البصرية", en: "Visual identity design" } },
+      { href: "work.print/",    coverAr: "assets/work-covers/print.webp",   coverEn: "assets/work-covers/print.webp",   title: { ar: "تصاميم المطبوعات",      en: "Print design" } },
+      { href: "work.ads/",      coverAr: "assets/work-covers/ads.webp",    coverEn: "assets/work-covers/ads.webp",    title: { ar: "نتائج الحملات الإعلانية", en: "Ad campaign results" } },
       /* غلاف عريض متحرك (فيديو قصير بدون صوت) — poster صورة تظهر قبل تحميل الفيديو */
-      { href: "work.video/", wide: true, coverVideo: "assets/work-covers/video/content-cover.mp4?v=4", poster: "assets/work-covers/video/content-cover.webp?v=4",
-        coverVideoLight: "assets/work-covers/video/content-cover-light.mp4?v=2", posterLight: "assets/work-covers/video/content-cover-light.webp?v=2", title: { ar: "صناعة المحتوى", en: "Content creation" } }
+      { href: "work.video/", wide: true, coverVideo: "assets/work-covers/video/reel-dark.mp4", poster: "assets/work-covers/video/reel-dark.webp",
+        coverVideoLight: "assets/work-covers/video/reel-light.mp4", posterLight: "assets/work-covers/video/reel-light.webp", title: { ar: "صناعة المحتوى", en: "Content creation" } }
     ],
 
     process: [

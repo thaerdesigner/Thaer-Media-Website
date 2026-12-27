@@ -90,40 +90,30 @@
 
   /* ---------- Promo slides ---------- */
   document.getElementById('promoCta').href = url(D.slidesLink);
-  const slideLang = () => (S.lang() === 'en' ? 'en' : 'ar');
-  const isLight = () => document.documentElement.getAttribute('data-theme') === 'light';
-  const slideKey = () => slideLang() + (isLight() ? 'Light' : '');
+  const slideMedia = (s, i) => (s.video
+    ? s.video.map(v => `<span class="slide-media${v.scenes ? ' slide-media--scenes' : ' slide-media--screen'}"><video class="promo-video" muted loop playsinline preload="none" poster="${esc(url(v.poster))}" data-src="${esc(url(v.src))}" aria-hidden="true"></video></span>`).join('')
+    : `<span class="slide-media slide-media--photo"><img src="${esc(url(s.photo))}" alt="" width="582" height="776" decoding="async" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}></span>`);
   document.getElementById('promoTrack').innerHTML = D.slides.map((s, i) => `
-    <div class="slide"${s.duration ? ` data-duration="${Number(s.duration)}"` : ''}><a class="promo-slide" href="${esc(url(D.slidesLink))}">
-      ${s.video
-        ? `<video class="promo-video" muted loop playsinline preload="none" poster="${esc(url(s[slideKey()] || s[slideLang()]))}"
-             data-video-ar="${esc(url(s.video.ar))}" data-video-en="${esc(url(s.video.en))}" data-poster-ar="${esc(url(s.ar))}" data-poster-en="${esc(url(s.en))}"
-             data-video-ar-light="${esc(url(s.video.arLight || s.video.ar))}" data-video-en-light="${esc(url(s.video.enLight || s.video.en))}"
-             data-poster-ar-light="${esc(url(s.arLight || s.ar))}" data-poster-en-light="${esc(url(s.enLight || s.en))}"
-             aria-label="${esc(s.altAr)}" data-label-ar="${esc(s.altAr)}" data-label-en="${esc(s.altEn)}"></video>`
-        : `<img src="${esc(url(s.ar))}" data-src-ar="${esc(s.ar)}" data-src-en="${esc(s.en)}"
-           alt="${esc(s.altAr)}" data-alt-ar="${esc(s.altAr)}" data-alt-en="${esc(s.altEn)}"
-           width="1440" height="480" decoding="async" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>`}
+    <div class="slide"${s.duration ? ` data-duration="${Number(s.duration)}"` : ''}><a class="promo-slide no-tj${s.title ? '' : ' promo-slide--scenes'}" href="${esc(url(D.slidesLink))}"${s.title ? '' : ` aria-label="${esc(s.altAr)}" data-label-ar="${esc(s.altAr)}" data-label-en="${esc(s.altEn)}"`}>
+      ${slideMedia(s, i)}
+      ${s.title ? `<span class="slide-space"><span class="slide-copy" data-fit>
+        <span class="slide-kind${s.live ? ' is-live' : ''}" ${attrs(s.kind)}>${esc(s.kind.ar)}</span>
+        <strong class="slide-title" data-fit-title ${attrs(s.title)}>${esc(s.title.ar)}</strong>
+        <span class="slide-lead" data-fit-text ${attrs(s.lead)}>${esc(s.lead.ar)}</span>
+        <span class="btn btn--primary slide-cta"><span ${attrs(s.cta || { ar: 'سجّل الآن', en: 'Register now' })}>${esc((s.cta || { ar: 'سجّل الآن' }).ar)}</span>${S.icons.arrow.replace('<svg', '<svg class="icon-arrow"')}</span>
+      </span></span>` : ''}
     </a></div>`).join('');
-  /* video slides: play the visible one from the start, pause the others; follow the language */
+  /* video slides: play the visible one from the start, pause the others */
   function syncSlideVideos() {
     document.querySelectorAll('#promoTrack .promo-video').forEach(v => {
-      const key = (slideLang() === 'en' ? 'En' : 'Ar') + (isLight() ? 'Light' : '');
-      const poster = v.dataset['poster' + key];
-      if (v.getAttribute('poster') !== poster) v.setAttribute('poster', poster);
-      const src = v.dataset['video' + key];
       const slide = v.closest('.slide');
-      const show = slide.classList.contains('is-active') && !slide.classList.contains('is-clone') && !S.reducedMotion.matches;
-      if (show) {
-        if (v.getAttribute('src') !== src) { v.setAttribute('src', src); }
+      if (slide.classList.contains('is-active') && !slide.classList.contains('is-clone') && !S.reducedMotion.matches) {
+        if (!v.getAttribute('src')) v.setAttribute('src', v.dataset.src);
         try { v.currentTime = 0; } catch (e) { /* not loaded yet */ }
         v.play().catch(() => {});
       } else if (!v.paused) v.pause();
     });
   }
-  const resetSlideVideos = () => { document.querySelectorAll('#promoTrack .promo-video').forEach(v => { if (v.getAttribute('src')) v.removeAttribute('src'); }); syncSlideVideos(); };
-  S.onLanguageChange(resetSlideVideos);
-  new MutationObserver(resetSlideVideos).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
   /* ---------- Services ---------- */
   const SERVICE_ICONS = {
@@ -447,7 +437,6 @@
      wraps, justified, and only its last line is shorter; a short one is sized
      to end where the title ends. */
   const MIN_TITLE = 17;       // px; a title that would get smaller wraps instead
-  const fits = [...document.querySelectorAll('[data-fit]')];
   /* long titles on phones: two lines, the first one filled to both edges */
   function wrapTitle(box, title, room, base, set) {
     box.classList.remove('is-fitted');
@@ -466,13 +455,14 @@
     box.classList.add('is-wrapped');
   }
   function fitTitle(box) {
-    const title = box.querySelector('h1, h2'), text = box.querySelector('p');
+    const title = box.querySelector('h1, h2, [data-fit-title]'), text = box.querySelector('p, [data-fit-text]');
     box.classList.remove('is-fitted', 'is-wrapped');
     title.style.fontSize = '';
     if (text) { text.style.cssText = ''; text.classList.remove('is-one-line'); }
     box.classList.add('is-fitted');
-    const pad = getComputedStyle(box);
-    const room = box.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
+    const frame = title.hasAttribute('data-fit-title') ? box.parentElement : box;   // slide text is only as wide as its title
+    const pad = getComputedStyle(frame);
+    const room = frame.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
     const size = el => parseFloat(getComputedStyle(el).fontSize);
     const set = (el, px) => { el.style.fontSize = px.toFixed(2) + 'px'; };
     const wide = el => el.getBoundingClientRect().width;
@@ -485,6 +475,8 @@
     if (!text) return;
     text.style.width = 'max-content';
     const base = size(text), line = wide(text);
+    /* slides: a short title over a longer line grows to its width */
+    if (title.hasAttribute('data-fit-title') && line > wide(title) && line < wide(title) * 1.35 && line <= room) set(title, size(title) * line / wide(title));
     if (line >= wide(title) && base * wide(title) / line >= 16) {
       /* only a word too long: a slightly smaller size keeps it on one line */
       set(text, base * wide(title) / line * .998);
@@ -499,7 +491,7 @@
     }
     text.style.width = wide(title) + 'px';
   }
-  const fitAll = () => { fits.forEach(fitTitle); setLenses(); };
+  const fitAll = () => { document.querySelectorAll('[data-fit]').forEach(fitTitle); setLenses(); };
   fitAll();
   /* each weight of the web font arrives on its own: measure again every time */
   document.fonts?.ready.then(fitAll);
@@ -586,8 +578,6 @@
       dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
       if (root.id === 'promoSlider') {
         syncSlideVideos();
-        /* the video slide has its own "register" button: hide the shared one there */
-        root.classList.toggle('is-video-slide', !!slides[index].querySelector('.promo-video'));
       }
       if (user) restart();
     }

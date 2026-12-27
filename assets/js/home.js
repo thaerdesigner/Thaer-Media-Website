@@ -97,7 +97,7 @@
     <div class="slide"${s.duration ? ` data-duration="${Number(s.duration)}"` : ''}><a class="promo-slide no-tj${s.title ? '' : ' promo-slide--scenes'}" href="${esc(url(D.slidesLink))}"${s.title ? '' : ` aria-label="${esc(s.altAr)}" data-label-ar="${esc(s.altAr)}" data-label-en="${esc(s.altEn)}"`}>
       ${slideMedia(s, i)}
       ${s.title ? `<span class="slide-space"><span class="slide-copy" data-fit>
-        <span class="slide-kind${s.live ? ' is-live' : ''}" ${attrs(s.kind)}>${esc(s.kind.ar)}</span>
+        ${s.kind ? `<span class="slide-kind${s.live ? ' is-live' : ''}" ${attrs(s.kind)}>${esc(s.kind.ar)}</span>` : ''}
         <strong class="slide-title" data-fit-title ${attrs(s.title)}>${esc(s.title.ar)}</strong>
         <span class="slide-lead" data-fit-text ${attrs(s.lead)}>${esc(s.lead.ar)}</span>
         <span class="btn btn--primary slide-cta"><span ${attrs(s.cta || { ar: 'سجّل الآن', en: 'Register now' })}>${esc((s.cta || { ar: 'سجّل الآن' }).ar)}</span>${S.icons.arrow.replace('<svg', '<svg class="icon-arrow"')}</span>

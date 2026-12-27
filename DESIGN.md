@@ -260,6 +260,35 @@ The current system is layered: panels are translucent gradients with a 1px top i
 ### Named Rules
 **The Varied Corner Rule.** Corner radius follows purpose: controls are round, media frames are softly rounded, and long editorial bands may be squarer. New work avoids putting the same large radius on everything.
 
+## Homepage Rules (owner-approved, binding)
+
+These rules were set by the owner for the homepage (`index.html`, `home.css`, `home.js`). On the homepage they win over any older rule in this file. Other pages keep their current design until the owner asks for a change there.
+
+### Text
+- **One-line titles.** A section title stays on one line. Only a title that would drop below 17px on a phone may take two lines, and then its first line is full.
+- **The description matches the title.** It starts at the title's start edge and its first line ends at the title's end edge. A second line may be shorter. Text is justified. `data-fit` in `home.js` does the measuring; short copy that cannot reach the edge without being oversized stays shorter.
+- **Text is live.** Slide text is written in the page in Arabic and English, never baked into an image.
+
+### Color
+- **On green:** title or title word in gold, everything else white.
+- **On white (light theme):** the inverse. A calm white ground, title or title word in green, everything else near-black.
+
+### Photos
+- **Never crop the owner's photos.** They keep their own proportions at every width (hero 4:5, slide portraits 3:4, workspace photo 746:539).
+- **A different shape is filled, not cropped.** When a frame needs another shape, show the whole photo and extend its own background into the empty sides.
+
+### Space
+- **No large negative space.** Text beside a photo fills the photo's height and width: group it (message, actions, numbers), put equal gaps between the groups, and line up its first and last edges with the photo. Grow the type before leaving a hole, and never add filler copy or crowd the elements.
+- **Boxes fit their content.** A box is never much wider or taller than what is in it.
+- **The hero is not a card.** Its text sits directly on the page.
+
+### Glass
+- **Liquid glass in three places only:** the scrolled header, its menus, and the capsule on the hero photo.
+
+### Slides and work covers
+- **One template for all slides:** media at the start edge, text beside it, the same height, margin and type.
+- **Covers show real work only,** on one shared grid with equal margins and corners. No stock art and no generic mockups.
+
 ## Components
 
 **Buttons.** Confident pills that carry the conversion path.

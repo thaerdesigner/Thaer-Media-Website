@@ -66,6 +66,28 @@
   splitHeroWords();
   S.onLanguageChange(() => requestAnimationFrame(splitHeroWords));
 
+  /* ---------- Liquid glass: the rim bends what is behind it ----------
+     Only Chromium can run an SVG filter on a backdrop; other browsers keep the
+     plain frosted glass from home.css. The map pushes pixels near the edge
+     inwards and leaves the middle untouched. */
+  const lenses = [['.site-header .nav', 40, -12], ['.hero-notes', 0, 0]];
+  function setLenses() {
+    if (!/Chrome\//.test(navigator.userAgent)) return;
+    lenses.forEach(([selector, addW, addH], i) => {
+      const el = document.querySelector(selector);
+      if (!el) return;
+      const w = Math.round(el.offsetWidth + addW), h = Math.round(el.offsetHeight + addH), r = h / 2, rim = Math.round(h * .22);
+      const map = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><linearGradient id="x"><stop stop-color="#f00"/><stop offset="1" stop-color="#000"/></linearGradient><linearGradient id="y" x2="0" y2="1"><stop stop-color="#00f"/><stop offset="1" stop-color="#000"/></linearGradient></defs><rect width="100%" height="100%"/><rect width="100%" height="100%" rx="${r}" fill="url(#x)"/><rect width="100%" height="100%" rx="${r}" fill="url(#y)" style="mix-blend-mode:screen"/><rect x="${rim}" y="${rim}" width="${w - rim * 2}" height="${h - rim * 2}" rx="${r - rim}" fill="#800080" style="filter:blur(${rim * .6}px)"/></svg>`;
+      let box = document.getElementById('lens' + i);
+      if (!box) {
+        document.body.insertAdjacentHTML('beforeend', `<svg id="lens${i}" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>`);
+        box = document.getElementById('lens' + i);
+      }
+      box.innerHTML = `<filter id="lensFilter${i}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="data:image/svg+xml,${encodeURIComponent(map)}" x="0" y="0" width="${w}" height="${h}" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="${Math.round(h * .7)}" xChannelSelector="R" yChannelSelector="B"/></filter>`;
+      el.style.setProperty('--lens', `url(#lensFilter${i})`);
+    });
+  }
+
   /* ---------- Promo slides ---------- */
   document.getElementById('promoCta').href = url(D.slidesLink);
   const slideLang = () => (S.lang() === 'en' ? 'en' : 'ar');
@@ -419,24 +441,75 @@
   showSpot(0);
 
 
-  /* ---------- Hero title: always exactly two lines ----------
-     Each line is nowrap; if a line is wider than its column (e.g. a wider
-     web font loads), the title is scaled down just enough to fit. */
-  const heroTitle = document.getElementById('heroTitle');
-  function fitHeroTitle() {
-    heroTitle.style.fontSize = '';
-    const box = heroTitle.clientWidth;
-    const widest = Math.max(...[...heroTitle.querySelectorAll('.hero-line')].map(line => {
-      const range = document.createRange();
-      range.selectNodeContents(line);
-      return range.getBoundingClientRect().width;
-    }));
-    if (widest > box) heroTitle.style.fontSize = (parseFloat(getComputedStyle(heroTitle).fontSize) * box / widest * 0.98) + 'px';
+  /* ---------- Titles and their descriptions share both edges ----------
+     A title stays on one line (it shrinks a little to fit its column). The
+     description runs from the title's start edge to its end edge: a long one
+     wraps, justified, and only its last line is shorter; a short one is sized
+     to end where the title ends. */
+  const MIN_TITLE = 17;       // px; a title that would get smaller wraps instead
+  const fits = [...document.querySelectorAll('[data-fit]')];
+  /* long titles on phones: two lines, the first one filled to both edges */
+  function wrapTitle(box, title, room, base, set) {
+    box.classList.remove('is-fitted');
+    const range = document.createRange();
+    range.selectNodeContents(title);
+    let best = null;
+    for (let px = base; px >= MIN_TITLE; px -= .5) {
+      set(title, px);
+      const rows = new Map();
+      [...range.getClientRects()].forEach(q => { const k = Math.round(q.bottom / 8); const o = rows.get(k) || [q.left, q.right]; rows.set(k, [Math.min(o[0], q.left), Math.max(o[1], q.right)]); });
+      const list = [...rows.values()].map(([a, b]) => b - a);
+      const score = (list.length === 2 ? 0 : list.length) + (1 - list[0] / room) * 4 + (base - px) / base;
+      if (!best || score < best.score) best = { px, score };
+    }
+    set(title, best.px);
+    box.classList.add('is-wrapped');
   }
-  let fitTimer;
-  window.addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitHeroTitle, 100); });
-  document.fonts?.ready.then(fitHeroTitle);
-  S.onLanguageChange(() => requestAnimationFrame(fitHeroTitle));
+  function fitTitle(box) {
+    const title = box.querySelector('h1, h2'), text = box.querySelector('p');
+    box.classList.remove('is-fitted', 'is-wrapped');
+    title.style.fontSize = '';
+    if (text) { text.style.cssText = ''; text.classList.remove('is-one-line'); }
+    box.classList.add('is-fitted');
+    const pad = getComputedStyle(box);
+    const room = box.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
+    const size = el => parseFloat(getComputedStyle(el).fontSize);
+    const set = (el, px) => { el.style.fontSize = px.toFixed(2) + 'px'; };
+    const wide = el => el.getBoundingClientRect().width;
+    if (!room) return;
+    if (wide(title) > room) {
+      const px = size(title) * room / wide(title) * .995;
+      if (px < MIN_TITLE) { wrapTitle(box, title, room, size(title), set); return; }
+      set(title, px);
+    }
+    if (!text) return;
+    text.style.width = 'max-content';
+    const base = size(text), line = wide(text);
+    if (line >= wide(title) && base * wide(title) / line >= 16) {
+      /* only a word too long: a slightly smaller size keeps it on one line */
+      set(text, base * wide(title) / line * .998);
+      text.classList.add('is-one-line');
+    } else if (line < wide(title)) {
+      /* grow the description up to 22%, then let the title give up to 12% */
+      const grow = Math.min(1.22, wide(title) / line);
+      set(text, base * grow);
+      const short = wide(text) / wide(title);
+      if (short < .995 && short > .86) set(title, size(title) * short);
+      if (wide(text) / wide(title) > .9) text.classList.add('is-one-line');
+    }
+    text.style.width = wide(title) + 'px';
+  }
+  const fitAll = () => { fits.forEach(fitTitle); setLenses(); };
+  fitAll();
+  /* each weight of the web font arrives on its own: measure again every time */
+  document.fonts?.ready.then(fitAll);
+  document.fonts?.addEventListener?.('loadingdone', fitAll);
+  S.onLanguageChange(() => { fitAll(); requestAnimationFrame(fitAll); });
+  let fitTimer, fitWidth = innerWidth;
+  window.addEventListener('resize', () => {
+    if (innerWidth === fitWidth) return;          // phones resize when the address bar hides
+    fitWidth = innerWidth; clearTimeout(fitTimer); fitTimer = setTimeout(fitAll, 100);
+  });
 
   /* ---------- Carousel ---------- */
   function Carousel(root) {

@@ -1,0 +1,17 @@
+{
+  "approved": {
+    "20": "No Hallmark stamp in the site's CSS",
+    "38iii": "Headings colour their opening phrase; approved by the owner",
+    "7a": "White text and surfaces are documented in DESIGN.md",
+    "7b": "White surfaces are documented in DESIGN.md",
+    "24b": "The site keeps the spacing values documented in DESIGN.md"
+  },
+  "owner": {
+    "54": "The small label above headings is a documented component",
+    "63": "Middle dots and arrows in buttons are used across the site",
+    "F5": "Round icon buttons are documented in DESIGN.md",
+    "F7": "Pill shapes are documented in DESIGN.md",
+    "F22": "Justified Arabic text comes from justify.js",
+    "58": "Amount of text per screen: the words are the owner's"
+  }
+}

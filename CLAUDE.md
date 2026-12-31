@@ -18,7 +18,7 @@ These references are project instructions, not optional background reading. Do n
 - Homepage: `index.html`, `assets/css/home.css`, `assets/js/home.js`.
 - Content data: `assets/js/data.js`; preserve its schema and bilingual data.
 - Inner pages use their own HTML/CSS/JS files.
-- `/sponsor/` is intentionally independent, using `sponsor/sponsor.css` and `sponsor/sponsor.js`.
+- `/sponsor/` loads only its own files, `sponsor/sponsor.css` and `sponsor/sponsor.js`; `/make.portfolio/` is one self-contained file. Both follow the site style: `/sponsor/` in light only, `/make.portfolio/` in dark only.
 
 ## Brand system — immutable
 - Primary green: `#0F4A46`
@@ -44,7 +44,7 @@ These references are project instructions, not optional background reading. Do n
 - Never expose private registrant phone numbers or email addresses.
 - Do not modify business content unless explicitly instructed.
 - Preserve the approved homepage header, hero composition, and services section structure.
-- Keep `/sponsor/` visually independent; do not alter its donation/payment content.
+- Keep `/sponsor/` in the site style, light only; do not alter its donation/payment content.
 
 ## Design direction
 - The owner approved one style for the whole site: the "Site Style" section of `DESIGN.md`. Every new page, section or edit uses it: `.card` tiles, `.disc` circles, flat `.btn` pills and the tokens in `assets/css/site.css`.

@@ -39,7 +39,7 @@ A personal designer and an agency at once: Thaer personally works on every proje
 - Dark and light themes, both first-class, with a theme toggle and theme-specific media (slides and video covers have light variants).
 - Protected interactions: navigation and dropdowns, active states, theme and language toggles, floating WhatsApp button, forms and validation, WhatsApp prefilled messages, workshop registration, pricing cart and order flow, gallery tabs, lightboxes (arrows, swipe, pinch zoom), video player, and sponsor payment interactions.
 - Shared code lives in `assets/css/site.css` and `assets/js/site.js`. The homepage uses `index.html`, `assets/css/home.css` and `assets/js/home.js`. Content data lives in `assets/js/data.js`, whose schema and bilingual data are preserved.
-- `/sponsor/` is intentionally independent (`sponsor/sponsor.css`, `sponsor/sponsor.js`), is not linked from the site and keeps its own look. Its donation and payment content is never changed.
+- `/sponsor/` loads only its own files (`sponsor/sponsor.css`, `sponsor/sponsor.js`) and follows the site style in light only. Its donation and payment content is never changed.
 - Cache-busting query versions change only for files that actually changed, consistently on every page that loads them.
 - No new dependencies.
 

@@ -174,7 +174,7 @@ Confirmed rejections (from CLAUDE.md): a generic AI landing-page template; repet
 
 ## Site Style (owner-approved, every page)
 
-These rules apply to every page and to anything added or edited later. They win over any older habit found in the code. `/sponsor/` and the standalone `/make.portfolio/` tool are outside this system.
+These rules apply to every page and to anything added or edited later. They win over any older habit found in the code. Two standalone pages follow the same style in one theme each, with no theme toggle: `/sponsor/` in light only (its own `sponsor/sponsor.css`, tokens copied from the light set) and `/make.portfolio/` in dark only (styles inside the page, tokens copied from the dark set). The sample portfolio inside the `/make.portfolio/` preview is the visitor's own design and stays outside the style.
 
 - **Ground:** one deep, still green (#041c1a) with a brand-green light in the bottom-left and top-right corners. No grid lines, no texture. In light, near-white (#fcfcfb) with pale green lights. It lives on `body::before` in `site.css`; pages never paint their own ground.
 - **Tile (`.card`):** every box shares 24px corners, a hairline border and a faint light on its top edge. Tiles in a group sit 12px apart (`--tile-gap`). No drop shadow.
@@ -328,4 +328,4 @@ Depth comes from the lit ground, the tile veil and hairlines. Tiles carry no dro
 - **Don't** use gold as a large background fill, or introduce colors outside the green and gold family, except the functional WhatsApp, error and success colors.
 - **Don't** turn every label into a pill.
 - **Don't** crop supplied artwork through important content or recreate the logo or artwork.
-- **Don't** bring `/sponsor/` into this system; it keeps its own independent styles.
+- **Don't** add a dark theme to `/sponsor/` or a light theme to `/make.portfolio/`, and never change the sponsorship payment content.

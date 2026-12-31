@@ -134,7 +134,7 @@
   /* services as small chips: icon + name; a click scrolls to that service's work cover */
   document.getElementById('servicesGrid').innerHTML = D.services.map((s, i) => `
     <a class="service-chip" href="${esc(url(s.href))}" aria-describedby="serviceDesc${i}">
-      <span class="service-chip-icon disc" aria-hidden="true"><svg viewBox="0 0 24 24">${SERVICE_ICONS[s.icon] || ''}</svg></span>
+      <span class="service-chip-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${SERVICE_ICONS[s.icon] || ''}</svg></span>
       <span ${attrs(s.title)}>${esc(s.title.ar)}</span>
       <span class="service-chip-desc" id="serviceDesc${i}" hidden ${attrs(s.desc)}>${esc(S.t(s.desc))}</span>
     </a>`).join('');
@@ -327,7 +327,7 @@
   /* ---------- Process ---------- */
   document.getElementById('processGrid').innerHTML = D.process.map((p, i) => `
     <li class="process-step card">
-      <span class="process-num disc" aria-hidden="true">${i + 1}</span>
+      <span class="process-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
       <h3 ${attrs(p.title)}>${esc(p.title.ar)}</h3>
       <p ${attrs(p.desc)}>${esc(p.desc.ar)}</p>
     </li>`).join('');

@@ -47,6 +47,7 @@ These references are project instructions, not optional background reading. Do n
 - Keep `/sponsor/` visually independent; do not alter its donation/payment content.
 
 ## Design direction
+- The owner approved one style for the whole site: the "Site Style" section of `DESIGN.md`. Every new page, section or edit uses it: `.card` tiles, `.disc` circles, flat `.btn` pills and the tokens in `assets/css/site.css`.
 - Follow `DESIGN.md`; do not substitute personal taste for the approved design system.
 - Avoid generic AI landing-page patterns, repetitive card grids, decorative blobs, always-on glow, excessive gradients/glassmorphism, gratuitous shadows, random pills, and meaningless animations.
 - Use deliberate typography, spacing, hierarchy, editorial composition, real portfolio imagery, and purposeful motion.

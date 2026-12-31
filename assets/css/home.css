@@ -1,98 +1,7 @@
 /* ==========================================================================
-   home.css — homepage sections
-
-   Surface language of this page
-   - Ground   one deep, still green with a light in two opposite corners.
-   - Tile     every box: 24px corners, hairline border, a faint light on top.
-   - Disc     solid circle that carries an icon, a step number or an arrow.
-   - Type     a small line leads into one very large line; the rest is quiet.
+   home.css — homepage sections. Colors, tiles, discs and buttons: site.css
    ========================================================================== */
-
-/* ---------- Homepage tokens (override site.css; only this page loads them) ---------- */
-:root{
-  --gold:#e2b960;
-  --bg:#041c1a;
-  --glow-a:#1f6a60;            /* corner lights, both from the brand green */
-  --glow-b:#13584f;
-  --surface:linear-gradient(165deg,rgba(125,190,181,.15),rgba(125,190,181,.06));
-  --surface-solid:#0b2d2a;
-  --surface-hover:rgba(125,190,181,.1);
-  --border:rgba(233,231,230,.13);
-  --border-strong:rgba(233,231,230,.26);
-  --hairline:rgba(233,231,230,.13);
-  --text:#f3f2f1;
-  --text-muted:rgba(233,231,230,.78);
-  --text-subtle:rgba(233,231,230,.62);
-  --accent-quiet:#e2b960;
-  --btn-primary-bg:#e2b960;
-  --btn-primary-text:#0b2422;
-  --btn-primary-shadow:none;
-  --shadow-sm:none;
-  --shadow:0 20px 48px rgba(0,10,9,.4);
-  --inset-highlight:inset 0 1px 0 rgba(233,231,230,.12);
-  --header-bg:rgba(4,28,26,.6);
-  --header-bg-scrolled:rgba(4,28,26,.84);
-  --menu-bg:#0b2d2a;
-  --disc:#f3f2f1;
-  --disc-ink:#0b2422;
-  --radius:24px;
-  --radius-lg:24px;
-  --tile-gap:12px;
-  --section-space:clamp(72px,8vw,112px);
-}
-:root[data-theme="light"]{
-  --bg:#fcfcfb;
-  --glow-a:#b9d6d1;
-  --glow-b:#dfece9;
-  --surface:linear-gradient(165deg,#fff,rgba(255,255,255,.72));
-  --surface-hover:rgba(15,74,70,.06);
-  --border:rgba(15,74,70,.16);
-  --border-strong:rgba(15,74,70,.32);
-  --hairline:rgba(15,74,70,.16);
-  --text:#0a1615;
-  --text-muted:rgba(10,22,21,.76);
-  --text-subtle:rgba(10,22,21,.66);
-  --accent-text:#0f4a46;
-  --accent-quiet:#0f4a46;
-  --btn-primary-bg:#0f4a46;
-  --btn-primary-text:#fff;
-  --btn-primary-shadow:none;
-  --shadow-sm:none;
-  --shadow:0 20px 48px rgba(11,47,44,.12);
-  --header-bg:rgba(252,252,251,.66);
-  --header-bg-scrolled:rgba(252,252,251,.88);
-  --disc:#0f4a46;
-  --disc-ink:#fff;
-}
-/* text crosses the lit corner on narrow screens: a dimmer light keeps it readable */
-@media (max-width:1100px){:root:not([data-theme="light"]){--glow-a:#14594f}}
-body::before{background:
-  radial-gradient(62vmax 46vmax at 0% 104%,var(--glow-a),color-mix(in srgb,var(--glow-b) 60%,transparent) 42%,transparent 72%),
-  radial-gradient(58vmax 40vmax at 100% -8%,var(--glow-b),transparent 72%),
-  var(--bg)}
-body::after{content:none}
-.site-footer,:root[data-theme="light"] .site-footer{background:none}
-.footer-title{color:var(--text)}
-
-/* the disc */
-.disc{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--disc);color:var(--disc-ink)}
-.disc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-/* the arrow of a gold button sits in a disc at its end */
-main .btn--primary{padding-inline:24px 6px;gap:16px}
-main .btn--primary svg{width:38px;height:38px;padding:10px;border-radius:50%;background:var(--btn-primary-text);color:var(--btn-primary-bg)}
-main .btn:hover{transform:none}
-main .btn--primary:hover{background:color-mix(in srgb,var(--btn-primary-bg) 86%,#fff)}
-/* section heads: the disc leads the title */
-main .section-head{grid-template-columns:auto minmax(0,1fr);column-gap:16px;row-gap:4px;margin-bottom:24px}
-main .section-head h2{align-self:center;font-weight:700}
-main .section-head p{grid-column:2}
-main .section-head--center{grid-template-columns:minmax(0,1fr);row-gap:8px}
-main .section-head--center p{grid-column:1}
-main .section-head--center .disc{margin-bottom:8px}
-@media (max-width:560px){
-  main .section-head{column-gap:12px}
-  main .section-head .disc{width:40px;height:40px;align-self:start}
-}
+:root{--section-space:clamp(72px,8vw,112px)}
 
 /* ---------- Hero ---------- */
 .hero{padding-block:clamp(28px,4.5vw,64px) clamp(36px,5vw,64px)}
@@ -220,14 +129,14 @@ html[dir="ltr"] .promo-cta{left:62.5%}
 }
 .service-card::before{
   content:"";position:absolute;inset-inline-end:-60px;top:-60px;width:160px;height:160px;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(237,189,77,.14),transparent);opacity:0;transition:opacity .3s var(--ease);
+  background:radial-gradient(closest-side,rgba(226,185,96,.14),transparent);opacity:0;transition:opacity .3s var(--ease);
 }
 .service-card > *{position:relative;z-index:1}
 .service-card::after{
   content:"";position:absolute;inset:-45%;z-index:0;pointer-events:none;
   background:radial-gradient(circle at 18% 22%,rgba(28,130,116,.35),transparent 25%),
              radial-gradient(circle at 78% 72%,rgba(34,116,108,.28),transparent 24%),
-             radial-gradient(circle at 50% 50%,rgba(226,185,97,.09),transparent 36%);
+             radial-gradient(circle at 50% 50%,rgba(226,185,96,.09),transparent 36%);
   filter:blur(14px);animation:cardGlow 9s ease-in-out infinite alternate;
 }
 :root[data-theme="light"] .service-card::after{opacity:.35}
@@ -236,17 +145,17 @@ html[dir="ltr"] .promo-cta{left:62.5%}
 .service-card:nth-child(4)::after{animation-delay:-6s}
 .service-card:nth-child(5)::after{animation-delay:-8s}
 .service-card:nth-child(6)::after{animation-delay:-10s}
-.service-card:hover{transform:translateY(-6px);border-color:rgba(237,189,77,.4);box-shadow:var(--inset-highlight),var(--shadow)}
+.service-card:hover{transform:translateY(-6px);border-color:rgba(226,185,96,.4);box-shadow:var(--inset-highlight),var(--shadow)}
 .service-card:hover::before{opacity:1}
 .service-icon{
   width:56px;height:56px;display:grid;place-items:center;margin-bottom:4px;border-radius:16px;position:relative;z-index:1;
-  background:linear-gradient(145deg,rgba(237,189,77,.2),rgba(237,189,77,.05));border:1px solid rgba(237,189,77,.32);color:var(--gold);
+  background:linear-gradient(145deg,rgba(226,185,96,.2),rgba(226,185,96,.05));border:1px solid rgba(226,185,96,.32);color:var(--gold);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 8px 20px rgba(0,0,0,.18);
   transition:transform .35s var(--ease),background-color .35s var(--ease);
 }
 .service-icon svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .service-card:hover .service-icon{transform:translateY(-3px) rotate(-6deg)}
-:root[data-theme="light"] .service-icon{background:rgba(11,107,91,.08);border-color:rgba(11,107,91,.2);color:var(--accent-text);box-shadow:none}
+:root[data-theme="light"] .service-icon{background:rgba(15,74,70,.08);border-color:rgba(15,74,70,.2);color:var(--accent-text);box-shadow:none}
 .service-card h3{font-size:var(--fs-h3)}
 .service-card p{color:var(--text-muted);flex:1}
 .card-link{display:inline-flex;align-items:center;gap:8px;margin-top:6px;color:var(--accent-text);font-weight:700;font-size:.95rem}
@@ -282,10 +191,10 @@ html[dir="rtl"] .work-card-arrow svg{transform:scaleX(-1)}
 /* Highlight when reached from a service card */
 .work-card.is-focus{border-color:var(--gold);animation:coverFocus 1.3s var(--ease) 2}
 .work-card.is-focus .work-card-arrow{animation:arrowNudge 1.3s var(--ease) 2}
-@keyframes coverFocus{0%,100%{box-shadow:var(--shadow),0 0 0 0 rgba(237,189,77,.55)}50%{box-shadow:var(--shadow),0 0 0 8px rgba(237,189,77,0)}}
+@keyframes coverFocus{0%,100%{box-shadow:var(--shadow),0 0 0 0 rgba(226,185,96,.55)}50%{box-shadow:var(--shadow),0 0 0 8px rgba(226,185,96,0)}}
 @keyframes arrowNudge{0%,100%{transform:none}50%{transform:scale(1.15)}}
 .work-card:hover .work-card-arrow{transform:scale(1.08)}
-.work-card:is(:hover,:focus-visible,.is-focus) .work-card-arrow{background:var(--gold);border-color:var(--gold);color:#1c1606}
+.work-card:is(:hover,:focus-visible,.is-focus) .work-card-arrow{background:var(--gold);border-color:var(--gold);color:#0b2422}
 .work-card:focus-visible{box-shadow:var(--focus-ring);border-radius:var(--radius-lg)}
 @media (max-width:700px){.work-grid{grid-auto-rows:auto}.work-card--wide{aspect-ratio:3/2}.work-grid{grid-template-columns:1fr;gap:var(--tile-gap)}.work-card-body{padding:16px 18px}.work-card-arrow{width:40px;height:40px}}
 
@@ -343,7 +252,7 @@ html[dir="rtl"] .work-card-arrow svg{transform:scaleX(-1)}
   transition:transform .3s var(--ease),border-color .3s var(--ease);
 }
 html[dir="ltr"] .review{direction:ltr;border-radius:22px 22px 6px 22px}
-.review:hover{transform:translateY(-4px);border-color:var(--review-accent)}
+.review:hover{border-color:var(--review-accent)}
 .review-mark{position:absolute;top:16px;inset-inline-end:18px;width:30px;height:30px;fill:var(--review-accent);opacity:.22}
 /* justified so every line reaches the same width */
 .review blockquote{margin:0;flex:1;padding-inline-end:28px;font-size:1rem;line-height:1.6;font-weight:500;letter-spacing:.005em;color:var(--text);text-align:justify;text-justify:inter-word;hyphens:none}
@@ -365,25 +274,22 @@ html[lang="en"] .review blockquote{line-height:1.5}
   --review-bg:var(--surface);
   --review-border:var(--border);
   --review-accent:#e2b960;
-  --review-avatar-bg:linear-gradient(135deg,#f1c64f,#d5a033);
-  --review-avatar-text:#1c1606;
-  --review-tag-bg:rgba(237,189,77,.12);
+  --review-avatar-bg:#e2b960;
+  --review-avatar-text:#0b2422;
+  --review-tag-bg:rgba(226,185,96,.12);
 }
 :root[data-theme="light"]{
   --review-bg:var(--surface);
   --review-border:var(--border);
   --review-accent:#0f4a46;
-  --review-avatar-bg:linear-gradient(135deg,#0b725e,#075047);
+  --review-avatar-bg:#0f4a46;
   --review-avatar-text:#ffffff;
-  --review-tag-bg:rgba(11,107,91,.09);
+  --review-tag-bg:rgba(15,74,70,.09);
 }
 
 /* ---------- Closing call to action (homepage only) ----------
    A calm, solid band: no radial washes, drifting glow or large shadow.
    The shared .cta in site.css keeps its look on other pages (e.g. 404). */
-#contact .cta{background:var(--surface);border-color:var(--border);box-shadow:var(--inset-highlight)}
-#contact .cta::before{content:none}
-#contact .cta .btn--primary{background:var(--btn-primary-bg);color:var(--btn-primary-text);box-shadow:none}
 
 /* ---------- Prices band (links to /prices/) ---------- */
 .prices-band{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,56px);padding:clamp(24px,4vw,44px)}
@@ -522,7 +428,7 @@ html[dir="ltr"] .spot-progress{transform-origin:left}
   background:var(--surface);border:1px solid var(--border);box-shadow:var(--inset-highlight),var(--shadow-sm);
   font-weight:700;font-size:1rem;line-height:1.35;color:var(--text);transition:transform .25s var(--ease),border-color .25s var(--ease),background-color .25s var(--ease)}
 .service-chip:hover{border-color:var(--accent-text)}
-:root[data-theme="light"] .service-chip:hover{border-color:rgba(11,107,91,.4)}
+:root[data-theme="light"] .service-chip:hover{border-color:rgba(15,74,70,.4)}
 .service-chip{-webkit-touch-callout:none}
 /* service description tooltip (hover, keyboard focus, long press) */
 .service-tip{position:fixed;z-index:90;width:max-content;max-width:min(240px,calc(100vw - 24px));padding:7px 11px;border-radius:10px;
@@ -537,8 +443,8 @@ html[dir="ltr"] .spot-progress{transform-origin:left}
 /* opened space between the section intro and the services (in the page flow) */
 .service-tip-slot{position:relative;height:0}
 .service-tip.in-slot{position:absolute}
-.service-chip.has-tip{border-color:rgba(237,189,77,.55)}
-:root[data-theme="light"] .service-chip.has-tip{border-color:rgba(11,107,91,.4)}
+.service-chip.has-tip{border-color:rgba(226,185,96,.55)}
+:root[data-theme="light"] .service-chip.has-tip{border-color:rgba(15,74,70,.4)}
 .service-tip.is-shown{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .15s var(--ease)}
 @media (prefers-reduced-motion:reduce){.service-tip,.service-tip.is-shown{transition:none}}
 @media (max-width:600px){.services-chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}

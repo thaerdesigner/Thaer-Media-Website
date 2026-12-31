@@ -87,7 +87,7 @@
       img.src = url(theme === 'light' ? 'assets/images/logo-light.webp' : 'assets/images/logo.webp');
     });
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = theme === 'light' ? '#f4f9f5' : '#063632';
+    if (meta) meta.content = theme === 'light' ? '#fcfcfb' : '#041c1a';
     try { localStorage.setItem('theme', theme); } catch (e) { /* storage unavailable */ }
   }
   const currentTheme = () => (doc.getAttribute('data-theme') === 'light' ? 'light' : 'dark');

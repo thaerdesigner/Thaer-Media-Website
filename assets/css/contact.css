@@ -8,15 +8,12 @@
 .contact-main h1{font-size:clamp(1.45rem,1.05rem + 1.1vw,2.05rem)}
 .contact-lead{color:var(--text-muted);font-size:var(--fs-lead);max-width:52ch}
 .contact-form{width:100%;padding:clamp(20px,3vw,32px);margin-top:8px}
-.contact-methods{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
-.contact-method{display:flex;align-items:center;gap:14px;padding:16px 18px;transition:border-color .2s var(--ease),transform .2s var(--ease)}
-.contact-method:hover{border-color:var(--accent-text);transform:translateY(-2px)}
-.contact-method-icon{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;background:rgba(237,189,77,.12);color:var(--gold)}
-:root[data-theme="light"] .contact-method-icon{background:rgba(11,107,91,.1);color:var(--accent-text)}
+.contact-methods{display:grid;grid-template-columns:1fr 1fr;gap:var(--tile-gap);width:100%}
+.contact-method{display:flex;align-items:center;gap:14px;padding:16px 18px;transition:border-color .2s var(--ease)}
+.contact-method:hover{border-color:var(--accent-text)}
+.contact-method-icon{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--disc);color:var(--disc-ink)}
 .contact-method-icon svg{width:22px;height:22px;fill:currentColor}
 .contact-method-icon svg.stroke{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.contact-method-icon--wa{background:rgba(37,211,102,.14);color:#25d366}
-:root[data-theme="light"] .contact-method-icon--wa{background:rgba(37,211,102,.14);color:#128c4a}
 .contact-method-text{display:grid;min-width:0}
 .contact-method-text strong{font-size:.95rem}
 .contact-method-text .ltr{direction:ltr;unicode-bidi:isolate;color:var(--text-muted);font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -28,14 +25,13 @@ html[dir="rtl"] .contact-method-text .ltr{text-align:right}
 .contact-socials .socials a{width:44px;height:44px}
 .form-note--privacy{margin-top:-8px}
 /* Field edges at 3:1 against the light field background */
-:root[data-theme="light"] .contact-form .field{--border:rgba(7,80,71,.56);--border-strong:rgba(7,80,71,.75)}
+:root[data-theme="light"] .contact-form .field{--border:rgba(15,74,70,.56);--border-strong:rgba(15,74,70,.75)}
 .contact-visual{position:sticky;top:calc(var(--header-h) + 32px);--portrait-w:min(420px,100%)}
 .contact-badge{bottom:9%;left:50%;translate:-50% 0}
 
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.step{display:grid;gap:10px;padding:26px}
-.step-num{font-size:2.4rem;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(237,189,77,.75)}
-:root[data-theme="light"] .step-num{-webkit-text-stroke-color:rgba(11,107,91,.7)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--tile-gap)}
+.step{display:grid;align-content:start;justify-items:start;gap:8px;padding:24px}
+.step .disc{margin-bottom:6px}
 .step h3{font-size:var(--fs-h3)}
 .step p{color:var(--text-muted)}
 
@@ -51,5 +47,4 @@ html[dir="rtl"] .contact-method-text .ltr{text-align:right}
 /* 404 */
 .notfound .cta{min-height:52vh;align-content:center}
 .notfound h1{font-size:var(--fs-h1)}
-.notfound-code{font-size:clamp(4rem,3rem + 6vw,8rem);font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(237,189,77,.8)}
-:root[data-theme="light"] .notfound-code{-webkit-text-stroke-color:rgba(11,107,91,.75)}
+.notfound-code{font-size:clamp(4rem,3rem + 6vw,8rem);font-weight:800;line-height:1;color:var(--accent-text)}

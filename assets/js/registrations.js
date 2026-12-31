@@ -9,8 +9,8 @@
    Main site only (pages that load site.js; the sponsor page keeps its own
    behaviour): the first card shows right after the page opens,
    cards keep rotating (also at the page bottom), a close button
-   stops them for the rest of the visit, and cards are not announced by
-   screen readers.
+   stops them on the open page only (they return after a refresh or on the
+   next page), and cards are not announced by screen readers.
    ========================================================================== */
 (function () {
   'use strict';
@@ -30,11 +30,8 @@
   const safe = fn => { try { return fn(); } catch (e) { return null; } };
   const local = safe(() => window.localStorage);
   const MAIN = !!S;                                                // false on the sponsor page
-  const VISIT = 'regToast';
-  const session = safe(() => window.sessionStorage);
-  const visit = Object.assign({ shown: 0, closed: false }, safe(() => JSON.parse(session.getItem(VISIT) || 'null')) || {});
-  const saveVisit = () => safe(() => session.setItem(VISIT, JSON.stringify(visit)));
-  const done = () => MAIN && visit.closed;
+  let closed = false;                                              // not stored: a refresh or another page starts over
+  const done = () => MAIN && closed;
 
   /* ---------- Time ---------- */
   /* Sheet times are Palestine time; convert to a real moment for every visitor */
@@ -151,7 +148,7 @@
   box.addEventListener('touchend', release, { passive: true });
   box.addEventListener('touchcancel', release, { passive: true });
   if (closeBtn) closeBtn.addEventListener('click', () => {
-    visit.closed = true; saveVisit();
+    closed = true;
     clearTimeout(timer);
     closeBtn.blur();
     box.classList.remove('is-shown');
@@ -167,7 +164,7 @@
     if (document.hidden) { clearTimeout(timer); box.classList.remove('is-shown'); }
     else restart(400);
   });
-  window.addEventListener('pageshow', e => { if (e.persisted) restart(400); });
+  window.addEventListener('pageshow', e => { if (e.persisted) { closed = false; restart(400); } });
 
   function use(list) {
     /* the live list is empty (e.g. no online registrations yet): hide any card from an old saved copy */

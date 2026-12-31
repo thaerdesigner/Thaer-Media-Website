@@ -128,7 +128,7 @@
   /* services as small chips: icon + name; a click scrolls to that service's work cover */
   document.getElementById('servicesGrid').innerHTML = D.services.map((s, i) => `
     <a class="service-chip" href="${esc(url(s.href))}" aria-describedby="serviceDesc${i}">
-      <span class="service-chip-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${SERVICE_ICONS[s.icon] || ''}</svg></span>
+      <span class="service-chip-icon disc" aria-hidden="true"><svg viewBox="0 0 24 24">${SERVICE_ICONS[s.icon] || ''}</svg></span>
       <span ${attrs(s.title)}>${esc(s.title.ar)}</span>
       <span class="service-chip-desc" id="serviceDesc${i}" hidden ${attrs(s.desc)}>${esc(S.t(s.desc))}</span>
     </a>`).join('');
@@ -326,7 +326,7 @@
   /* ---------- Process ---------- */
   document.getElementById('processGrid').innerHTML = D.process.map((p, i) => `
     <li class="process-step">
-      <span class="process-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+      <span class="process-num disc" aria-hidden="true">${i + 1}</span>
       <h3 ${attrs(p.title)}>${esc(p.title.ar)}</h3>
       <p ${attrs(p.desc)}>${esc(p.desc.ar)}</p>
     </li>`).join('');
@@ -443,7 +443,7 @@
     const range = document.createRange();
     range.selectNodeContents(title);
     let best = null;
-    for (let px = base; px >= MIN_TITLE; px -= .5) {
+    for (let px = base; px >= MIN_TITLE - 1; px -= .5) {
       set(title, px);
       const rows = new Map();
       [...range.getClientRects()].forEach(q => { const k = Math.round(q.bottom / 8); const o = rows.get(k) || [q.left, q.right]; rows.set(k, [Math.min(o[0], q.left), Math.max(o[1], q.right)]); });

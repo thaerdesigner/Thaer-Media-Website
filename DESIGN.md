@@ -260,6 +260,16 @@ The current system is layered: panels are translucent gradients with a 1px top i
 ### Named Rules
 **The Varied Corner Rule.** Corner radius follows purpose: controls are round, media frames are softly rounded, and long editorial bands may be squarer. New work avoids putting the same large radius on everything.
 
+## Homepage Surface (owner-approved, homepage only)
+
+The homepage (`index.html`, `home.css`, `home.js`) keeps the layout described in this file and wears its own surface style. Its tokens sit at the top of `home.css`. On the homepage these rules win over older ones here; other pages keep their current look until the owner asks for a change.
+
+- **Ground:** one deep, still green (#041c1a) with a brand-green light in the bottom-left and top-right corners. No grid lines. In light, near-white (#fcfcfb) with pale green lights.
+- **Tile:** every box shares 24px corners, a hairline border and a faint light on its top edge. Tiles in a group sit 12px apart. No drop shadow, no lift on hover; the border takes the accent.
+- **Disc:** a solid circle carries section icons, service icons, step numbers and button arrows. Off-white in dark, brand green in light.
+- **Headline:** a small line leads into one very large line in gold (green in light).
+- **Color:** title word in gold and the rest white on green; green and near-black on white. Buttons are one flat color, never a gradient.
+
 ## Components
 
 **Buttons.** Confident pills that carry the conversion path.

@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="assets/css/site.css?v=92">
-  <link rel="stylesheet" href="assets/css/course.css?v=92">
+  <link rel="stylesheet" href="assets/css/course.css?v=93">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"من المنشور إلى المبيعات — ورشة أونلاين","description":"تعلّم الوصول إلى العملاء وتحقيق المبيعات عبر منصات التواصل الاجتماعي وأدوات الذكاء الاصطناعي.","url":"https://thaerdesigner.com/courses.online","inLanguage":"ar","provider":{"@type":"Organization","name":"Thaer Media","url":"https://thaerdesigner.com/"},"instructor":{"@type":"Person","name":"ثائر القريناوي"},"offers":{"@type":"Offer","price":"15","priceCurrency":"USD","category":"Paid","availability":"https://schema.org/InStock","url":"https://thaerdesigner.com/courses.online"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"PT12H"}}</script>
 </head>
 <body data-page="course" data-online
@@ -115,23 +115,25 @@
         </div>
         <form class="form" id="onlineForm" novalidate>
           <input type="text" name="website" id="onlineWebsite" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div class="field">
-            <label class="field-label" for="onlineName" data-ar="الاسم الكامل" data-en="Full name">الاسم الكامل</label>
-            <input id="onlineName" name="fullName" type="text" autocomplete="name" required placeholder="اكتب اسمك الكامل" data-placeholder-ar="اكتب اسمك الكامل" data-placeholder-en="Your full name">
-          </div>
-          <div class="form-row">
+          <div class="online-fields">
             <div class="field">
-              <label class="field-label" for="onlineWhatsapp" data-ar="رقم الواتساب" data-en="WhatsApp number">رقم الواتساب</label>
-              <input id="onlineWhatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+970 59 000 0000" data-placeholder-ar="+970 59 000 0000" data-placeholder-en="+970 59 000 0000">
+              <label class="field-label" for="onlineName" data-ar="الاسم الكامل" data-en="Full name">الاسم الكامل</label>
+              <input id="onlineName" name="fullName" type="text" autocomplete="name" required placeholder="اكتب اسمك الكامل" data-placeholder-ar="اكتب اسمك الكامل" data-placeholder-en="Your full name">
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label class="field-label" for="onlineWhatsapp" data-ar="رقم الواتساب" data-en="WhatsApp number">رقم الواتساب</label>
+                <input id="onlineWhatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+970 59 000 0000" data-placeholder-ar="+970 59 000 0000" data-placeholder-en="+970 59 000 0000">
+              </div>
+              <div class="field">
+                <label class="field-label" for="onlineEmail" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
+                <input id="onlineEmail" name="email" type="email" autocomplete="email" required placeholder="name@example.com" data-placeholder-ar="name@example.com" data-placeholder-en="name@example.com">
+              </div>
             </div>
             <div class="field">
-              <label class="field-label" for="onlineEmail" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
-              <input id="onlineEmail" name="email" type="email" autocomplete="email" required placeholder="name@example.com" data-placeholder-ar="name@example.com" data-placeholder-en="name@example.com">
+              <label class="field-label" for="onlineCountry" data-ar="البلد" data-en="Country">البلد</label>
+              <input id="onlineCountry" name="country" type="text" list="countryList" autocomplete="country-name" required placeholder="مثلاً: فلسطين" data-placeholder-ar="مثلاً: فلسطين" data-placeholder-en="e.g. Palestine">
             </div>
-          </div>
-          <div class="field">
-            <label class="field-label" for="onlineCountry" data-ar="البلد" data-en="Country">البلد</label>
-            <input id="onlineCountry" name="country" type="text" list="countryList" autocomplete="country-name" required placeholder="مثلاً: فلسطين" data-placeholder-ar="مثلاً: فلسطين" data-placeholder-en="e.g. Palestine">
           </div>
           <div class="field pay-field">
             <span class="field-label" id="payLabel" data-ar="طريقة الدفع المتاحة لديك" data-en="Payment method available to you">طريقة الدفع المتاحة لديك</span>
@@ -150,7 +152,7 @@
           <datalist id="countryList">
             <option value="فلسطين" data-value-en="Palestine"></option><option value="الأردن" data-value-en="Jordan"></option><option value="مصر" data-value-en="Egypt"></option><option value="السعودية" data-value-en="Saudi Arabia"></option><option value="الإمارات" data-value-en="United Arab Emirates"></option><option value="قطر" data-value-en="Qatar"></option><option value="الكويت" data-value-en="Kuwait"></option><option value="البحرين" data-value-en="Bahrain"></option><option value="عُمان" data-value-en="Oman"></option><option value="العراق" data-value-en="Iraq"></option><option value="سوريا" data-value-en="Syria"></option><option value="لبنان" data-value-en="Lebanon"></option><option value="اليمن" data-value-en="Yemen"></option><option value="ليبيا" data-value-en="Libya"></option><option value="تونس" data-value-en="Tunisia"></option><option value="الجزائر" data-value-en="Algeria"></option><option value="المغرب" data-value-en="Morocco"></option><option value="السودان" data-value-en="Sudan"></option><option value="تركيا" data-value-en="Turkey"></option>
           </datalist>
-          <button class="btn btn--primary btn--block" type="submit"><span data-ar="متابعة عبر واتساب" data-en="Continue on WhatsApp">متابعة عبر واتساب</span></button>
+          <button class="btn btn--primary btn--sm pay-submit" type="submit"><span data-ar="متابعة الدفع" data-en="Continue to payment">متابعة الدفع</span></button>
           <p class="form-status" id="onlineStatus" role="status" aria-live="polite" hidden></p>
         </form>
       </div>

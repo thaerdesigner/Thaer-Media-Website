@@ -163,6 +163,19 @@ html[dir="rtl"] .offer::after{animation-name:offerSweepRtl}
 .pay-icon--logo img.logo{width:32px;height:32px;object-fit:contain}
 @media (max-width:520px){.pay-icon--logo img.logo{width:29px;height:29px}}
 
+/* online booking form: fields beside the steps, then the payment methods across the whole box */
+.online-fields{display:grid;gap:inherit}
+.pay-submit{justify-self:end;min-height:46px;padding-inline:26px}
+@media (max-width:640px){.pay-submit{justify-self:stretch;min-height:52px;font-size:1rem}} /* phone: as wide as the methods */
+@media (max-width:380px){.pay-option{gap:7px;padding:10px 8px}.pay-icon{width:30px;height:30px}.pay-icon--logo img.logo{width:25px;height:25px}.pay-name{font-size:.8rem}.pay-tag{padding-inline:6px;font-size:.68rem}}
+@media (min-width:961px){
+  body[data-online] .register-card{row-gap:28px}
+  body[data-online] #onlineForm{display:contents}
+  body[data-online] :is(.pay-field,.pay-submit,#onlineStatus){grid-column:1/-1}
+  body[data-online] .online-fields{gap:16px;align-content:start}
+  body[data-online] .pay-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+}
+
 /* ---------- workshop page: second button to the online course ---------- */
 .live-dot{width:8px;height:8px;flex:none;border-radius:50%;background:#ff5b5b;animation:offerDot 1.6s ease-out infinite}
 .btn--online{gap:10px}

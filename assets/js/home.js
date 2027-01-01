@@ -1,6 +1,6 @@
 /* ==========================================================================
    home.js — homepage content and interactions
-   Renders metrics, promo slides, services, work, process and client reviews
+   Renders metrics, promo slides, services, work and client reviews
    from data.js, and runs the two carousels.
    ========================================================================== */
 (function () {
@@ -323,14 +323,6 @@
     coverVideos.forEach(v => io.observe(v));
     new MutationObserver(refresh).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   }
-
-  /* ---------- Process ---------- */
-  document.getElementById('processGrid').innerHTML = D.process.map((p, i) => `
-    <li class="process-step card">
-      <span class="process-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
-      <h3 ${attrs(p.title)}>${esc(p.title.ar)}</h3>
-      <p ${attrs(p.desc)}>${esc(p.desc.ar)}</p>
-    </li>`).join('');
 
   /* ---------- Testimonials ----------
      Two rows of message-style cards drifting in opposite directions. Each row

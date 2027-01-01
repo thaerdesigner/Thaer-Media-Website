@@ -167,7 +167,6 @@ const SITE_DATA = window.SITE_DATA = {
     { href: "prices/",       ar: "الأسعار",      en: "Prices" },
     { href: "#work",         ar: "أعمالنا",      en: "Work" },
     { href: "#about",        ar: "من نحن",       en: "About" },
-    { href: "#process",      ar: "كيف نعمل",     en: "Process" },
     { href: "#testimonials", ar: "آراء العملاء", en: "Reviews" },
     { href: "contact/",      ar: "تواصل معنا",   en: "Contact" }
   ],
@@ -231,13 +230,6 @@ const SITE_DATA = window.SITE_DATA = {
         coverVideoLight: "assets/work-covers/video/content-cover-light.mp4?v=2", posterLight: "assets/work-covers/video/content-cover-light.webp?v=2", title: { ar: "صناعة المحتوى", en: "Content creation" } }
     ],
 
-    process: [
-      { title: { ar: "نسمع",  en: "We listen" },  desc: { ar: "نفهم تفاصيل نشاطك، ونتعرّف على جمهورك واحتياجك.", en: "We get to know your business, your audience and what you need." } },
-      { title: { ar: "نخطّط", en: "We plan" },    desc: { ar: "نرسم لك خطة واضحة واستراتيجية فعّالة.", en: "We draw up a clear plan and an effective strategy." } },
-      { title: { ar: "نبتكر", en: "We create" },  desc: { ar: "نحوّل خطتك إلى محتوى مرئي ومكتوب يلفت الانتباه.", en: "We turn your plan into visual and written content that stands out." } },
-      { title: { ar: "ننفّذ", en: "We execute" }, desc: { ar: "ننفّذ أعمالك لتكون جاهزة للانتشار.", en: "We produce your work so it is ready to reach your audience." } },
-      { title: { ar: "نراجع ونسلّم", en: "We review and deliver" }, desc: { ar: "نراجع معك كل تفاصيل العمل، ثم نبدأ النشر.", en: "We review every detail with you, then go live." } }
-    ],
 
     /* آراء العملاء — ردود العملاء كما وصلت (بصيغة المخاطبة).
        logo: شعار العميل (مربع، يظهر داخل الدائرة)، وإن لم يتوفر يظهر initial: الحرف، service: الخدمة التي قُدّمت للعميل */

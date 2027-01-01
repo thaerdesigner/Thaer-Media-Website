@@ -120,7 +120,6 @@ html[dir="ltr"] .promo-cta{left:62.5%}
 /* ---------- Services ---------- */
 .services-grid:empty{min-height:560px}
 .work-grid:empty{min-height:820px}
-.process-grid:empty{min-height:220px}
 .services-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .service-card{
   display:flex;flex-direction:column;gap:10px;padding:24px;overflow:hidden;
@@ -225,25 +224,6 @@ html[dir="rtl"] .work-card-arrow svg{transform:scaleX(-1)}
   .about-media{max-width:640px;margin-bottom:clamp(32px,5vw,72px)}
 }
 @media (max-width:480px){.about-points{grid-template-columns:1fr}.about-badge{bottom:22px;inset-inline-start:22px}}
-
-/* ---------- Process ---------- */
-.process-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:step}
-.process-step{display:flex;flex-direction:column;gap:8px;padding:22px 20px;overflow:hidden;transition:transform .3s var(--ease),border-color .3s var(--ease)}
-.process-step:hover{transform:translateY(-5px);border-color:rgba(237,189,77,.4)}
-.process-step:hover .process-num{color:rgba(124,203,183,.18)}
-.process-num{transition:color .3s var(--ease)}
-.process-num{font-size:2.4rem;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(124,203,183,.75)}
-:root[data-theme="light"] .process-num{-webkit-text-stroke-color:rgba(11,107,91,.7)}
-:root[data-theme="light"] .process-step:hover .process-num{color:rgba(11,107,91,.12)}
-.process-step h3{font-size:var(--fs-h3)}
-.process-step p{color:var(--text-muted);font-size:.95rem}
-@media (max-width:1080px){.process-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:700px){.process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:480px){
-  .process-grid{grid-template-columns:1fr;gap:12px}
-  .process-step{display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:4px;padding:20px}
-  .process-num{grid-row:span 2;font-size:2rem}
-}
 
 /* ---------- Client reviews ---------- */
 .review{

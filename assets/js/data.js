@@ -145,7 +145,7 @@ const SITE_DATA = window.SITE_DATA = {
     { key: "instagram", url: "https://www.instagram.com/thaerdesigner/" },
     { key: "facebook",  url: "https://www.facebook.com/thaerdesigner12" },
     { key: "linkedin",  url: "https://www.linkedin.com/in/thaerdesigner/" },
-    { key: "behance",   url: "https://www.behance.net/gallery/215783633/My-Portfolio-2022-2024" },
+    { key: "telegram",  url: "https://t.me/thaerdesigner1" },
     { key: "x",         url: "https://x.com/thaerdesigner" },
     { key: "threads",   url: "https://www.threads.net/@thaerdesigner" },
     { key: "tiktok",    url: "https://www.tiktok.com/@thaerdesigner" },

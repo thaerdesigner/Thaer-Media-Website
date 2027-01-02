@@ -7,3 +7,20 @@
 .DS_Store
 _slide/
 _cover/
+# secrets and private data: never commit (the repository and the site are public)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials*.json
+client_secret*.json
+.clasp.json
+.clasprc.json
+*.sql
+*.sqlite*
+*.csv
+*.xlsx
+*.bak
+*.log

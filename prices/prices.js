@@ -155,7 +155,11 @@
   }
 
   /* ---------- Order (cart) ---------- */
-  let cart = (safe(() => JSON.parse(localStorage.getItem(KEY))) || []).filter(l => ITEMS[l.id]);
+  /* the saved cart is re-checked: known packages only, and a whole quantity from 1 to 99 */
+  const stored = safe(() => JSON.parse(localStorage.getItem(KEY)));
+  let cart = (Array.isArray(stored) ? stored : [])
+    .filter(l => l && Object.prototype.hasOwnProperty.call(ITEMS, l.id))
+    .map(l => ({ id: l.id, qty: ITEMS[l.id].qty ? Math.max(1, Math.min(99, Math.trunc(Number(l.qty)) || 1)) : 1 }));
   let lines = cart;            // lines shown in the dialog (the cart, or one package for "order now")
   let mode = 'cart';
   const save = () => safe(() => localStorage.setItem(KEY, JSON.stringify(cart)));
@@ -230,7 +234,7 @@
 
   function addToCart(id) {
     const line = cart.find(l => l.id === id);
-    if (line) { if (ITEMS[id].qty) line.qty++; }
+    if (line) { if (ITEMS[id].qty) line.qty = Math.min(99, line.qty + 1); }
     else cart.push({ id, qty: 1 });
     save(); updateBar();
     $('cartBar').classList.remove('is-bump'); void $('cartBar').offsetWidth; $('cartBar').classList.add('is-bump');
@@ -298,6 +302,7 @@
     });
   }
 
+  $('orderForm').elements.note.maxLength = 500;
   S.whatsappForm($('orderForm'), {
     rules: { name: 'name', whatsapp: 'phone', email: 'email' },
     status: $('orderStatus'),

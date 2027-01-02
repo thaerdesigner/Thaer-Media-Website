@@ -341,13 +341,16 @@
     choice: v => (!v ? MSG.choice : null)
   };
 
+  /* Longest accepted value per field type (also applied to pasted text) */
+  const LIMITS = { name: 80, fullName: 100, phone: 25, email: 254, details: 1500, country: 60, choice: 60 };
+
   function whatsappForm(form, { rules, message, status, onSend }) {
     if (!form) return;
     form.noValidate = true;
     const clean = (name, raw) => {
       let value = String(raw ?? '').trim().replace(/[ \t]+/g, ' ');
       if (rules[name] === 'phone') value = latinDigits(value);
-      return value;
+      return value.slice(0, LIMITS[rules[name]] || 200);
     };
     const showError = (field, error) => {
       const wrap = field.closest('.field');
@@ -379,6 +382,7 @@
     };
     Object.keys(rules).forEach(name => {
       const field = form.elements.namedItem(name);
+      if (field.type !== 'hidden') field.maxLength = LIMITS[rules[name]] || 200;
       field.addEventListener('blur', () => { if (field.value.trim()) check(field); });
       field.addEventListener('input', () => { if (field.closest('.field').classList.contains('is-invalid')) check(field); });
     });
